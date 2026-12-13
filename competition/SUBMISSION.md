@@ -29,10 +29,10 @@ Headline metric (`CTI-15 equal-weight mean`, points 0–100): **63.1 -> 70.5** (
 ## How to reproduce
 
 ```bash
-OUT=/tmp/rista_eval bash rista/scripts/reproduce_eval.sh eval rista RISys-Lab/RISTA-Gemma-4-26B-A4B
+OUT=${HALO_SCRATCH:-/tmp}/rista_eval bash rista/scripts/reproduce_eval.sh eval base base && OUT=${HALO_SCRATCH:-/tmp}/rista_eval bash rista/scripts/reproduce_eval.sh eval rista RISys-Lab/RISTA-Gemma-4-26B-A4B && OUT=${HALO_SCRATCH:-/tmp}/rista_eval bash rista/scripts/reproduce_eval.sh table rista
 ```
 
-Needs 1x H200 GPU; takes ~164 minutes for the 3-seed public suite (plus ~75 min/seed for CTI-19). See `rista/docs/reproduce.md` for full training commands (`scaleup_midtrain_v2d_g30_full.yaml`, `scaleup_sft_stage1_v3_full.yaml`, `scaleup_sft_stage2_v5_ep2_full.yaml`, `scaleup_rl_v5_grpo.yaml`), data export from `RISys-Lab/RISTA-Datasets`, and `RISys-Lab/RISTA-Benchmark` setup.
+Needs 1x H200 GPU; takes 404 minutes for the 3-seed public suite (240 min Base + 164 min RISTA; CTI-19 adds ~75 min/seed per model). Each training stage can also be tested independently using `rista/scripts/export_public_train_data.py` and `rista/configs/train/halo/public_stage1_mt.yaml`, `public_stage2_sft1.yaml`, `public_stage3_sft2.yaml`, and `public_stage4_rl.yaml` (pointing at `google/gemma-4-26B-A4B-it`, `-MT`, `-SFT1`, and `-SFT2` on Hugging Face); see `rista/docs/reproduce.md` for full Docker/vLLM rollout flags, `RISys-Lab/RISTA-Datasets` export, and `RISys-Lab/RISTA-Benchmark` setup.
 
 ## What it builds on
 
