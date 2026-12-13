@@ -1,0 +1,6 @@
+# Stage 4 SFT v2-large: configs/stage4_sft_v2.yaml with up to 4 distinct passing traces per item
+# for every item, as v1-large (configs/stage4_sft_large.yaml, user, Dec 5 about 23:00). With
+# --runs r1 this config gives the v1-large traces byte for byte (sft/v1-large-frozen).
+extends: configs/stage4_sft_v2.yaml
+traces_many: 4
+traces_few: 4

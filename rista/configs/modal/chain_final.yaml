@@ -1,0 +1,57 @@
+# SUPERSEDED on Dec 10 by chain_final_a.yaml and chain_final_b.yaml (the Modal app's default is now chain_final_a).
+# Kept for the record only, unchanged below this note. It does not pass the planning checks: the Stage 1 AnnoCTR
+# thinking-off copy is not on the Hub, the Stage 2 AnnoCTR source has another basename in the manifest, and the
+# recipe Stage 1 config names checkpoint-5077, which the fixed mid-training data no longer reaches.
+#
+# Final rerun chain on Modal (scripts/modal/halo_pipeline.py, cybercti.halo_rerun): mid-training, then SFT Stage 1
+# from its last checkpoint, then SFT Stage 2 from Stage 1's, in one session on H200:4.
+# Each stage trains the cluster config named here, converted by changing paths only (cybercti.halo_rerun). The
+# datasets are the pinned Hub Parquet files listed in data/manifests/datasets.yaml (repo + folder below); a dataset
+# with no manifest entry is refused, so the v3 SFT configs must be added to the manifest before this chain runs.
+#
+# BLOCKED until the recipe is frozen (about Dec 11): the two SFT cluster configs below do not exist yet. Each must
+# start from `<previous stage output_dir>/checkpoint-LAST`, as configs/train/halo/stage5_cmp_r9_*.yaml does, and list
+# the JSONL files its Parquet configs were converted from (sft_stage1.jsonl and sft_stage1_annoctr_cc_by_sa.jsonl for
+# Stage 1; sft_train.jsonl files for Stage 2), so the dataset link check can match them.
+#
+# Estimates (cost guard: a stage is stopped at 1.2 times its estimated wall time):
+#   sec_per_step: measured on the cluster at EP=4 on 4 H200 with 16,384-token packs (midtrain job 1893317, steps 1
+#     to 595: 2.69 s; R9 SFT job 1854361: 2.80 s).
+#   steps_per_epoch: packed rows / 4 data-parallel ranks. Midtrain: 20,308 packed rows (job 1893317, and the rehearsal
+#     job 1894143). SFT Stage 1: 10,587 packed rows measured on v3a by the rehearsal (2,647 steps); v3 is taken as the
+#     same size until measured. SFT Stage 2: 1,800 is a token-count estimate (100M trained tokens), not measured.
+#   startup_min: model load, data load, tokenize and pack (rehearsal on /dpc: 2.3 min mid-training, 1.4 min SFT;
+#     kept at 8 min for a cold Modal volume).
+#   save_min: per full checkpoint (about 91 GB with fp32 experts; 34 s on /dpc in the rehearsal, assumed slower on a
+#     Modal volume).
+name: final
+datasets:
+  midtrain_v2_g30: {repo: RISys-Lab/CyberCTI-Midtrain, folder: midtrain/v2/g30}
+  sft_stage1_v3: {repo: RISys-Lab/CyberCTI-SFT, folder: sft_stage1/v3/main}
+  sft_stage1_v3_annoctr_cc_by_sa: {repo: RISys-Lab/CyberCTI-SFT, folder: sft_stage1/v3/annoctr_cc_by_sa}
+  sft_stage2_v3: {repo: RISys-Lab/CyberCTI-SFT, folder: sft_stage2/v3/data}
+  sft_stage2_v3_annoctr_cc_by_sa: {repo: RISys-Lab/CyberCTI-SFT, folder: sft_stage2/v3/annoctr_cc_by_sa}
+  rlvr_v2: {repo: RISys-Lab/CyberCTI-SFT, folder: rlvr/v2/data}
+prepare_extra: [rlvr_v2]   # downloaded and checked by prepare; read by the rl function, not by a stage
+stages:
+- name: midtrain
+  cluster_config: configs/train/halo/scaleup_midtrain_v2d_g30_full.yaml
+  datasets: [midtrain_v2_g30]
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 5077, sec_per_step: 2.69, startup_min: 8, save_min: 3}
+- name: sft_stage1
+  cluster_config: configs/train/halo/scaleup_sft_stage1_v3_full.yaml
+  datasets: [sft_stage1_v3, sft_stage1_v3_annoctr_cc_by_sa]
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 2647, sec_per_step: 2.80, startup_min: 8, save_min: 3}
+- name: sft_stage2
+  cluster_config: configs/train/halo/scaleup_sft_stage2_v3_full.yaml
+  datasets: [sft_stage2_v3, sft_stage2_v3_annoctr_cc_by_sa]
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 1800, sec_per_step: 2.80, startup_min: 8, save_min: 3}

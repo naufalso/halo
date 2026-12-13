@@ -1,0 +1,85 @@
+# Top-up run r2 (Stage 4 Task E): new NVD CVE seeds only (seeds used in r1 excluded with
+# EXCLUDE_RUNS=r1), forms lesson, qa, analysis (CVE paraphrases fell under 60 words in
+# 57% of r1 rows). analysis_cve no longer asks for ATT&CK mappings the record lacks
+# (r1: 9.6% of CVE analyses named techniques not in the record).
+# Stage 4 mid-training corpus (branch B): rewrite prompts and the generation plan.
+# Read by scripts/stage4_midtrain_generate.py. Seeds come from
+# scripts/stage4_midtrain_seeds.py (train-split source records only).
+
+model:
+  hf_id: google/gemma-4-26B-A4B-it
+  revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 64
+  # Rewrites are short documents; thinking off keeps every completion token in the corpus.
+  max_tokens_no_thinking: 4096
+  max_tokens_thinking: 16384
+
+system: >-
+  You write study material for a defensive cyber threat intelligence model. You are
+  given one source record from a public security catalog or detection repository.
+  Write only what the task asks for, as plain text that reads like a document, with no
+  preamble, no closing remarks and no mention of these instructions. Use only facts
+  stated in the record. Do not add dates, names, numbers, versions or claims that are
+  not in the record. Mention an identifier (an ATT&CK technique, tactic, mitigation,
+  group or software ID, or a CWE, CAPEC or CVE ID) only if it appears in the record.
+  Write a standalone text: name the subject by its identifier and name instead of
+  writing "the record", "this entry", "the source" or "the provided information". If
+  the task mentions something the record does not cover, leave it out without
+  comment; never say that information is missing. Keep a defensive focus: no exploit
+  code, no working attack commands and no step-by-step instructions for attacking
+  systems.
+
+forms:
+  lesson: >-
+    Write a lesson for security analysts based on the record below. Explain what it
+    describes, why it matters to defenders, and how its parts relate to each other
+    (for example a weakness and its consequences, a technique and its mitigations, or
+    a detection and what it looks for). Use short paragraphs with a few headings.
+    Teach only what the record supports.
+  paraphrase: >-
+    Rewrite the record below as a well-written reference entry in your own words. Keep
+    every fact, identifier and relationship it contains, change the wording and the
+    order where that reads better, and do not add anything. Use full sentences rather
+    than copying the field labels.
+  qa: >-
+    Write a set of 6 to 10 questions and answers that test understanding of the record
+    below. Mix recall questions (what an identifier refers to, which tactic, weakness
+    or technique applies) with reasoning questions (why a mapping holds, what a
+    defender should look for, how two parts of the record relate). Format each pair as
+    "Q: ..." on one line and "A: ..." on the next. Every question names its subject
+    (for example the CVE, technique, weakness, group or rule by ID and name) so that it
+    can be understood on its own. Every answer must be supported by the record.
+  analysis_cve: >-
+    Write an analyst's assessment of the vulnerability record below. Cover what the
+    flaw is, the weakness type and why it fits, what the CVSS vectors in the record say
+    about attack vector, complexity, privileges, user interaction and impact (decode
+    each metric of each vector), and, only if the record lists ATT&CK techniques, how an
+    adversary's use of this flaw maps to them; never name an ATT&CK technique or tactic
+    the record does not list. Cover only the parts the record has data for. End with what a defender should
+    prioritise. Base every statement on the record.
+  analysis_attack: >-
+    Write a threat intelligence analysis of the record below. Explain how the activity
+    or weakness it describes fits into an attack: the adversary goal, the ATT&CK
+    tactics and techniques or the CWE and CAPEC entries the record names and why they
+    fit, the evidence a defender could observe, and the detections or mitigations the
+    record supports. Base every statement on the record.
+
+# Which analysis prompt each seed kind uses.
+analysis_form_by_kind:
+  nvd_cve: analysis_cve
+  default: analysis_attack
+
+# Generation plan for the first target (about 54M tokens; pilot: about 430 tokens per
+# rewrite with thinking off, about 133k rewrites). samples_per_form is the
+# number of rewrites per seed and form (different sampling seeds). max_seeds caps the
+# seeds of one kind (random sample with the plan seed); null takes all.
+plan:
+  seed: 42
+  forms: [lesson, qa, analysis]
+  kinds:
+    nvd_cve: {samples_per_form: 1, max_seeds: 48000, one_form_per_seed: true}
+
+pilot:
+  seeds_per_form: 20

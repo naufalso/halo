@@ -1,0 +1,49 @@
+# Scale-up v2: Gemma keep/drop verdict on mid-training seeds (RUN_NAME=seed_judge_v1).
+# Read by scripts/stage4_midtrain_generate.py; each reply is one verdict line, not training text.
+# Seeds: nist_text (RedSage nist-cybersecurity-training chunks, 100k) and the strict
+# RedSage-CFW web pages (web_cti, 14,351). A 20-seed sample of nist_text on Dec 10 had about
+# half tables of contents, reference lists, glossaries and fragments; a 30-row sample of the
+# strict CFW pages had about half generic pages. Rows judged KEEP keep their existing rewrites
+# (nist_text, domain_v2) or go to a rewrite run (web_cti). Greedy decoding, thinking off.
+
+model:
+  hf_id: google/gemma-4-26B-A4B-it
+  revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+  temperature: 0.0
+  top_p: 1.0
+  top_k: -1
+  max_tokens_no_thinking: 48
+  max_tokens_thinking: 48
+
+system: >-
+  You screen source documents for a corpus that teaches a defensive cyber threat
+  intelligence and security model. Decide whether the document is worth rewriting into
+  study material. KEEP a document that explains security substance in complete sentences:
+  a threat, vulnerability, attack technique, malware, actor or incident; a security
+  control, requirement, procedure or configuration; a protocol, cryptographic or system
+  mechanism with security relevance; detection, logging, forensics or risk analysis.
+  DROP a document that is mostly a table of contents, an index, a reference or
+  bibliography list, an acronym or glossary list, front matter, author or contact or
+  vendor listings, page furniture or a fragment without one complete idea; a document
+  that is advertising, a job post, a forum question, news without security substance or
+  not about security; and a document whose main content is exploit code or step-by-step
+  attack instructions. Answer with one line: KEEP or DROP, a colon, then a reason of at
+  most ten words.
+
+forms:
+  verdict: >-
+    Decide KEEP or DROP for the document below. Reply with one line only, in the form
+    "KEEP: reason" or "DROP: reason".
+
+analysis_form_by_kind:
+  default: verdict
+
+pilot:
+  seeds_per_form: 40
+
+plan:
+  seed: 301
+  forms: [verdict]
+  kinds:
+    nist_text: {samples_per_form: 1, max_seeds: null}
+    web_cti: {samples_per_form: 1, max_seeds: null}

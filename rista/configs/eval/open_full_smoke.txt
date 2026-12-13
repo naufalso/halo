@@ -1,0 +1,6 @@
+# Smoke of the multi wrapper on the full-set path (SET=full): about 20 items each, two models so the
+# second server start on the same port is tested. RUN_NAME MODEL [KEY=VALUE ...]
+smoke_full_foundationsec11 foundationsec11 SMOKE=20
+smoke_full_qwen3_8b_nothink qwen3_8b_nothink SMOKE=20
+# SEVENLLM sizing: every 20th item of the full set at the selection run's max_tokens 16384.
+size_full_sevenllm14b_e20 sevenllm14b EVERY=20

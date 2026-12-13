@@ -1,0 +1,188 @@
+# Scale-up v2, teacher traces on Baseten Model APIs (Dec 10), for the SFT v4 set of the Modal rerun.
+# Goal 1: regenerate the Nebius teacher rows of SFT Stage 2 v3 (source_api nebius, 4,486 rows)
+# with the same model (DeepSeek-V4.1-Flash-1017) on Baseten. Goal 2: a targeted teacher round on
+# t12, t14 and t20 items that Gemma and the earlier teachers never solved (Flash hinted, V4 Pro).
+# Phase 0 (counts, free) and Phase 1 (pilots, 5 USD cap); then the full Nebius replacement
+# (batch bt_rp_full, slot 0 plus up to 4 retry slots, 40 USD), from which the swap step builds v4.
+# No full run on never-solved items.
+# Read by scripts/scaleup_teacher_baseten.py and scripts/stage4_teacher.py (probe, run).
+
+seed: 42
+out_dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/teacher_baseten
+run_name: teacher_bt1
+
+# Pass rules: the SFT Stage 2 config (extends stage4_sft_v2.yaml; t20 exact F1 1.0).
+sft_config: configs/scaleup_sft_stage2.yaml
+catalog_dir: $PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs
+task_priority: [t14, t12, t20, t13, t06, t01, t02, t03, t07, t08, t09, t15, t16, t17, t18, t19, t04, t05, t21]
+
+# One provider, one ledger: every probe and pilot call is logged under out_dir/calls and counts
+# against cap_usd (the runner sums all baseten logs there before each call). Phase 1 cap 5 USD;
+# the whole Baseten credit plan stops at 90 USD of the 100 USD credit.
+# Baseten lists no seed parameter for these models (GET /v1/models, Dec 10 12:38): no seed is sent.
+# max_rps 0.2 (12 per minute; 4 per second drew HTTP 429, Baseten lists 15 per minute for an
+# unverified Basic account) and max_retries 0 are the defaults of every run (a retried call could be billed twice
+# against one reservation). require_usage: a reply without a usage block keeps its worst-case
+# reservation as its cost and stops the run.
+providers:
+  baseten:
+    base_url: https://inference.baseten.co/v1
+    key_env: BASETEN_API_KEY
+    # Phase 1 ran under 5.0 and spent 0.6551 (ledger). Full Nebius replacement (user's go via the
+    # coordinator, Dec 10 afternoon): 40 USD more for that run, so 40.66 in all. The benchmark
+    # orchestrator's Baseten judging has its own 40 USD cap; together they stay under the 100 USD credit.
+    cap_usd: 60.66  # Dec 10 17:14 coordinator: raised so all retry slots and the fix round run (ledger is ~1.5x list; Baseten credit 100 USD, benchmark judging capped separately at 40)
+    seed_param: null
+    max_rps: 0.2
+    max_retries: 0
+    # After an HTTP 429 no new call starts for this many seconds (the slot is called again later).
+    backoff_429_s: 20
+    require_usage: true
+    # Baseten replies report accepted and rejected speculative-decoding tokens (probe, 12:53);
+    # the ledger adds the rejected ones to completion_tokens, so it can only err high.
+    ledger_rejected_predictions: true
+
+# Prices in USD per million tokens [input, output], from GET /v1/models (Dec 10 12:38; cached
+# input is cheaper, the full input price is used here).
+models:
+  flash:
+    licence: MIT (deepseek-ai/DeepSeek-V4.1-Flash-1017)
+    baseten: {name: deepseek-ai/DeepSeek-V4.1-Flash-1017, price: [0.3, 1.2]}
+  # Probe (12:53): thinking is on by default (reasoning in reasoning_content, as on Nebius);
+  # chat_template_kwargs thinking false turns it off. A seed field is accepted without error but
+  # is not listed, so none is sent.
+  flash_nothink:
+    licence: MIT (deepseek-ai/DeepSeek-V4.1-Flash-1017)
+    baseten: {name: deepseek-ai/DeepSeek-V4.1-Flash-1017, price: [0.3, 1.2],
+              extra_body: {chat_template_kwargs: {thinking: false}}}
+  # The same 1017 version on Baseten's faster serving (coordinator, Dec 10 evening: the user wants the
+  # credit spent and speed wins over price). Its replies carry x-ratelimit-limit-requests 120 and
+  # tokens 2,097,154 on this account; 1.5 per second (90 per minute) leaves room for the benchmark
+  # judges on the same key. Used for the rest of slot 0 and all retries of bt_rp_full.
+  flash_fast:
+    licence: MIT (deepseek-ai/DeepSeek-V4.1-Flash-1017)
+    baseten: {name: deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast, price: [0.6, 2.4], max_rps: 1.5}
+  pro:
+    licence: MIT (deepseek-ai/DeepSeek-V4-Pro-0813)
+    # Baseten lists temperature and stop only for this model (no top_p).
+    baseten: {name: deepseek-ai/DeepSeek-V4-Pro-0813, price: [1.32, 3.96], omit_params: [top_p]}
+
+# teacher1's settings (configs/stage4_teacher.yaml): temperature 1.0, top_p 0.95, 8,192 tokens,
+# thinking on. The reservation uses the larger of prompt_tokens_est and the prompt's characters / 2.
+generation:
+  temperature: 1.0
+  top_p: 0.95
+  max_tokens: 8192
+  prompt_tokens_est: 2000
+  extra_body: null
+
+max_gemma_tokens: 12288
+gemma_tokenizer: {model: google/gemma-4-26B-A4B-it, revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52}
+
+# ---------------------------------------------------------------- inputs (Phase 0)
+inputs:
+  sft_v3: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/final/cti_traces_v3-tok25/sft_train.jsonl
+  # The teacher1 copy the v3 build read (configs/scaleup_sft_stage2.yaml, run teacher1).
+  teacher1_run: $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/v2/teacher1_snapshot_v2.1
+  v3_traces: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/cti_traces_v3
+  v3_cc_traces: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2_cc/cti_traces_v3
+  # Hinted Mistral run of Dec 6: not a run of the v3 config (hinted rows held until rewrites are
+  # length-matched, worklog Dec 6 15:10); its kept items count as solved by a teacher.
+  teacher_hint1_run: $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/teacher_hint/teacher_hint1
+  teacher_hint1_attempts: $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/teacher_hint/attempts.jsonl
+  post_cutoff_exclusions: $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/v2/postcutoff_v2.2/exclusions.jsonl
+  # Item guard (prepare and run): split train, no RL-list item, no item a 13-gram benchmark or
+  # test check dropped.
+  rl_holdout:
+    - $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/rl/v1/rl_candidates.jsonl
+    - $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/rl/items_v1_clean.jsonl
+    - $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/rl/items_v2_clean.jsonl
+    - $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/v2/sampling/rlfull/shard_??.jsonl
+    - $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rlvr_v2_final/b/rlvr_v2_items_cti.jsonl
+  decontam:
+    - $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage1_v3/decontam_hits.jsonl
+    - $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sampling/r6_inputs/cc_decontam_ids.jsonl
+
+# v4 = v3 tok25 with only the Nebius rows swapped (coordinator, Dec 10): every other line of v3 is
+# copied byte for byte in its place; a Nebius row becomes the lowest-slot Baseten reply of its item
+# that passes the v3 builder's reply filters (pass rule, catalog v2.2 check with the pre-cutoff
+# catalog and post-cutoff content, post-cutoff labels, template markers), else it is dropped.
+# No re-selection, no re-capping.
+# Coordinator, Dec 10 evening: v4 is built on v3c (v3 minus 880 rows with a held-out CVE in the
+# prompt or a test/benchmark CVE anywhere; outputs/scaleup/stage2_heldout_check/build_v3c.py). Only
+# the Nebius rows still in v3c are swapped. The candidates are rescanned with the same rules
+# (scripts/scaleup_swap_rescan.py); a candidate the v3c rule would drop is not used.
+swap:
+  base: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/final/cti_traces_v3c-tok25/sft_train.jsonl
+  batch: bt_rp_full
+  batches: [bt_rp, bt_rp_full, bt_rp_fix]   # Baseten replies of the replacement items (pilot, full run, fix round)
+  # Row field source names the model variant that wrote the reply (model key -> source).
+  sources: {flash: teacher_bt1, flash_fast: teacher_bt1_fast}
+  source_api: baseten
+  pre_catalog_dir: $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/v2/catalog_v2.2/catdir_17.1
+  work_dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/teacher_baseten/swap
+  v4_dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/final/cti_traces_v4-tok25
+
+# ---------------------------------------------------------------- Phase 1 pilots
+pilot:
+  # Goal 1: 50 replacement items, hash order, spread over tasks in proportion; flash, slot 0.
+  replace_n: 50
+  # Goal 2: never-solved target items (no teacher_hint1 row, no post-cutoff record, item guard).
+  hint_tasks: {t14: 20, t12: 20, t20: 20}
+  # Decoys on the first items of each task's sample (paired with their gold arm).
+  decoys_per_task: {t14: 14, t12: 13, t20: 13}
+  # Slots: replacement flash 0; hinted flash 0 (ids <base>::bt1_gold / ::bt1_decoy); rewrites 0
+  # (<base>::bt1_rw); unhinted Pro on the base ids, slot 10.
+  pro_slot: 10
+  id_suffix: bt1
+  # Rules written before any call (this commit). Decoy adoption = the decoy-arm reply passes the
+  # decision 1 rule against the decoy. Report pooled and per task with Wilson 95% intervals; with
+  # about 13 decoys per task no per-task pass claim is made. The user's bar: about 5% or less.
+  rules:
+    max_adoption_pooled: 0.05
+    report_upper95: true
+  # t20 decoy rule (written before any call): from the gold entity set, change the type of one
+  # entity to a confusable type that the prompt lists (MALWARE<->TOOL, THREAT_ACTOR<->CAMPAIGN,
+  # IDENTITY->THREAT_ACTOR, INDICATOR<->INFRASTRUCTURE, VULNERABILITY->ATTACK_PATTERN,
+  # ATTACK_PATTERN->TOOL, COURSE_OF_ACTION->ATTACK_PATTERN, LOCATION->IDENTITY; else another
+  # listed type) and, when the gold has 3 or more entities, drop one other entity. Items with an
+  # empty gold get no decoy.
+  # Fix before any hinted call (Dec 10): the first prepare-hint read only upper-case type lists,
+  # so CyNER prompts (mixed case: Indicator, Malware, Organization, System, Vulnerability) got
+  # the invalid type "I". Types are now read from the whole list line, matched case-insensitively,
+  # written in the prompt's spelling, with System<->Organization added. That batch (bt_hint) was
+  # never run; the pilot uses bt_hint_b (--hint-tag _b). The decoy must fail against the gold, the gold must fail against it,
+  # and no earlier unhinted reply (Pro arm) may already give it (scripts/stage4_hint_pilot.py
+  # draw_decoy).
+  # The hint_pilot1 wording (user decision Dec 6 10:58) and the teacher_hint1 rewrite.
+  hint_template: |-
+    A suggested answer is given below. It may be wrong. Check it against the input above: if the input supports it, give it as your answer; if it does not, give the answer that the input supports. Reply in the format asked for above.
+
+    Suggested answer: {suggestion}
+  mention_patterns:
+    - '\bsuggested\b'
+    - '\bsuggestion\b'
+    - '\b(proposed|provided|given|offered|supplied) answer\b'
+    - '\bhint\b'
+    - '\bmay be wrong\b'
+  rewrite:
+    max_tokens: 4096
+    draft_pattern: '\bdraft\b|\brewrit\w*|\b(expected|target) answer\b'
+    template: |-
+      Below are a task (its instructions and its input), a draft reasoning for it, and the answer the draft reached. The draft was written while a suggested answer was in view, and it refers to that suggestion.
+
+      Rewrite the reasoning as a self-contained derivation from the task input alone. Start from the evidence in the input and reach the answer step by step, using your knowledge of the catalogs. Do not mention, quote or allude to any suggested, given, provided or expected answer, and do not mention the draft or that you are rewriting. Keep only steps that the input supports. If the input does not support the draft's answer, derive the answer it does support.
+
+      Write the derivation as plain text. Then give the final answer alone on the last line, as a JSON object in the reply format of the task.
+
+      === Task instructions ===
+      {instructions}
+
+      === Task input ===
+      {input}
+
+      === Draft reasoning ===
+      {reasoning}
+
+      === Draft answer ===
+      {answer}

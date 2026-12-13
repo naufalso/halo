@@ -1,0 +1,8 @@
+# Full MMLU-Pro test split in the official TIGER-Lab 5-shot CoT form (scripts/build_mmlu_pro_official.py), seed 42.
+# Lines: RUN_NAME KIND CKPT PARTS SEEDS THINKING. Not named mmlu_full_* so scripts/mmlu_full_report.py ignores it.
+# Submit (afterany the other agent's job, one GPU job at a time):
+#   MMLU_FULL_MANIFEST=$PROJECT_DIR/workspace/CyberCTI/configs/eval/mmlu_pro_official.manifest.json CYBERCTI_API_TIMEOUT=7200 \
+#   LIST=configs/eval/mmlu_official.txt sbatch -J su-eval-mmluoff --dependency=afterany:1956915 --time=03:00:00 scripts/slurm/stage5_eval_multi.sbatch
+# Score: scripts/mmlu_official_score.py on <run>/mmlu_full/predictions_seed42.jsonl (outputs/coordinator/mmlu_official/).
+mmlu_official_rista_off full $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v5/runs/scaleup_rl_v5_grpo/checkpoint-200 mmlu_full 42 off
+mmlu_official_base_off base - mmlu_full 42 off

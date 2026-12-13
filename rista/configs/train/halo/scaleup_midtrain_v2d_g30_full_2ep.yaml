@@ -1,0 +1,64 @@
+# Two-epoch variant of scaleup_midtrain_v2d_g30_full.yaml (Dec 10, user asked to test 2 epochs): same recipe,
+# num_train_epochs 2 (about 10,154 steps), checkpoints every 2,539 steps so one lands at the end of epoch 1.
+# Scale-up v2 mid-training (Dec 10): full fine-tune of Gemma 4 26B-A4B on the mid-training v2 mix
+# v2d_g30 (591,333 chat rows: 513,454 CTI domain rewrites plus 77,879 general replay rows at 30% of
+# reply characters; outputs/scaleup/midtrain_v2/final/v2d_g30/report.json, SHA256SUMS next to it).
+# Recipe = stage5_cmp_r3_midtrain_full.yaml (R3, Dec 6: 1 epoch, lr 1e-5, betas 0.9/0.95, wd 0.01,
+# clip 1.0, cosine with 10% warmup, 16,384-token packed rows, EP=4 on 4 H200, fp32 experts), with
+# a checkpoint every 1,000 steps so a failure late in the run does not lose everything.
+# Run: CONFIG=configs/train/halo/scaleup_midtrain_v2d_g30_full.yaml \
+#      DATA_SHA=$PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/midtrain_v2/final/v2d_g30/SHA256SUMS \
+#      sbatch --job-name=su-midtrain-v2d --gres=gpu:4 --cpus-per-task=16 --mem=192G --time=05:00:00 \
+#      scripts/slurm/stage5_compare_train.sbatch
+model_name_or_path: $PROJECT_DIR/hf_home/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+moe_balancing: none
+attn_implementation: sdpa
+dataset:
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/midtrain_v2/final/v2d_g30/midtrain-00000.jsonl
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/midtrain_v2/final/v2d_g30/midtrain-00001.jsonl
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/midtrain_v2/final/v2d_g30/midtrain-00002.jsonl
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/midtrain_v2/final/v2d_g30/midtrain-00003.jsonl
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/midtrain_v2/final/v2d_g30/midtrain-00004.jsonl
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/midtrain_v2/final/v2d_g30/midtrain-00005.jsonl
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/midtrain_v2/final/v2d_g30/midtrain-00006.jsonl
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/midtrain_v2/final/v2d_g30/midtrain-00007.jsonl
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/midtrain_v2/final/v2d_g30/midtrain-00008.jsonl
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/midtrain_v2/final/v2d_g30/midtrain-00009.jsonl
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/midtrain_v2/final/v2d_g30/midtrain-00010.jsonl
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/midtrain_v2/final/v2d_g30/midtrain-00011.jsonl
+conversation_field: messages
+chat_template: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/templates/gemma4-reasoning-effort-thinkoff.jinja
+reasoning_effort_field: reasoning_effort
+force_chat_template: true
+assistant_message_template: "<|turn>model\n"
+train_on_completions_only: true
+pad_token: <pad>
+max_length: 16384
+packing: true
+use_peft: false
+expert_parallel_size: 4
+fp32_experts: true
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 0.1
+weight_decay: 0.01
+adam_beta1: 0.9
+adam_beta2: 0.95
+max_grad_norm: 1.0
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+logging_steps: 1
+logging_first_step: true
+report_to: wandb
+project_name: cybercti
+run_name: scaleup_midtrain_v2d_g30_2ep
+remove_unused_columns: false
+dataloader_num_workers: 2
+eval_strategy: "no"
+seed: 42
+num_train_epochs: 2
+save_strategy: steps
+save_steps: 2539
+save_only_model: true
+output_dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/scaleup_midtrain_v2d_g30_full_2ep

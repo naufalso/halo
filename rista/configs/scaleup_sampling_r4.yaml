@@ -1,0 +1,30 @@
+# Scale-up v2 sampling run r4 (Dec 10): thinking-on Gemma replies for SFT Stage 2 traces.
+# t04 (CVE -> CWE) and t05 (CVE -> CVSS v3.1) are the only tasks with unsampled train items
+# left (r1 to r3 took every other task whole). Budgets cap each task at 25,000 items with the
+# D10 answer cap (no gold answer above 5% of a task's selection), so the two tasks stay a
+# bounded share of Stage 2. Items of r1, r2, r3 and every Stage 5 RL list are excluded. r4 is
+# SFT only: RLVR v2 must pick its t04 and t05 prompts from items outside r4.
+# Run: RUN_DIR=<abs>/outputs/scaleup/sampling/r4 CONFIG=configs/scaleup_sampling_r4.yaml \
+#      sbatch scripts/slurm/stage4_select_items.sbatch
+#      RUN_DIR=... N_SAMPLES=4 sbatch --array=0-7%4 scripts/slurm/stage4_sample_gemma.sbatch
+
+cutoff: "2025-07-01"
+seed: 45
+data_dir: $PROJECT_DIR/workspace/CyberCTI/data/processed/stage3/2025-07-01
+manifest: data/manifests/datasets.yaml
+shards: 8
+
+exclude_ids_from:
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/sampling/r1/shard_??.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/sampling/r2/shard_??.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/v2/sampling/r3/shard_??.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/v2/sampling/rlfull/shard_??.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/rl/v1/rl_candidates.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/rl/items_v1_clean.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/rl/items_v2_clean.jsonl
+
+default_budget: 25000
+max_answer_share: 0.05
+t06_max_assigner_share: 0.25
+
+tasks: [t04, t05]

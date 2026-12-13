@@ -1,0 +1,48 @@
+# SFT Stage 2 v5.1 and v5.1n on Modal, each from the cluster SFT Stage 1 v3 checkpoint-2644 (not a rerun chain). (Dec 11 late: the NER arm is v51nt, teacher-hinted NER reasoning; the template v51n arm is retired.)
+# Read by cybercti.halo_from_ckpt and the train_from_ckpt function of scripts/modal/halo_pipeline.py.
+#
+# The cluster configs are trained as they are: the converter changes path values only (start, output, dataset) and
+# validate_conversion checks every other key. The start checkpoint and the JSONL files are uploaded from the cluster
+# with `modal volume put` (they are not on the Hub), so their identity is checked here instead of by a Hub manifest:
+#   init: the checkpoint folder goes to the runs volume at /<tag>/scaleup_sft_stage1_v3_full/checkpoint-2644, where
+#     the config's checkpoint-LAST maps (CLUSTER_PREFIX_MAP). Checked in the container before training: a finished
+#     run at step 2644 (trainer_state), the file count, the total bytes and the sha256 of the three small files.
+#   data: each cluster JSONL goes to the cache volume under /local/outputs/<path below outputs/>; its sha256 must
+#     equal data_sha256 (copied from the folder's SHA256SUMS on Dec 11; the local plan checks they still agree).
+#
+# Estimates: SFT-v5 Stage 2, 2 epochs (job 1925940, same config apart from data): 4,060 steps, 2.61 s per step,
+# 2 h 55 min. v5.1 main + CC-BY-SA files are 7.8% larger than v5 (533.9 vs 495.3 MB), v5.1n 8.2% (535.9 MB); no
+# v5.1 bake exists, so steps_per_epoch is 2,400 (v5's 2,030 times 1.08, plus about 10% margin) and sec_per_step
+# 2.65. The planner then says 3.72 h per run; the cost guard stops a run at 1.2 times that (4.46 h). At v5 speed and
+# byte-scaled steps (about 4,380) a run should take about 3.35 h.
+name: v51_stage2
+init:
+  cluster_dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/scaleup_sft_stage1_v3_full/checkpoint-2644
+  step: 2644
+  files: 41
+  bytes: 97321527598  # sum of the 41 file sizes (du -sb minus the folder entry)
+  sha256:
+    config.json: b5196aa43813b3673435710a235a4e59aac2d840f7006ad0d3161432ad62914f
+    model.safetensors.index.json: 399730ab92bcace3ada49e5f3c72edf6d121904e5ea0ba346a4162b16a641408
+    trainer_state.json: 9536d6e18ac2226038fd899de1171e6515cdc5077c74542ce05387d87a315e56
+runs:
+- name: v51
+  cluster_config: configs/train/halo/scaleup_sft_stage2_v51_ep2_full.yaml
+  sha256sums: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/final/cti_traces_v51/SHA256SUMS
+  data_sha256:
+    sft_train.jsonl: 1ae5daae396fcc950f58a0033972bd611b6a57fd5e28eb5cf36a5783a80b7bdb
+    sft_stage2_cc_by_sa_v5.jsonl: a8f095463c6a6844c30e765d6a819cc3933a47b0c19524909034f91c16f3fe3f
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 2400, sec_per_step: 2.65, startup_min: 8, save_min: 3}
+- name: v51nt
+  cluster_config: configs/train/halo/scaleup_sft_stage2_v51nt_ep2_full.yaml
+  sha256sums: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/final/cti_traces_v51nt/SHA256SUMS
+  data_sha256:
+    sft_train.jsonl: a63ff227e910e292a55327a299fa6c8176720dd9e06a040330b6d2a400bbe409
+    sft_stage2_cc_by_sa_v5.jsonl: 71fcac22a2c1a7bb4fe46984c39ac5ec8343def3e37c872759f0af8b502e57c4
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 2400, sec_per_step: 2.65, startup_min: 8, save_min: 3}

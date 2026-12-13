@@ -1,0 +1,22 @@
+# Scale-up v2 sampling run r5 (Dec 10): thinking-on Gemma replies on the new t20 (CTI NER,
+# permissive CyNER and AZERG rows only; the CC-BY-SA AnnoCTR set is not sampled) and t21
+# (catalog-grounded MCQ) train items, for SFT Stage 2 traces. Budgets leave part of each task
+# outside r5 for SFT Stage 1 gold rows and the RLVR v2 reserve. The answer cap is off: t21
+# answers are the letters A to D (about 25% each by construction) and t20 answers are entity
+# lists, so a 5% cap would only cut t21 to a fifth.
+# Run: RUN_DIR=<abs>/outputs/scaleup/sampling/r5 CONFIG=configs/scaleup_sampling_r5.yaml \
+#      sbatch scripts/slurm/stage4_select_items.sbatch
+#      RUN_DIR=... N_SAMPLES=4 sbatch --array=0-3 scripts/slurm/stage4_sample_gemma.sbatch
+
+cutoff: "2025-07-01"
+seed: 46
+data_dir: $PROJECT_DIR/workspace/CyberCTI/data/processed/stage3/2025-07-01
+manifest: data/manifests/datasets.yaml
+shards: 4
+
+default_budget: 15000
+budgets: {t20: 1500}
+max_answer_share: 1.0
+t06_max_assigner_share: 0.25
+
+tasks: [t20, t21]

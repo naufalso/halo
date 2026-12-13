@@ -1,0 +1,3 @@
+# RL v5 SDPG ablation, public full sets, thinking on: remaining seeds. RUN_NAME KIND CKPT PARTS SEEDS THINKING
+su_v5_sdpg_ck100_final_s4344 full $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v5/runs/scaleup_rl_v5_sdpg/checkpoint-100 final 43,44 on
+su_v5_sdpg_ck200_final full $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v5/runs/scaleup_rl_v5_sdpg/checkpoint-200 final 42,43,44 on

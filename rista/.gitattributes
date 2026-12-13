@@ -1,0 +1,2 @@
+# Subset manifests are written by `python -m cybercti.eval.subsets build`; GitHub collapses them in PR diffs.
+configs/subsets/*.json linguist-generated=true

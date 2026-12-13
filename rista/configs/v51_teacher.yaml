@@ -1,0 +1,87 @@
+# v5.1 explanation rewrites (Dec 11): longer teacher explanations for the short-reasoning rows of
+# RMS scenario rewrites, extra Procedure->Mitigations, and the ATT&CK mitigation table (AnnoCTR is
+# out of scope). Task brief: outputs/coordinator/v51_task.md. Read by scripts/v5_teacher_api.py
+# (calls, --config configs/v51_teacher.yaml) and scripts/v51_rewrite.py (prepare, assemble, checks).
+#
+# Caps are ledger totals across all earlier teacher ledgers (user approvals Dec 11, via the
+# coordinator): Baseten 114 USD (ledger about 68.27 before this build: Dec 10 teacher ledger plus
+# the v5 teacher build), then Mistral 70 USD total (26.28 before this build, all from the v5 build),
+# at most 4 calls per second. Teacher DeepSeek-V4.1-Flash-1017 (MIT) on both, thinking off
+# (Baseten: chat_template_kwargs thinking false; Mistral: reasoning_effort "none", the model is
+# reasoning-capable there and chat_template_kwargs is rejected with 422). Mistral cap lowered
+# 70 -> 66 on Dec 11 to leave slack for agent usage on the same account.
+
+seed: 42
+out_dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/v5_rows/teacher_v51
+
+providers:
+  baseten:
+    base_url: https://inference.baseten.co/v1
+    key_env: BASETEN_API_KEY
+    cap_usd: 114.0
+    ledger_dirs: [$PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/teacher_baseten/calls,
+                  $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/v5_rows/teacher/calls]
+    seed_param: null
+    max_rps: 1.5
+    min_concurrency: 96
+    max_retries: 0
+    backoff_429_s: 20
+    require_usage: true
+    ledger_rejected_predictions: true
+  mistral:
+    base_url: https://api.mistral.ai/v1
+    key_env: MISTRAL_API_KEY
+    cap_usd: 66.0
+    ledger_dirs: [$PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/v5_rows/teacher/calls]
+    seed_param: random_seed
+    max_rps: 4.0
+    min_concurrency: 96
+    max_retries: 0
+    backoff_429_s: 20
+    require_usage: true
+    ledger_rejected_predictions: false
+
+# USD per million tokens [input, output]; full input price (no cache discount).
+models:
+  flash_fast_nothink:  # thinking off
+    licence: MIT (deepseek-ai/DeepSeek-V4.1-Flash-1017)
+    baseten: {name: deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast, price: [0.6, 2.4],
+              extra_body: {chat_template_kwargs: {thinking: false}}}
+    mistral: {name: deepseek-v4-1-flash-1017, price: [0.3, 1.2],
+              extra_body: {reasoning_effort: "none"}}
+
+generation:
+  temperature: 1.0
+  top_p: 0.95
+  prompt_tokens_est: 1500
+
+inputs:
+  attack_enterprise: $PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs/attack/enterprise-attack-17.1.json
+  t14_train_items: $PROJECT_DIR/workspace/CyberCTI/data/processed/stage3/2025-07-01/tasks/t14_train.clean.jsonl
+  heldout: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/v5_rows/teacher/work/heldout.json
+  benchmarks_glob: $PROJECT_DIR/workspace/CyberCTI/data/processed/benchmarks/*.jsonl
+  test_glob: $PROJECT_DIR/workspace/CyberCTI/data/processed/stage3/2025-07-01/tasks/*_test.jsonl
+  benchmark_v2_glob: $PROJECT_DIR/workspace/CyberCTI/outputs/benchmark_scaleup/phase2/benchmark_v2_provisional/rv_v2p_20261211b/tasks/*.jsonl
+  tokenizer: $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/scaleup_sft_stage1_v3_full/checkpoint-2644
+
+# Families in priority order: input file, row filter, output file, length target in words (prompt), max tokens, min chars.
+families:
+  rms:
+    file: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/v5_rows/teacher/final_v5/scenario_ate_rms.jsonl
+    source_filter: teacher_v5_fast_rewrite
+    out: scenario_rms_v51.jsonl
+    words: [1400, 1900]
+    max_tokens: 6000
+    min_chars: 3200
+  t14x:
+    file: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/v5_rows/template/t14_procedure_extra_v5.jsonl
+    out: t14_procedure_extra_v51.jsonl
+    words: [950, 1350]
+    max_tokens: 4000
+    min_chars: 2200
+  table:
+    file: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/v5_rows/template/attack_mitigation_table_v5.jsonl
+    out: attack_mitigation_table_v51.jsonl
+    words: [950, 1350]
+    max_tokens: 4000
+    min_chars: 2200

@@ -1,0 +1,18 @@
+# Stage 3 data settings (docs/decisions.md, "Stage 3 data foundation").
+#
+# cutoff_date: records dated on or after this day go to test; earlier records go to
+#   train or dev. Provisional until D1 (base model) is decided; set it to the chosen
+#   model's training cutoff before the freeze. Override per build with --cutoff.
+# dev_fraction: share of pre-cutoff records (by stable hash of the record key) kept as dev.
+# undated_test_fraction: share of records with no usable date that go to test (by
+#   stable hash), for sources such as CWE and CAPEC. The report flags these test sets,
+#   since base models have probably seen these catalogs.
+# raw_dir: where fetched sources live (data/raw/catalogs, data/raw/sources/<name>).
+#   $CYBERCTI_RAW_DIR overrides it, so worker worktrees can read one shared copy.
+# out_dir: where `python -m cybercti.data.build` writes <task>_<split>.jsonl.
+cutoff_date: "2025-07-01"
+seed: 42
+dev_fraction: 0.05
+undated_test_fraction: 0.10
+raw_dir: data/raw
+out_dir: data/processed/tasks

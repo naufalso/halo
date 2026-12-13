@@ -1,0 +1,9 @@
+# Open models, full sets: SEVENLLM-Qwen1.5-14B (greedy) at max_tokens 4096, the cap of its
+# selection-sample rerun (sevenllm_note.txt in CyberCTI-s5-eval). At 16,384 the full set does not fit
+# in one job: the model has no grouped-query attention, so long replies fill the KV cache (9 at once,
+# about 290 tokens/s). On every 20th full-set item at 16,384 (sizing run size_full_sevenllm14b_e20,
+# cancelled after 973 of 1,012 replies; 39 unfinished, 9 generating and 30 queued), all 973 finished
+# replies stopped under 4,096 tokens. On the 1,610 selection-sample CTIBench and general replies at
+# 16,384, 13 ran past 4,096 to the cap and 1 stopped between 4,096 and 16,384.
+# RUN_NAME MODEL [KEY=VALUE ...]
+full_sevenllm14b sevenllm14b MAX_TOKENS=4096

@@ -1,0 +1,83 @@
+# Stage 4 work item B: hint rewrites (STaR rationalization) for never-solved SFT-pool items.
+# Read by scripts/stage4_hint_rewrites.py; run by scripts/slurm/stage4_hint_gemma.sbatch.
+# Decision 3 in docs/stages/04_data_augmentation.md. Gemma gets the gold answer as a hint;
+# kept traces are stored under the original prompt (no hint) with source hint_r1.
+
+seed: 42
+source: hint_r1
+replies_per_item: 2
+
+# Input from work item A (the coordinator's SFT builder, v2: weak tasks only, user decision Dec 5
+# about 22:30): full items, already ordered and
+# cut to 2.5 times each task's quota. Generation covers every item in the file.
+input: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sft/v2/never_solved.jsonl
+quotas: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sft/v2/hint_quotas.json
+
+# Pass rules (decision 1) come from the coordinator's module and config, loaded by path so
+# both work items apply the same rule. Their sha256 is recorded in run_meta.json.
+stage4_module: $PROJECT_DIR/workspace/CyberCTI-stage4/src/cybercti/data/stage4.py
+sft_config: $PROJECT_DIR/workspace/CyberCTI-stage4/configs/stage4_sft.yaml
+
+catalog_dir: $PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs
+model: google/gemma-4-26B-A4B-it
+model_revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+
+# Appended to the original user turn, after a blank line. {answer} is the gold JSON.
+hint_template: |-
+  Reference answer: {answer}
+
+  This reference answer is correct. In your thinking, reason as an analyst who reaches it on their own: work it out step by step from the input above and your knowledge of MITRE ATT&CK, CWE, CAPEC and CVSS, and note which evidence in the input supports each part of the answer. Do not mention this reference, a hint, or that the answer was given to you. Your visible reply must contain only the answer in the required output format (a JSON object, in a json code block if you like), with no explanation outside it.
+
+# Masked-answer recovery check: original prompt plus the masked reasoning, thinking off.
+recovery:
+  tries: 3
+  max_tokens: 2048
+  control: true          # same call without the notes, to give a per-item baseline
+  template: |-
+    Below are working notes another analyst wrote about this input. Some identifiers, names and metric values in the notes are replaced with [MASKED]. Use the input and the notes to give the answer in the required reply format. Reply with the JSON object only.
+
+    <notes>
+    {notes}
+    </notes>
+
+# Leak filter: a trace is dropped when its reasoning or reply matches any pattern
+# (Python regex, case-insensitive). Built from the smoke outputs; base rates on the
+# unhinted r1 traces are reported next to the hit counts.
+leak_patterns:
+  hint: '\bhint(s|ed)?\b'
+  reference_answer: '\breference (answer|solution|output|label|vector|mapping|response|json)\b'
+  this_reference: '\b(this|the) reference\b(?! to)'
+  given_answer: '\b(given|provided|expected|supplied|target|stated|official) (answer|solution|label|vector|mapping|output)\b'
+  correct_answer: '\bcorrect (answer|solution|label|vector|mapping)\b'
+  told_answer: '\b(told|given|provided with)\b[^.\n]{0,20}\b(the )?(answer|solution|correct)\b'
+  user_gave: '\bthe user (has )?(gave|gives|given|provided|provides|supplied|says|said|states|stated|mentions|mentioned|told|tells)\b[^.\n]{0,40}\b(answer|solution|vector|reference)\b'
+  prompt_says: '\b(prompt|instructions?|task) (says|states|gives|provides|includes|contains|mentions)\b[^.\n]{0,40}\b(answer|solution|reference)\b'
+  instruction_echo: '\b(do not|don''t|must not|should not|shouldn''t|not to|never) (mention|reference|refer to|reveal|cite) (the|this|a|that)\b'
+  from_scratch: '\bfrom scratch\b|\bon (my|our) own\b'
+  work_backward: '\bwork(ing|ed)? backwards?\b|\breverse[- ]engineer'
+  answer_key: '\banswer key\b|\bground[- ]truth\b|\bgold (answer|label|standard)\b'
+  already_known: '\balready (know|knew|given|provided|have the answer)\b'
+  justify_given: '\b(justify|rationali[sz]e|confirm|match(es)?|align(s)? with|consistent with)\b[^.\n]{0,25}\b(given|provided|reference|expected|target)\b'
+
+# 13-gram decontamination of the assistant text (reasoning plus reply), with per-file
+# template n-grams dropped as in src/cybercti/data/dedup.py.
+decon:
+  ngram: 13
+  shingle_size: 5
+  template_max_doc_freq: 0.01
+  benchmarks_glob: $PROJECT_DIR/workspace/CyberCTI/data/processed/benchmarks/*.jsonl
+  cti_test_glob: $PROJECT_DIR/workspace/CyberCTI/data/processed/stage3/2025-07-01/tasks/*_test.jsonl
+
+# Unhinted r1 traces chosen by work item A, used for leak-pattern base rates and lengths.
+r1_traces: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sft/v2/cti_traces.jsonl
+
+# r1 shard inputs (full items), used by the selftest mode to look up gold answers.
+r1_items_glob: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r1/shard_??.jsonl
+
+# Decoy-hint control (coordinator request): a plausible wrong answer of the same type through
+# the same pipeline, scored against the decoy. Decoy traces go to decoy_traces.jsonl for judge
+# calibration and never into training data. Methods are recorded in run_meta.json and report.md.
+decoy:
+  total: 100
+  min_per_task: {t05: 15, t06: 15, t14: 15}   # t05 has no items in the v2 list
+  skip_tasks: [t18]   # a claims list with evidence; no single plausible wrong answer

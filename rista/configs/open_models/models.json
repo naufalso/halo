@@ -1,0 +1,201 @@
+[
+  {
+    "name": "base Gemma 4 26B-A4B (reference)",
+    "role": "base",
+    "family": "Gemma 4",
+    "tier": "26B-A4B",
+    "route": "local, bf16 (stage 4 run)",
+    "sampling": "temperature 1.0, top_p 0.95, top_k 64, thinking on",
+    "run": "$PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/eval/base_ext_cap300",
+    "general_run": "$PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/eval/base_rec_cap300",
+    "id": "gemma_base"
+  },
+  {
+    "name": "R9 (ours, Gemma 4 26B-A4B mid-training + SFT)",
+    "role": "r9",
+    "family": "Gemma 4",
+    "tier": "26B-A4B",
+    "route": "local, bf16 (stage 4 run)",
+    "sampling": "temperature 1.0, top_p 0.95, top_k 64, thinking on",
+    "run": "$PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/eval/r9_midsft_v2tok25label_ep2_full",
+    "id": "r9",
+    "pair_base": "gemma_base"
+  },
+  {
+    "name": "RedSage-Qwen3-8B-Ins (reference)",
+    "family": "Qwen3 (CTI specialist)",
+    "tier": "8B",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 0.7, top_p 0.8, top_k 20; no thinking mode",
+    "run": "cmp1_redsage8b",
+    "id": "redsage",
+    "pair_base": "qwen3_nothink"
+  },
+  {
+    "name": "Foundation-Sec-8B-Instruct (reference)",
+    "family": "Llama 3.1 (CTI specialist)",
+    "tier": "8B",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 0.3, top_p 0.9; no thinking mode",
+    "run": "cmp1_foundationsec8b",
+    "id": "fs8b",
+    "pair_base": "llama31"
+  },
+  {
+    "name": "Qwen3.5-9B",
+    "family": "Qwen",
+    "tier": "8B",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 1.0, top_p 0.95, top_k 20, presence penalty 1.5; thinking on",
+    "run": "cmp1_qwen35_9b"
+  },
+  {
+    "name": "Nemotron-3.5-Lightning-30B-A3B",
+    "family": "Nemotron",
+    "tier": "30B MoE",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 1.0, top_p 0.95; thinking on",
+    "run": "cmp1_nemotron35_lightning"
+  },
+  {
+    "name": "Muse-Glimmer-30B",
+    "family": "Muse",
+    "tier": "30B",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 1.0, top_p 0.95, top_k 64; reasoning on (template default)",
+    "run": "cmp1_muse_glimmer30b"
+  },
+  {
+    "name": "Qwen3.8-27B",
+    "family": "Qwen",
+    "tier": "27B dense",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 1.0, top_p 0.95, top_k 20; thinking on",
+    "run": "cmp1_qwen38_27b"
+  },
+  {
+    "name": "gpt-oss-120b",
+    "family": "gpt-oss",
+    "tier": "120B MoE",
+    "route": "Nebius API, fp4 (provider stated)",
+    "sampling": "temperature 1.0, top_p 1.0; reasoning effort medium",
+    "run": "cmp1_gptoss120b"
+  },
+  {
+    "name": "Nemotron-3.5-Super-VL-120B-A12B",
+    "family": "Nemotron",
+    "tier": "120B MoE",
+    "route": "Nebius API, fp4 (provider stated)",
+    "sampling": "temperature 1.0, top_p 0.95; thinking default",
+    "run": "cmp1_nemotron35super"
+  },
+  {
+    "name": "DeepSeek-V4.1-Flash-1017",
+    "family": "DeepSeek",
+    "tier": "frontier",
+    "route": "Nebius API, fp4 (provider stated)",
+    "sampling": "temperature 1.0, top_p 1.0; thinking default",
+    "run": "cmp1_dsv41flash"
+  },
+  {
+    "name": "GLM-5.3-Flash",
+    "family": "GLM",
+    "tier": "frontier (320B-A18B)",
+    "route": "Nebius API, fp4 (provider stated)",
+    "sampling": "temperature 1.0, top_p 0.95; reasoning effort max (default)",
+    "run": "cmp1_glm53flash"
+  },
+  {
+    "name": "MiST-8B (CTI mid-trained from Qwen3-8B-Base)",
+    "family": "Qwen3 (CTI specialist)",
+    "tier": "8B",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 0.7, top_p 0.8, top_k 20 (Qwen3-8B non-thinking, as the card); thinking off as the card states",
+    "run": "cmp1_mist8b",
+    "id": "mist8b",
+    "pair_base": "qwen3_nothink"
+  },
+  {
+    "name": "MiST-30B-A3B (CTI mid-trained; same base family as Nemotron-3.5-Lightning-30B)",
+    "family": "Nemotron-H (CTI specialist)",
+    "tier": "30B MoE",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 1.0, top_p 0.95 (NVIDIA base settings); thinking off as the card states",
+    "run": "cmp1_mist30b3"
+  },
+  {
+    "name": "SEVENLLM-Qwen1.5-14B (CTI specialist, arXiv 2405.03446)",
+    "family": "Qwen1.5 (CTI specialist)",
+    "tier": "14B",
+    "route": "local, bf16, vLLM",
+    "sampling": "greedy (temperature 0, the card gives no sampling); no thinking mode; repo ChatML template with im_end added as stop token; 32k context",
+    "run": "cmp1_sevenllm14b"
+  },
+  {
+    "id": "qwen3_nothink",
+    "name": "Qwen3-8B, thinking off (base of RedSage and MiST-8B)",
+    "family": "Qwen3",
+    "tier": "8B",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 0.7, top_p 0.8, top_k 20; thinking off",
+    "run": "pairs_qwen3_8b_nothink"
+  },
+  {
+    "id": "qwen3_think",
+    "name": "Qwen3-8B, thinking on",
+    "family": "Qwen3",
+    "tier": "8B",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 0.6, top_p 0.95, top_k 20; thinking on",
+    "run": "pairs_qwen3_8b_think"
+  },
+  {
+    "id": "llama31",
+    "name": "Llama-3.1-8B-Instruct (base of Foundation-Sec and Primus)",
+    "family": "Llama 3.1",
+    "tier": "8B",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 0.6, top_p 0.9; no thinking mode",
+    "run": "pairs_llama31_8b"
+  },
+  {
+    "id": "fs11",
+    "name": "Foundation-Sec-1.1-8B-Instruct",
+    "family": "Llama 3.1 (CTI specialist)",
+    "tier": "8B",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 0.3, top_p 0.9; no thinking mode",
+    "run": "pairs_foundationsec11",
+    "pair_base": "llama31"
+  },
+  {
+    "id": "fsr",
+    "name": "Foundation-Sec-8B-Reasoning",
+    "family": "Llama 3.1 (CTI specialist)",
+    "tier": "8B",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 0.6, top_p 0.95, repetition penalty 1.1; reasoning on (minimax_m2 parser)",
+    "run": "pairs_foundationsec8b_reasoning",
+    "pair_base": "llama31"
+  },
+  {
+    "id": "primus_m",
+    "name": "Llama-Primus-Merged",
+    "family": "Llama 3.1 (CTI specialist)",
+    "tier": "8B",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 0.6, top_p 0.9; no thinking mode",
+    "run": "pairs_primus_merged",
+    "pair_base": "llama31"
+  },
+  {
+    "id": "primus_r",
+    "name": "Llama-Primus-Reasoning",
+    "family": "Llama 3.1 (CTI specialist)",
+    "tier": "8B",
+    "route": "local, bf16, vLLM",
+    "sampling": "temperature 0.6, top_p 0.9; reasoning model, reasoning removed by the scorer fallback",
+    "run": "pairs_primus_reasoning",
+    "pair_base": "llama31"
+  }
+]

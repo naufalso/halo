@@ -1,0 +1,29 @@
+# TF-SFT1 (thinking-off fix, SFT test 1) on Modal: the cluster config configs/train/halo/tf_sft1_full.yaml trained as it
+# is (paths only changed), from RL v5 GRPO checkpoint-200 (RISTA), on the TF-SFT1 train file. User approved paid Modal
+# for TF-SFT1 on Dec 13 (cap 40 USD for training, its dev evals and the upload). Read by cybercti.halo_from_ckpt and
+# the train_from_ckpt function of scripts/modal/halo_pipeline.py (see configs/modal/from_ckpt_v51.yaml for the layout).
+#   init: checkpoint-200 goes to the runs volume at /<tag>/scaleup_rl_v5_grpo/checkpoint-200 (CLUSTER_PREFIX_MAP maps
+#     $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v5/runs/ to /runs/<tag>/).
+#   data: the train file goes to the cache volume at /local/outputs/scaleup/tf_sft1/data/tf_sft1_train.jsonl.
+# Estimate: 13,800 rows, about 20 to 25M tokens packed at 16,384 per row and 4 ranks, so about 330 to 400 steps;
+# steps_per_epoch 550 gives margin (the cost guard stops a run at 1.2 times the estimate). 2.65 s per step as v5.1 (Modal smoke 2.58 s).
+name: tf_sft1
+init:
+  cluster_dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v5/runs/scaleup_rl_v5_grpo/checkpoint-200
+  step: 200
+  files: 41
+  bytes: 97320882761
+  sha256:
+    config.json: b5196aa43813b3673435710a235a4e59aac2d840f7006ad0d3161432ad62914f
+    model.safetensors.index.json: 399730ab92bcace3ada49e5f3c72edf6d121904e5ea0ba346a4162b16a641408
+    trainer_state.json: e40425afbf4da338a6413e331bfc9266367d93e3f4a525a8058f66de5782969f
+runs:
+- name: tf_sft1
+  cluster_config: configs/train/halo/tf_sft1_full.yaml
+  sha256sums: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/tf_sft1/data/SHA256SUMS
+  data_sha256:
+    tf_sft1_train.jsonl: 2c7dfb1dcd4250b1ac610421d0ea390941ac3124a65caf5054a17732266ea34e
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 550, sec_per_step: 2.65, startup_min: 8, save_min: 3}

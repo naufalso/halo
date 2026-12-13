@@ -1,0 +1,22 @@
+# Stage 4 sampling run r2 (for SFT v2): more items of the large tasks, 4 replies each.
+# Asked by the user on Dec 5 about 23:10 ("scale up ... to boost performance"). Same rules as
+# configs/stage4_sampling.yaml; items sampled in r1 and the Stage 5 RL candidates are excluded.
+# Run: RUN_DIR=outputs/stage4/sampling/r2 N_SAMPLES=4 sbatch scripts/slurm/stage4_sample_gemma.sbatch
+
+cutoff: "2025-07-01"
+seed: 43
+data_dir: $PROJECT_DIR/workspace/CyberCTI/data/processed/stage3/2025-07-01
+manifest: data/manifests/datasets.yaml
+shards: 8
+
+exclude_ids_from:
+  - outputs/stage4/sampling/r1/shard_??.jsonl
+  - outputs/stage4/rl/v2/rl_candidates.jsonl
+
+# Weak tasks (t06, t14) get every item left; the others 4,000 (t12 and t13 sit at the task cap).
+default_budget: 4000
+budgets: {t06: 4000, t12: 2000, t13: 2000}
+max_answer_share: 0.05
+t06_max_assigner_share: 0.25
+
+tasks: [t04, t05, t06, t12, t13, t14]

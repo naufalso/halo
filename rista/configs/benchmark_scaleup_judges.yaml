@@ -1,0 +1,213 @@
+# Judges, prices, caps and limits for the benchmark test coverage scale-up (Phase 2 and 3).
+# Read by src/cybercti/benchlabel/ (the shared labelling kit, Phase 2 task K).
+# User decision 1 (Dec 10): three voters from three providers and model families; hard caps
+# over pilot and scale together, enforced by a ledger reserved before every call. OpenAI models
+# only through api.openai.com. Never a Gemma model, a CyberCTI checkpoint or a Meta
+# -contributor model (refused in code at load and before every call). Judge outputs are test
+# labels only, never training data.
+
+env_file: $PROJECT_DIR/workspace/CyberCTI/.env
+banned_model_substrings: [contributor, gemma, cybercti, risys-lab, naufalso, rista, redsage]
+
+ledger:
+  dir: $PROJECT_DIR/workspace/CyberCTI/outputs/benchmark_scaleup/phase2/ledger
+  # fcntl held across two nodes in the Dec 10 test (kit/locktest/fcntl_run1/check.json);
+  # mkdir is the fallback.
+  lock_mode: fcntl
+  # A provider stops when more than error_max of its last error_window calls ended in an error
+  # after retries (more than 10% of 50).
+  error_window: 50
+  error_max: 5
+
+# Caps in USD over pilot and scale together. Track sub-caps: A, D, E, B and the orchestrator
+# reserve; a call is refused when it would pass either the provider cap or its track sub-cap.
+providers:
+  openai:
+    base_url: https://api.openai.com/v1
+    key_env: OPENAI_API_KEY
+    cap_usd: 90
+    track_caps: {A: 62, D: 6, E: 14, B: 0, reserve: 8}
+    rpm: 300
+    max_concurrency: 8
+    request_timeout_s: 300
+    max_retries: 4
+    max_rate_limit_retries: 8
+    stale_s: 2400
+  meta:
+    base_url: https://api.meta.ai/v1
+    key_env: META_API_KEY
+    cap_usd: 90
+    track_caps: {A: 62, D: 6, E: 14, B: 0, reserve: 8}
+    # Account limit 3,000 RPM for muse-spark-1.3 and muse-wonder-1.0 (pricing-rate-limits page).
+    rpm: 300
+    max_concurrency: 8
+    request_timeout_s: 300
+    max_retries: 4
+    max_rate_limit_retries: 8
+    stale_s: 2400
+  baseten:
+    base_url: https://inference.baseten.co/v1
+    key_env: BASETEN_API_KEY
+    cap_usd: 40
+    # Dec 10: 3 USD moved from reserve to D (orchestrator message msg_5d791e170dd9, t19 options A and B).
+    # Dec 11: 6 USD moved from A to D (orchestrator task_4316ca3787b0, t19 behavioural cross-check).
+    track_caps: {A: 22, D: 12, E: 6, B: 0, reserve: 0}
+    # The account allows about 12 requests per minute in all; tracks A, D and E share it.
+    rpm: 10
+    max_concurrency: 4
+    request_timeout_s: 600
+    max_retries: 4
+    max_rate_limit_retries: 10
+    stale_s: 4200
+
+# Prices in USD per million tokens, fetched live on Dec 10 2026 into
+# outputs/benchmark_scaleup/phase2/kit/prices_20261210/ (fetch_log.jsonl has URL and time).
+# reasoning_in_completion: true when completion_tokens already includes the reasoning tokens
+# (then they are not added again); set from the smoke test.
+models:
+  gpt-6.2-sol:
+    provider: openai
+    input: 2.00
+    cached_input: 0.10
+    output: 10.00
+    # OpenAI usage reports prompt_tokens_details.cache_write_tokens; priced at the 30m write rate.
+    cache_write_input: 2.50
+    reasoning_in_completion: true
+    source: "https://platform.openai.com/docs/pricing, Standard table, short context (fetched 2026-12-10, openai_pricing_platform.html); OpenRouter reference openai/gpt-6.2-sol 2.00/10.00/0.10 matches"
+  gpt-6.1-terra:
+    provider: openai
+    input: 1.00
+    cached_input: 0.05
+    output: 5.00
+    cache_write_input: 1.25
+    reasoning_in_completion: true
+    source: "https://developers.openai.com/api/docs/models/gpt-6.1-terra, Pricing, Standard text tokens (fetched 2026-12-10, openai_model_gpt-6.1-terra.html); OpenRouter reference openai/gpt-6.1-terra 1.00/5.00/0.05 matches"
+  muse-spark-1.3:
+    provider: meta
+    input: 1.25
+    cached_input: 0.15
+    output: 4.25
+    reasoning_in_completion: true
+    source: "https://developer.meta.ai/docs/pricing-rate-limits, Muse Spark Standard mode (fetched 2026-12-10, meta_pricing_rate_limits.html); OpenRouter reference meta/muse-spark-1.3 matches"
+  muse-wonder-1.0:
+    provider: meta
+    input: 4.00
+    cached_input: 0.20
+    output: 20.00
+    reasoning_in_completion: true
+    source: "https://developer.meta.ai/docs/pricing-rate-limits, Muse Wonder Standard mode (fetched 2026-12-10, meta_pricing_rate_limits.html)"
+  deepseek-ai/DeepSeek-V4-Pro-0813:
+    provider: baseten
+    input: 1.32
+    cached_input: 0.132
+    output: 3.96
+    reasoning_in_completion: true
+    source: "https://www.baseten.co/pricing/, Model APIs, DeepSeek V4 Pro 0813 (fetched 2026-12-10, baseten_pricing.html)"
+  deepseek-ai/DeepSeek-V4.1-Flash-1017:
+    provider: baseten
+    input: 0.30
+    cached_input: 0.007
+    output: 1.20
+    reasoning_in_completion: true
+    source: "https://www.baseten.co/pricing/, Model APIs, DeepSeek V4.1 Flash 1017 (fetched 2026-12-10, baseten_pricing.html)"
+  # Track A V2 candidates (coordinator message, Dec 10 12:3x): a third model family for slot V2.
+  # Prices fetched 2026-12-10 12:34 UTC into outputs/benchmark_scaleup/phase2/track_A/prices_20261210_v2cand/;
+  # the Baseten /v1/models list of the kit (models_20261210) gives the same prices.
+  zai-org/GLM-5.3:
+    provider: baseten
+    input: 1.40
+    cached_input: 0.14
+    output: 4.40
+    reasoning_in_completion: true
+    source: "https://www.baseten.co/pricing/, Model APIs, GLM-5.3 (fetched 2026-12-10, track_A/prices_20261210_v2cand/baseten_pricing.html)"
+  nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B:
+    provider: baseten
+    input: 0.60
+    cached_input: 0.12
+    output: 2.40
+    reasoning_in_completion: true
+    source: "https://www.baseten.co/pricing/, Model APIs, NVIDIA Nemotron 3 Ultra (fetched 2026-12-10, track_A/prices_20261210_v2cand/baseten_pricing.html)"
+
+# Voters. token_param is the request field that bounds the reply; max_tokens also bounds the
+# reservation (worst case = estimated input x input price + max_tokens x output price).
+voters:
+  V1:
+    provider: openai
+    model: gpt-6.2-sol
+    token_param: max_completion_tokens
+    max_tokens: 8192
+    params: {reasoning_effort: medium}
+  V2:
+    provider: meta
+    model: muse-spark-1.3
+    token_param: max_tokens
+    max_tokens: 8192
+    params: {}
+  V3:
+    provider: baseten
+    model: deepseek-ai/DeepSeek-V4-Pro-0813
+    token_param: max_tokens
+    max_tokens: 8192
+    params: {reasoning_effort: medium}
+    extra_body: {thinking: {type: enabled}}
+
+# Replacements, used by name; each fills the slot of a voter (its votes are recorded with that
+# slot as voter and its own name as voter_name). V3_flash when V4 Pro is not served or too slow; V1_meta when
+# OpenAI never arrives (a second Meta model as the third vote).
+alternates:
+  V3_flash:
+    slot: V3
+    provider: baseten
+    model: deepseek-ai/DeepSeek-V4.1-Flash-1017
+    token_param: max_tokens
+    max_tokens: 8192
+    params: {reasoning_effort: medium}
+    extra_body: {thinking: {type: enabled}}
+  V1_meta:
+    slot: V1
+    provider: meta
+    model: muse-wonder-1.0
+    token_param: max_tokens
+    max_tokens: 8192
+    params: {}
+
+  # Substitutes for slot V2 (Dec 10 decision): asked in order when muse-spark-1.3 refuses a prompt
+  # on content (HTTP 400 content_policy_violation).
+  V2_wonder:
+    slot: V2
+    provider: meta
+    model: muse-wonder-1.0
+    token_param: max_tokens
+    max_tokens: 8192
+    params: {}
+  V2_terra:
+    slot: V2
+    provider: openai
+    model: gpt-6.1-terra
+    token_param: max_completion_tokens
+    max_tokens: 8192
+    params: {reasoning_effort: medium}
+
+  # Track A V2 candidates (third model family), compared on calibration under prompt v3.
+  V2_glm:
+    slot: V2
+    provider: baseten
+    model: zai-org/GLM-5.3
+    token_param: max_tokens
+    max_tokens: 8192
+    params: {}
+  V2_nemotron:
+    slot: V2
+    provider: baseten
+    model: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B
+    token_param: max_tokens
+    max_tokens: 8192
+    params: {}
+
+# Per slot, the substitutes asked in order after a content refusal. Their votes record
+# substitute_for: <slot> and their own model ID; a slot refused on every route leaves the item
+# with two votes (agreement two_votes_only).
+substitutes:
+  V2: [V2_wonder, V2_terra]
+
+active_voters: [V1, V2, V3]

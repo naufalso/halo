@@ -1,0 +1,43 @@
+# Stage 5 smoke: LoRA SFT on 50 Stage 4 r1 traces, 1 H200. Checks the run trains and saves an adapter.
+# Template and mask follow Halo's Gemma 4 RL recipes (gemma4-reasoning-effort.jinja, force_chat_template).
+# Gemma 4 26B-A4B (D1), local snapshot of revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52.
+model_name_or_path: $PROJECT_DIR/hf_home/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+moe_balancing: none
+attn_implementation: sdpa
+dataset:
+- $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/smoke/sft_50.jsonl
+conversation_field: messages
+chat_template: /workspace/jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+assistant_message_template: "<|turn>model\n"
+train_on_completions_only: true
+pad_token: <pad>
+max_length: 16384
+packing: true
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+expert_parallel_size: 1
+learning_rate: 1.0e-04
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+lr_scheduler_type: cosine
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+eval_strategy: "no"
+seed: 42
+max_steps: 12
+warmup_steps: 2
+save_strategy: steps
+save_steps: 12
+save_only_model: true
+output_dir: $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/smoke/ckpt_sft_lora_50

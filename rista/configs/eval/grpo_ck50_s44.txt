@@ -1,0 +1,2 @@
+# RL v5 GRPO step 50 public full sets, seed 44 only (the 3-seed run 1955537 timed out with seed 44 at 20,424 of 20,536 items; seeds 42 and 43 were complete). RUN_NAME KIND CKPT PARTS SEEDS THINKING
+su_v5_rl_ck50_final_s44 full $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v5/runs/scaleup_rl_v5_grpo/checkpoint-50 final 44 on

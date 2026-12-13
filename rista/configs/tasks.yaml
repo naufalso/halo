@@ -1,0 +1,350 @@
+# Task and benchmark registry. See docs/02_tasks.md, docs/03_rewards.md, and docs/decisions.md.
+tasks:
+  - id: t01
+    name: CVE -> exploitation technique
+    scorer: technique
+    reply_format: technique
+    reply_key: technique
+    allowed_splits: [train, dev, test]
+    has_minerva_score: true
+  - id: t02
+    name: CVE -> primary impact
+    scorer: technique
+    reply_format: technique
+    reply_key: technique
+    allowed_splits: [train, dev, test]
+    has_minerva_score: true
+  - id: t03
+    name: CVE + primary impact -> secondary impact
+    scorer: technique
+    reply_format: technique
+    reply_key: technique
+    allowed_splits: [train, dev, test]
+    has_minerva_score: true
+  - id: t04
+    name: CVE -> CWE
+    scorer: cwe_soft_f1
+    reply_format: cwe
+    reply_key: cwe
+    allowed_splits: [train, dev, test]
+    has_minerva_score: true
+  - id: t05
+    name: CVE -> CVSS v3.1 vector
+    scorer: cvss_v31
+    reply_format: vector
+    reply_key: vector
+    allowed_splits: [train, dev, test]
+    has_minerva_score: true
+  - id: t06
+    name: CVE -> CVSS v4.0 vector
+    scorer: cvss_v40
+    reply_format: vector
+    reply_key: vector
+    allowed_splits: [train, dev, test]
+    has_minerva_score: false
+  - id: t07
+    name: Sentinel KQL rule -> technique
+    scorer: technique
+    reply_format: technique
+    reply_key: technique
+    allowed_splits: [train, dev, test]
+    has_minerva_score: true
+  - id: t08
+    name: Splunk SPL detection -> technique
+    scorer: technique
+    reply_format: technique
+    reply_key: technique
+    allowed_splits: [train, dev, test]
+    has_minerva_score: true
+  - id: t09
+    name: Atomic Red Team procedure -> technique
+    scorer: technique
+    reply_format: technique
+    reply_key: technique
+    allowed_splits: [train, dev, test]
+    has_minerva_score: true
+  - id: t10
+    name: Sigma rule -> technique
+    scorer: technique
+    reply_format: technique
+    reply_key: technique
+    allowed_splits: [test]
+    has_minerva_score: true
+  - id: t11
+    name: Sigma rule -> tactics
+    scorer: set_f1
+    reply_format: tactics
+    reply_key: tactics
+    allowed_splits: [test]
+    has_minerva_score: true
+  - id: t12
+    name: ATT&CK procedure example -> technique
+    scorer: technique
+    reply_format: technique
+    reply_key: technique
+    allowed_splits: [train, dev, test]
+    has_minerva_score: true
+  - id: t13
+    name: Procedure example -> tactics
+    scorer: set_f1
+    reply_format: tactics
+    reply_key: tactics
+    allowed_splits: [train, dev, test]
+    has_minerva_score: true
+  - id: t14
+    name: Procedure example -> mitigations
+    scorer: mitigation_soft_f1
+    reply_format: mitigations
+    reply_key: mitigations
+    allowed_splits: [train, dev, test]
+    has_minerva_score: true
+  - id: t15
+    name: Attribution
+    scorer: attribution
+    reply_format: groups
+    reply_key: groups
+    allowed_splits: [train, dev, test]
+    has_minerva_score: true
+  - id: t16
+    name: CAPEC example -> attack pattern
+    scorer: capec
+    reply_format: capec
+    reply_key: capec
+    allowed_splits: [train, dev, test]
+    has_minerva_score: true
+  - id: t17
+    name: CAPEC example -> CWE
+    scorer: cwe_soft_f1
+    reply_format: cwe
+    reply_key: cwe
+    allowed_splits: [train, dev, test]
+    has_minerva_score: true
+  - id: t18
+    name: Cited actor profile
+    scorer: cited_profile
+    reply_format: claims
+    reply_key: claims
+    allowed_splits: [train, dev, test]
+    has_minerva_score: false
+  - id: t19
+    name: Sigma rule writing
+    scorer: sigma_exec
+    reply_format: rule
+    reply_key: rule
+    allowed_splits: [train, dev, test]
+    has_minerva_score: false
+  - id: t20
+    name: CTI Named Entity Recognition
+    scorer: ner_f1
+    reply_format: entities
+    reply_key: entities
+    allowed_splits: [train, dev]
+    has_minerva_score: false
+  - id: t21
+    name: Catalog-grounded Cyber MCQ
+    scorer: mcq
+    reply_format: choice
+    reply_key: choice
+    allowed_splits: [train, dev]
+    has_minerva_score: false
+
+benchmarks:
+  - id: ctibench_taa
+    name: CTIBench Threat Actor Attribution (TAA)
+    scorer: attribution
+    reply_format: groups
+    reply_key: groups
+    allowed_splits: [test]
+    has_minerva_score: true
+  - id: ctibench_ate
+    name: CTIBench ATT&CK Technique Extraction (ATE)
+    scorer: technique
+    reply_format: technique
+    reply_key: technique
+    allowed_splits: [test]
+    has_minerva_score: true
+    technique_level: parent
+  - id: athenabench_taa
+    name: AthenaBench Threat Actor Attribution (TAA)
+    scorer: attribution
+    reply_format: groups
+    reply_key: groups
+    allowed_splits: [test]
+    has_minerva_score: true
+  - id: athenabench_ate
+    name: AthenaBench ATT&CK Technique Extraction (ATE)
+    scorer: technique
+    reply_format: technique
+    reply_key: technique
+    allowed_splits: [test]
+    has_minerva_score: true
+    technique_level: parent
+  - id: ctibench_mcq
+    name: CTIBench Multiple-Choice CTI Knowledge (MCQ)
+    scorer: mcq
+    reply_format: choice
+    reply_key: choice
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: ctibench_rcm
+    name: CTIBench Root Cause Mapping (RCM)
+    scorer: cwe_soft_f1
+    reply_format: cwe
+    reply_key: cwe
+    allowed_splits: [test]
+    has_minerva_score: true
+  - id: ctibench_vsp
+    name: CTIBench Vulnerability Severity Prediction (VSP)
+    scorer: cvss_v31
+    reply_format: vector
+    reply_key: vector
+    allowed_splits: [test]
+    has_minerva_score: true
+  - id: athenabench_ckt
+    name: AthenaBench CTI Knowledge Test (CKT)
+    scorer: mcq
+    reply_format: choice
+    reply_key: choice
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: athenabench_rcm
+    name: AthenaBench Root Cause Mapping (RCM)
+    scorer: cwe_soft_f1
+    reply_format: cwe
+    reply_key: cwe
+    allowed_splits: [test]
+    has_minerva_score: true
+  - id: athenabench_vsp
+    name: AthenaBench Vulnerability Severity Prediction (VSP)
+    scorer: cvss_v31
+    reply_format: vector
+    reply_key: vector
+    allowed_splits: [test]
+    has_minerva_score: true
+  - id: athenabench_rms
+    name: AthenaBench Risk Mitigation Strategies (RMS)
+    scorer: mitigation_soft_f1
+    reply_format: mitigations
+    reply_key: mitigations
+    allowed_splits: [test]
+    has_minerva_score: true
+  - id: cybermetric_500
+    name: CyberMetric 500 Cybersecurity MCQ (fully human-verified)
+    scorer: mcq
+    reply_format: choice
+    reply_key: choice
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: redsage_cti
+    name: RedSage-Bench CTI Frameworks MCQ
+    scorer: mcq
+    reply_format: choice
+    reply_key: choice
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: annoctr_ner
+    name: AnnoCTR CTI Named Entity Recognition
+    scorer: ner_f1
+    reply_format: entities
+    reply_key: entities
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: aptner_ner
+    name: APTNER CTI Named Entity Recognition
+    scorer: ner_f1
+    reply_format: entities
+    reply_key: entities
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: cyner_ner
+    name: CyNER MITRE Named Entity Recognition
+    scorer: ner_f1
+    reply_format: entities
+    reply_key: entities
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: azerg_ner
+    name: AZERG CTI Entity Extraction
+    scorer: ner_f1
+    reply_format: entities
+    reply_key: entities
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: cticonnect_ata
+    name: CTIConnect Attack Technique Attribution (ATA)
+    scorer: technique
+    reply_format: technique
+    reply_key: technique
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: cticonnect_atd
+    name: CTIConnect Attack Technique Detection (ATD)
+    scorer: technique
+    reply_format: technique
+    reply_key: technique
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: cticonnect_rcm
+    name: CTIConnect Root Cause Mapping (RCM)
+    scorer: cwe_soft_f1
+    reply_format: cwe
+    reply_key: cwe
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: cticonnect_vca
+    name: CTIConnect Vulnerability CWE Attribution (VCA)
+    scorer: cwe_soft_f1
+    reply_format: cwe
+    reply_key: cwe
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: cticonnect_esd
+    name: CTIConnect Exploit Scenario Detection (ESD -> CAPEC)
+    scorer: capec
+    reply_format: capec
+    reply_key: capec
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: cti_realm
+    name: CTI-REALM ATT&CK Technique Mapping
+    scorer: technique
+    reply_format: technique
+    reply_key: technique
+    allowed_splits: [test]
+    has_minerva_score: false
+    technique_level: parent
+  - id: ifeval
+    name: Google IFEval Instruction Following
+    scorer: ifeval
+    reply_format: ifeval
+    reply_key: instruction_id_list
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: mmlu_pro
+    name: MMLU-Pro General Reasoning (500-item stratified test subset)
+    scorer: mcq
+    reply_format: choice
+    reply_key: choice
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: math500
+    name: MATH-500 Mathematical Reasoning
+    scorer: math_exact
+    reply_format: math_answer
+    reply_key: answer
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: bfcl
+    name: Berkeley Function Calling Leaderboard (Simple AST)
+    scorer: tool_call_exact
+    reply_format: tool_calls
+    reply_key: tool_calls
+    allowed_splits: [test]
+    has_minerva_score: false
+  - id: refusal_set
+    name: XSTest Safety and Over-Refusal Set
+    scorer: refusal
+    reply_format: refusal
+    reply_key: should_refuse
+    allowed_splits: [test]
+    has_minerva_score: false

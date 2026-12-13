@@ -1,0 +1,30 @@
+{
+ "against": [
+  "data/processed/benchmarks/sigmahq_t10_test.jsonl",
+  "data/processed/benchmarks/sigmahq_t11_test.jsonl"
+ ],
+ "ngram": 13,
+ "step": "answer_overlap",
+ "created_utc": "2026-12-05T14:05:24+00:00",
+ "removed_by_reason": {
+  "answer_ngram": 2
+ },
+ "removed": [
+  {
+   "file": "data/processed/stage3/2025-07-01/tasks/t19_train.jsonl",
+   "id": "t19_train_f28e787e-69ca-480e-9f98-ab970e6d4bcc_seed42",
+   "matched_file": "data/processed/benchmarks/sigmahq_t10_test.jsonl",
+   "matched_id": "sigmahq_t10_0076",
+   "reason": "answer_ngram",
+   "score": 0.098214
+  },
+  {
+   "file": "data/processed/stage3/2025-07-01/tasks/t19_train.jsonl",
+   "id": "t19_train_55d8741c-fa32-4692-8109-410304961eb8_seed42",
+   "matched_file": "data/processed/benchmarks/sigmahq_t10_test.jsonl",
+   "matched_id": "sigmahq_t10_0076",
+   "reason": "answer_ngram",
+   "score": 0.081481
+  }
+ ]
+}

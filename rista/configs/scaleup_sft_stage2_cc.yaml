@@ -1,0 +1,23 @@
+# Scale-up v2, SFT Stage 2 CC-BY-SA traces (Dec 10, user approved): Gemma thinking-on traces on
+# the CC-BY-SA AnnoCTR t20 train items (sampling run r6cc). These rows go to their own file and
+# are never mixed into the main Stage 2 file (configs/scaleup_sft_stage2.yaml); the same t20
+# rules apply (exact ner_f1 1.0, empty-answer cap 25%). One task, so the task cap is off.
+# `extends` resolves one level: this file extends stage4_sft_v2.yaml.
+extends: configs/stage4_sft_v2.yaml
+
+runs:
+  # Dec 10, job 1892016: 5,210 AnnoCTR t20 items, Gemma thinking on, 4 replies.
+  - name: r6cc
+    dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sampling/r6cc
+    n_samples: 4
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2_cc/catalog/flags_r6cc.jsonl
+
+post_cutoff_exclusions: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/postcutoff_v2.2/exclusions.jsonl
+
+rl_holdout:
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rlvr_v2_final/b/rlvr_v2_items_cti.jsonl
+
+sft_only_tasks: [t20]
+t20_min_f1: 1.0
+answer_share_by_task: {t20: 0.25}
+task_share: 1.0

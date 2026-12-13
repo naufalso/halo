@@ -1,0 +1,25 @@
+# Stage 4 sampling: which frozen train items get 8 Gemma samples each.
+# Read by scripts/stage4_select_items.py. The samples serve two uses: SFT traces (replies
+# that pass the scorer) and per-item solve rates for picking Stage 5 RL prompts.
+# The D10 caps on common answers and on t06 assigners bound the selection here. The
+# final SFT and RL mixes can cap further.
+
+cutoff: "2025-07-01"
+seed: 42
+# Frozen train files: tasks/<task>_train.clean.jsonl under this folder (not in git).
+data_dir: $PROJECT_DIR/workspace/CyberCTI/data/processed/stage3/2025-07-01
+manifest: data/manifests/datasets.yaml
+shards: 8
+
+# Items per task. A task with fewer train items than its budget is taken whole.
+default_budget: 2000
+
+# Within a budgeted task, no single gold answer may fill more than this share of the
+# selection (D10: constant-answer floors on t03, t06, t14).
+max_answer_share: 0.05
+
+# t06 only: no single CVSS assigner (meta.extra.gold_source) may fill more than this
+# share (D10: 63% of t06 train labels come from cna@vuldb.com).
+t06_max_assigner_share: 0.25
+
+tasks: [t01, t02, t03, t04, t05, t06, t07, t08, t09, t12, t13, t14, t15, t16, t17, t18, t19]

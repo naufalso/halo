@@ -1,0 +1,24 @@
+# Stage 4 sampling run rlfull (worker V, Dec 6): the Stage 5 RL candidates that no run has
+# sampled (1,000 each of t04, t05, t12, t13, t14 and 950 of t06), 4 replies each, for the
+# flagged full-coverage SFT variant v2-full only. Approved by the coordinator on Dec 6 (step 5).
+# The RL list file does not change; v2 and v2-large never use this run.
+# Same sampler and settings as r2 and r3.
+
+cutoff: "2025-07-01"
+seed: 47
+data_dir: $PROJECT_DIR/workspace/CyberCTI/data/processed/stage3/2025-07-01
+manifest: data/manifests/datasets.yaml
+shards: 4
+
+include_ids_from:
+  - $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/rl/v1/rl_candidates.jsonl
+exclude_ids_from:
+  - $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r1/shard_??.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r2/shard_??.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/r3/shard_??.jsonl
+
+default_budget: 1000000
+max_answer_share: 0.05       # unused: no task exceeds its budget
+t06_max_assigner_share: 0.25  # unused
+
+tasks: [t04, t05, t06, t12, t13, t14]

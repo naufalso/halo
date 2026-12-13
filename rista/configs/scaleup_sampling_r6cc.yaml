@@ -1,0 +1,22 @@
+# Scale-up v2 sampling run r6cc (Dec 10, user approved): the CC-BY-SA AnnoCTR t20 train items, for
+# a separate CC-BY-SA SFT Stage 2 trace file (never mixed into the main Stage 2 file). Items the
+# SFT Stage 1 13-gram check dropped (benchmark or test overlap) are left out.
+# Run: RUN_DIR=$PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sampling/r6cc CONFIG=configs/scaleup_sampling_r6cc.yaml \
+#      sbatch scripts/slurm/stage4_select_items.sbatch
+#      RUN_DIR=... N_SAMPLES=4 sbatch --array=0-1 scripts/slurm/stage4_sample_gemma.sbatch
+
+cutoff: "2025-07-01"
+seed: 48
+data_dir: $PROJECT_DIR/workspace/CyberCTI/data/processed/stage3/2025-07-01/cc_by_sa
+manifest_rel_dir: data/processed/stage3/2025-07-01/cc_by_sa/tasks
+manifest: data/manifests/datasets.yaml
+shards: 2
+
+default_budget: 6000
+max_answer_share: 1.0
+t06_max_assigner_share: 0.25
+
+exclude_ids_from:
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sampling/r6_inputs/cc_decontam_ids.jsonl
+
+tasks: [t20]

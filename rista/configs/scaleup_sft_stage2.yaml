@@ -1,0 +1,99 @@
+# Scale-up v2, SFT Stage 2 CTI traces (thinking on; CLAUDE_HANDOFF.md Step 3 item 2), Dec 10.
+# SFT v2.2 (configs/stage4_sft_v2.2.yaml: 17.1 post-cutoff label rules with the strict t13 drop,
+# catalog flags judged against 17.1 with post-cutoff content dropped) plus two Gemma 4 26B-A4B
+# sampling runs, thinking on, 4 replies per item:
+#   r4: t04 and t05 train items never sampled before (configs/scaleup_sampling_r4.yaml)
+#   r5: t21 (15,000) and t20 (1,500) train items (configs/scaleup_sampling_r5.yaml)
+# The v2.2 runs and every v2.2 rule are unchanged. Additions:
+#   - t20 and t21 pass rules (src/cybercti/data/stage4.py passes) and both tasks in sft_only_tasks
+#   - the gold-answer cap counts the catalog entry of the correct t21 option (meta.extra.answer_id),
+#     since t21 answers are the letters A to D; t20 keeps its answer string with a 25% cap
+#   - rl_holdout is every RL list plus the RLVR v2 provisional reserve
+# `extends` resolves one level, so this file extends stage4_sft_v2.yaml and lists every run.
+# Run from the repository root: python scripts/stage4_build_sft.py --config configs/scaleup_sft_stage2.yaml --out <dir>
+extends: configs/stage4_sft_v2.yaml
+
+runs:
+  - name: r1
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r1
+    n_samples: 8
+    legacy_hash: true
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2/flags_r1.jsonl
+  - name: r2
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r2
+    n_samples: 4
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2/flags_r2.jsonl
+  - name: r3
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/r3
+    n_samples: 4
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2/flags_r3.jsonl
+  - name: t14cat_pilot
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/t14cat_pilot
+    n_samples: 4
+    prompt_variant: mitigation_catalog
+    priority: 1
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2/flags_t14cat_pilot.jsonl
+  - name: t14catq_pilot
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/t14catq_pilot
+    n_samples: 4
+    prompt_variant: mitigation_catalog_quiet
+    priority: 1
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2/flags_t14catq_pilot.jsonl
+  - name: t14cat
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/t14cat
+    n_samples: 4
+    prompt_variant: mitigation_catalog
+    priority: 1
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2/flags_t14cat.jsonl
+  - name: teacher1
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/teacher1_snapshot_v2.1
+    teacher: true
+    priority: 2
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2/flags_teacher1.jsonl
+  # Dec 10, job 1891049: 50,000 t04 and t05 items, Gemma thinking on, 4 replies.
+  - name: r4
+    dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sampling/r4
+    n_samples: 4
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/catalog/flags_r4.jsonl
+  # Dec 10, job 1891139: 15,000 t21 and 1,500 t20 items, Gemma thinking on, 4 replies.
+  - name: r5
+    dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sampling/r5
+    n_samples: 4
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/catalog/flags_r5.jsonl
+  # Dec 10, job 1892015: 904 t20 items (never sampled, or 0 of 4 correct in r5), Gemma thinking
+  # on, 8 replies (samples 4 to 7 are new seeds for the r5 items).
+  - name: r6
+    dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sampling/r6
+    n_samples: 8
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/catalog/flags_r6.jsonl
+
+post_cutoff_exclusions: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/postcutoff_v2.2/exclusions.jsonl
+
+# No item of any RL list gets a row: the Stage 4 RL list of v2.2, the Stage 5 RL item lists, the
+# rlfull sampling items and the final RLVR v2 CTI items (outputs/scaleup/rlvr_v2_final/b, Dec 10).
+rl_holdout:
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/rl/v1/rl_candidates.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/rl/items_v1_clean.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/rl/items_v2_clean.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/v2/sampling/rlfull/shard_??.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rlvr_v2_final/b/rlvr_v2_items_cti.jsonl
+
+sft_only_tasks: [t04, t05, t06, t12, t13, t14, t20, t21]
+
+# t20 (CTI NER) passes when the exact span-and-type set F1 (ner_f1) is at least this. 1.0 since
+# Dec 10 (user approved): the reply is the training target, so a partial match would teach wrong spans.
+t20_min_f1: 1.0
+
+# Gold-answer cap. t21: the catalog entry of the correct option, not the letter (four letters
+# under a 5% cap would keep about 4 rows). t20: the answer string, at 25%, the generator's
+# share of sentences without entities (EMPTY_SHARE_MAX), so empty answers stay at most a quarter.
+answer_cap_key: {t21: answer_id}
+# t13 0.15 (Dec 10, user approved): t13 has few distinct answers
+# (27 tactic sets), so a 5% cap keeps about 15% of the passing traces. t01 to t03 are split
+# tasks and keep answer_share_whole (0.25); v3a set them to 0.20 by mistake (about 30 fewer rows).
+answer_share_by_task: {t20: 0.25, t13: 0.15}
+
+# Task cap 0.25 (v2.2: 0.20), Dec 10 coordinator decision. At 0.20, t04, t05, t12 and t21 all hit
+# the cap, which pins the total at five times the other tasks (37,807 rows). At 0.25 no task
+# binds (about 53.6k rows, t04 the largest at about 24%); the other tasks keep the same rows.
+task_share: 0.25

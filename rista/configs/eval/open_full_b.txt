@@ -1,0 +1,3 @@
+# Open models, full sets: Llama-Primus-Merged alone (5% of its selection replies ran to the
+# 16,384-token cap, so it is the slowest 8B run). RUN_NAME MODEL [KEY=VALUE ...]
+full_primus_merged primus_merged

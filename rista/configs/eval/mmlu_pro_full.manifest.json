@@ -1,0 +1,18 @@
+{
+  "path": "$PROJECT_DIR/workspace/CyberCTI/outputs/coordinator/mmlu_full/mmlu_pro_full.jsonl",
+  "sha256": "517a0838bbd864204d9938316695f5d4e3bc3d462bd7e4059df05cb7928e2264",
+  "rows": 12032,
+  "task": "mmlu_pro",
+  "dataset": "TIGER-Lab/MMLU-Pro",
+  "split": "test",
+  "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+  "parquet_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+  "frozen_subset": "data/processed/benchmarks/mmlu_pro.jsonl",
+  "frozen_subset_sha256": "7ed18dcc5919404ab1e2589af9760e121ca82c49b58824e439287656fc97fd5d",
+  "frozen_subset_lines_verbatim": 500,
+  "ids": "frozen subset ids for its 500 questions, mmlu_pro_q<question_id> for the rest",
+  "builder": "scripts/build_mmlu_pro_full.py (mmlu_pro_item in scripts/build_general_safety_benchmarks.py)",
+  "seed": 42,
+  "git_commit": "3d17309be9986964a1a2b177839bd9d24092aa18",
+  "git_dirty": true
+}

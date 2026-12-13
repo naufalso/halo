@@ -1,0 +1,2 @@
+# Official TIGER-Lab 5-shot CoT MMLU-Pro (see configs/eval/mmlu_official.txt), seed 42. RUN_NAME KIND CKPT PARTS SEEDS THINKING
+mmlu_official_v5_on full $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/scaleup_sft_stage2_v5_ep2_full/checkpoint-4060 mmlu_full 42 on

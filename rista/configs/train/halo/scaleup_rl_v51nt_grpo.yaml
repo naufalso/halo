@@ -1,0 +1,117 @@
+# Dec 12: scaleup_rl_v5_grpo.yaml started from MT-v2 + SFT-v5.1 + NER (S2 2 ep), used only if it beats v5 on the public set.
+# Changes: model_name_or_path and run_name. Same train items (rl_v5/train), 200 steps (2 epochs), lr 1e-6.
+# Dec 11: final RL on MT-v2 + SFT-v5 (S2 2 ep), which beat MT-v1 + SFT-v2 (RISTA) on the public benchmarks (CTI-15 70.1 vs 66.3).
+# Same settings as scaleup_rl_v3_grpo_ep2.yaml. Changes: start checkpoint, train items from a fresh hardness prescreen on
+# the v5 checkpoint (outputs/scaleup/rl_v5/prescreen, select into outputs/scaleup/rl_v5/train with the v5 Stage 2 files
+# added to the SFT overlap check) and run name. Dec 12: 2 epochs (user), 200 steps x 32 prompts over the 3,200 train rows, saves every 50; the step is picked by eval afterwards.
+# Launch: RUN=scaleup_rl_v51nt_grpo STEPS=200 CONFIG=configs/train/halo/scaleup_rl_v51nt_grpo.yaml \
+#   OUT_ROOT=$PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v51nt/runs WANDB_MODE=online \
+#   sbatch --time=20:00:00 scripts/slurm/stage5_rl_train_5gpu.sbatch
+#
+# Header of the source config follows.
+# Dec 11, 01:20: same as scaleup_rl_v3_grpo.yaml but from MT-v2 + SFT-v3 (S2 2 ep), which beat line A on dev (+1.25, SE 0.9). Items reused from line A's prescreen (their pass rates come from line A's model).
+# Scale-up RL v3, production online GRPO (plain GRPO, not SDPG: coordinator decision Dec 10, after the RLVR v2 smoke
+# where SDPG at beta 1.0 cost 15% more per step and lengthened CTI replies with slightly lower reward).
+# Settings are the R9 production run's (configs/train/halo/stage5_rl_r9.yaml, run rl_r9_dapo60) as carried by the
+# RLVR v2 smoke (configs/train/halo/stage5_rl_rlvr2_smoke_grpo.yaml); every change from the smoke config is marked
+# CHANGED below with its reason.
+# Data: outputs/scaleup/rl_v3/train/train_items.jsonl, written by scripts/scaleup_rl_v3.py select (job chained
+# after the hardness prescreen on the SFT Stage 2 checkpoint): RLVR v2 build b plus eligible never-solved items,
+# long general rows dropped, reward-spread rows only, 3,200 rows in the smoke run's stratum mix.
+# Launch (5 H200 like R9 and the smoke: trainer EP=4 on 4 GPUs, TP=1 rollout server on the 5th):
+#   RUN=scaleup_rl_v3_grpo STEPS=100 CONFIG=configs/train/halo/scaleup_rl_v3_grpo.yaml \
+#   OUT_ROOT=$PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v3/runs WANDB_MODE=online \
+#   sbatch --time=12:00:00 scripts/slurm/stage5_rl_train_5gpu.sbatch
+# Steps: 100 x 32 prompts = 3,200 prompts, each train row once. The RLVR v2 smoke ran 245.8 s/step with the same
+# settings and stratum mix (R9 ran 60 steps in 3h11m), so 100 steps is about 6.8 h plus start-up and four saves,
+# about 7.5 h; the 12 h limit leaves room for longer replies from the new SFT model. The launcher sets max_steps,
+# output_dir and the server ports on the command line.
+
+# --- Model ---
+# CHANGED: start from the SFT Stage 2 v3 main line (job 1894377, single save). checkpoint-LAST is resolved by the
+# launcher at job start to that run's only checkpoint-<N>.
+model_name_or_path: $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/scaleup_sft_stage2_v51nt_ep2_full/checkpoint-LAST
+# Same template as SFT Stage 2 (scaleup_sft_stage2_v3_full.yaml) and R9: thinking on, rendered as the eval renders it.
+chat_template: /workspace/jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+attn_implementation: sdpa
+moe_balancing: none
+expert_parallel_size: 4
+fsdp_reshard_after_forward: false
+ep_buffer_backend: legacy
+fp32_experts: true
+use_peft: false
+
+# --- Data (trainer view: id, task, prompt, reward_ref, base_n_pass, base_n; reward_ref rides in the answer column) ---
+# CHANGED: the gated RL v3 train set in place of the 384-row smoke sample.
+dataset: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v5/train/train_items.jsonl
+prompt_field: prompt
+answer_field: reward_ref
+max_prompt_length: 4096
+remove_unused_columns: false
+
+# --- Reward (cybercti source: CTI items by our eval scorer; general rows by kind: boxed_exact, mcq_letter, ifeval) ---
+# Graded score as in R9 and the smoke (the select step keeps rows whose scores spread, which is what this reward needs).
+rewards:
+  - source: cybercti
+    catalog_dir: $PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs
+    tokenizer_path: $PROJECT_DIR/hf_home/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+    reward_mode: score
+
+# --- GRPO (R9: DAPO loss, no KL, asymmetric clip, group-scaled rewards, 8 replies per prompt) ---
+beta: 0.0
+num_iterations: 1
+loss_type: dapo
+epsilon: 0.2
+epsilon_high: 0.28
+scale_rewards: group
+num_generations: 8
+temperature: 1.0
+mask_truncated_completions: true
+use_chunked_grpo_logprobs: true
+
+# --- Training (256 completions = 32 prompts x 8 per optimizer step: 1 per GPU x 64 accumulation x 4 data-parallel) ---
+# R9 learning rate and schedule unchanged (1e-6, constant after 5 warmup steps): the only setting run in production
+# so far; a constant rate also keeps the quarter checkpoints comparable.
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 64
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 1.0e-06
+lr_scheduler_type: constant_with_warmup
+warmup_steps: 5
+adam_beta1: 0.9
+adam_beta2: 0.95
+max_grad_norm: 1.0
+seed: 42
+
+# --- Lengths ---
+# 8,192 as R9 and the smoke; general rows whose replies run past prompt + 8,192 tokens were dropped before training
+# (coordinator, Dec 10), so truncation is mostly gone from the general rows rather than masked.
+max_completion_length: 8192
+
+# --- vLLM ---
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+vllm_server_timeout: 1800
+
+# --- Output and logging ---
+eval_strategy: "no"
+# CHANGED: saves on (the smoke saved none). Every 25 steps, a quarter of the 100-step run, so checkpoint-25, -50, -75
+# and -100 can each be evaluated. No save_total_limit (R9 kept 2, which would delete the early quarters); a full
+# model-only save is about 91 GB, 4 saves about 364 GB.
+save_strategy: steps
+save_steps: 50
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: wandb
+project_name: cybercti
+# CHANGED: run name (W&B project cybercti, online through the launcher's WANDB_MODE=online).
+run_name: scaleup_rl_v51nt_grpo
+log_completions: false
+save_completions: true
+num_completions_to_print: 16
+log_phase_times: true

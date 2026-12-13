@@ -1,0 +1,42 @@
+# Stage 5 comparison, recipe R13 stage 2: stage5_cmp_r9_midsft_v2tok25label_ep2_full.yaml byte for byte except the start
+# (r13_midtrain_pass2_full/checkpoint-LAST, resolved by the train script to the one checkpoint) and output_dir. Same data, 2 epochs, seed 42.
+# Record: outputs/stage5/compare/recipes.md.
+model_name_or_path: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/r13_midtrain_pass2_full/checkpoint-LAST
+moe_balancing: none
+attn_implementation: sdpa
+dataset:
+- $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/r9_data/sft_train.jsonl
+conversation_field: messages
+chat_template: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/templates/gemma4-reasoning-effort-thinkoff.jinja
+reasoning_effort_field: reasoning_effort
+force_chat_template: true
+assistant_message_template: "<|turn>model\n"
+train_on_completions_only: true
+pad_token: <pad>
+max_length: 16384
+packing: true
+use_peft: false
+expert_parallel_size: 4
+fp32_experts: true
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 0.1
+weight_decay: 0.01
+adam_beta1: 0.9
+adam_beta2: 0.95
+max_grad_norm: 1.0
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+eval_strategy: "no"
+seed: 42
+num_train_epochs: 2
+save_strategy: steps
+save_steps: 100000
+save_only_model: true
+output_dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/r13_midsft_pass2_v2tok25label_ep2_full

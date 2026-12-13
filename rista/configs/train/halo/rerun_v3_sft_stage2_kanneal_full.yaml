@@ -1,0 +1,47 @@
+# Final rerun config (Modal chain, configs/modal/chain_final_{a,b}.yaml; docs/stages/modal_rerun.md). Equal to its
+# recipe config outside path keys (cybercti.halo_rerun.check_recipe enforces this): only dataset, model_name_or_path
+# and output_dir differ. A later stage starts from <previous stage output_dir>/checkpoint-LAST, which the chain
+# resolves to the checkpoint in the previous stage done marker. For the Modal chain only: on the cluster,
+# stage5_compare_train.sbatch resolves checkpoint-LAST only when the run holds exactly one checkpoint.
+# Recipe: scaleup_sft_stage2_v3_kanneal_full.yaml (branch B). Data as rerun_v3_sft_stage2_full.yaml.
+model_name_or_path: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/rerun_v3_sft_stage1_kanneal_full/checkpoint-LAST
+moe_balancing: none
+attn_implementation: sdpa
+dataset:
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/final/cti_traces_v3c-tok25/sft_train.jsonl
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_v3_train/sft_stage2_annoctr_cc_by_sa_v3c.jsonl
+conversation_field: messages
+chat_template: /workspace/jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+assistant_message_template: "<|turn>model\n"
+train_on_completions_only: true
+pad_token: <pad>
+max_length: 16384
+packing: true
+use_peft: false
+expert_parallel_size: 4
+fp32_experts: true
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 0.1
+weight_decay: 0.01
+adam_beta1: 0.9
+adam_beta2: 0.95
+max_grad_norm: 1.0
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+logging_steps: 1
+logging_first_step: true
+report_to: wandb
+project_name: cybercti
+run_name: scaleup_sft_stage2_v3_kanneal
+remove_unused_columns: false
+dataloader_num_workers: 2
+eval_strategy: "no"
+seed: 42
+num_train_epochs: 1
+save_strategy: steps
+save_steps: 100000
+save_only_model: true
+output_dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/rerun_v3_sft_stage2_kanneal_full

@@ -1,0 +1,12 @@
+{
+  "path": "$PROJECT_DIR/workspace/CyberCTI/outputs/coordinator/math500_std/math500_std.jsonl",
+  "sha256": "b1024bc5e12a62032e30dbb42ee228fd7a832a3d371c4557f7caa1d4727c3325",
+  "rows": 500,
+  "task": "math500",
+  "form": "standard 0-shot: one user turn, problem + 'Please reason step by step, and put your final answer within \\boxed{}.', no system prompt",
+  "source": "data/processed/benchmarks/math500.jsonl",
+  "source_sha256": "a058be717855c7b47923e8301f7fcc8455a05742c6cfddd40dd97d418d27fcad",
+  "builder": "scripts/build_math500_std.py",
+  "git_commit": "13504f094889e7081af42ce45b90b16705ad8422",
+  "git_dirty": false
+}

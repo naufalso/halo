@@ -1,0 +1,2 @@
+# Thinking-on run for RISTA in the official MMLU-Pro form; see configs/eval/mmlu_official.txt for the submit command.
+mmlu_official_rista_on full $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v5/runs/scaleup_rl_v5_grpo/checkpoint-200 mmlu_full 42 on

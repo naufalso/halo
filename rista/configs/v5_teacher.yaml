@@ -1,0 +1,73 @@
+# Weak-skill v5 teacher rows (Dec 11): knowledge MCQ (plan rank 2), RMS and ATE scenario rows
+# (rank 3, teacher part), general floor (math thinking-on, math JSON contract, tool calls), and
+# low-volume MISP galaxy MCQ. Plan: docs/stages/weak_skill_data_plan.md sections 2, 5 and 10.
+# Read by scripts/v5_teacher_api.py (calls) and scripts/v5_teacher_build.py (prepare, assemble).
+#
+# User approvals (Dec 11, via the coordinator): the remaining Baseten Model API credit (67.23 USD
+# real credit left; the teacher ledger runs about 1.33x real use), then the Mistral API (about
+# 79 USD credit, at most 4 calls per second). Teacher DeepSeek-V4.1-Flash-1017 on both.
+
+seed: 42
+out_dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/v5_rows/teacher
+
+providers:
+  baseten:
+    base_url: https://inference.baseten.co/v1
+    key_env: BASETEN_API_KEY
+    # cap_usd is the ledger TOTAL: the earlier teacher ledger (ledger_dirs, 43.68 USD on Dec 10)
+    # plus every call of this config. 114 USD ledger is about 86 USD real credit use, under the
+    # 100 USD credit with margin; never raised past this.
+    cap_usd: 114.0
+    ledger_dirs: [$PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/teacher_baseten/calls]
+    seed_param: null
+    max_rps: 1.5
+    min_concurrency: 96   # Dec 11 06:15: at 32 workers the chain ran at about 0.75 calls per second
+    max_retries: 0
+    backoff_429_s: 20
+    require_usage: true
+    ledger_rejected_predictions: true
+  mistral:
+    base_url: https://api.mistral.ai/v1
+    key_env: MISTRAL_API_KEY
+    # About 79 USD credit left (user); this ledger counts only this config's calls.
+    cap_usd: 70.0
+    ledger_dirs: []
+    seed_param: random_seed
+    max_rps: 4.0
+    min_concurrency: 96
+    max_retries: 0
+    backoff_429_s: 20
+    require_usage: true
+    ledger_rejected_predictions: false
+
+# USD per million tokens [input, output]; full input price (no cache discount).
+models:
+  flash_fast:          # thinking on (reasoning_content)
+    licence: MIT (deepseek-ai/DeepSeek-V4.1-Flash-1017)
+    baseten: {name: deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast, price: [0.6, 2.4]}
+    mistral: {name: deepseek-v4-1-flash-1017, price: [0.3, 1.2], extra_body: {reasoning_effort: high}}
+  flash_fast_nothink:  # thinking off
+    licence: MIT (deepseek-ai/DeepSeek-V4.1-Flash-1017)
+    baseten: {name: deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast, price: [0.6, 2.4],
+              extra_body: {chat_template_kwargs: {thinking: false}}}
+    mistral: {name: deepseek-v4-1-flash-1017, price: [0.3, 1.2]}
+
+generation:
+  temperature: 1.0
+  top_p: 0.95
+  prompt_tokens_est: 1500
+
+# Inputs (all local or fetched with approval on Dec 11).
+inputs:
+  attack_enterprise: $PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs/attack/enterprise-attack-17.1.json
+  attack_mobile: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/v5_rows/fetched_20261211/attack/mobile-attack-17.1.json
+  attack_ics: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/v5_rows/fetched_20261211/attack/ics-attack-17.1.json
+  cwe_dir: $PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs/cwe
+  capec_dir: $PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs/capec
+  cisa_csaf_dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/v5_rows/fetched_20261211/cisa_ics_csaf/files
+  misp_clusters: $PROJECT_DIR/workspace/CyberCTI/data/raw/scaleup/open_cti/misp-galaxy/clusters
+  math_rl: $PROJECT_DIR/workspace/CyberCTI/data/raw/scaleup/general/rl_sources/cascade_rl_math/math.json
+  rl_general_pool: $PROJECT_DIR/workspace/CyberCTI/data/raw/scaleup/general/rlvr_v2_general_pool.jsonl
+  v4_stage2: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/final/cti_traces_v4-tok25/sft_train.jsonl
+  benchmarks_glob: $PROJECT_DIR/workspace/CyberCTI/data/processed/benchmarks/*.jsonl
+  test_glob: $PROJECT_DIR/workspace/CyberCTI/data/processed/stage3/2025-07-01/tasks/*_test.jsonl

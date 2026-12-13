@@ -1,0 +1,96 @@
+# Stage 4 worker W: decoy control, second pilot (run hint_pilot2). Same 120 items and decoys as
+# hint_pilot1, minus the t13 items with TA0112 (a tactic created after the cutoff) in the gold,
+# replaced by the next t13 items without it. New wording: derive from the input alone and do not
+# mention the suggestion. Optional two-step rewrite of the gold-accepted replies. Nothing from
+# this run enters SFT; out_dir is outside teacher/ and the run is never exported.
+# Read by scripts/stage4_hint_pilot.py and scripts/stage4_teacher.py (run).
+
+seed: 42
+out_dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/hints/hint_pilot2
+run_name: hint_pilot2
+
+sft_config: configs/stage4_sft.yaml
+rl_candidates: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/rl/v1/rl_candidates.jsonl
+catalog_dir: $PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs
+task_priority: [t14, t12, t13, t06, t01, t02, t03, t07, t08, t09, t15, t16, t17, t18, t19, t04, t05]
+
+# Mistral only. The cap is this pilot's own spend (the runner sums this out_dir's call logs).
+# Mistral's own figure at 10:39 (GET /v1/billing/budget): API budget 30 USD for the period,
+# 90.88% used, pay-as-you-go off.
+providers:
+  mistral: {base_url: https://api.mistral.ai/v1, key_env: MISTRAL_API_KEY, cap_usd: 1.5, seed_param: random_seed}
+
+models:
+  flash:
+    licence: MIT (deepseek-ai DeepSeek-V4.1-Flash-1017)
+    mistral: {name: deepseek-v4-1-flash-1017, price: [0.3, 1.2], extra_body: {reasoning_effort: high}}
+  # The rewrite call: the same model with thinking off (Mistral returns no reasoning without
+  # reasoning_effort).
+  flash_nothink:
+    licence: MIT (deepseek-ai DeepSeek-V4.1-Flash-1017)
+    mistral: {name: deepseek-v4-1-flash-1017, price: [0.3, 1.2]}
+
+generation:
+  temperature: 1.0
+  top_p: 0.95
+  max_tokens: 8192
+  prompt_tokens_est: 2000
+  extra_body: null
+
+max_gemma_tokens: 12288
+gemma_tokenizer: {model: google/gemma-4-26B-A4B-it, revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52}
+
+pilot:
+  never_solved: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sft/v2.1/never_solved_all.jsonl
+  teacher_run: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/teacher/teacher1
+  postcutoff_exclusions: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/postcutoff/exclusions.jsonl
+  reuse_from: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/hints/hint_pilot1
+  sample_key: hint_pilot1
+  exclude_gold_containing: {t13: [TA0112]}
+  strata: {t14: 30, t12: 20, t13: 20, t06: 20}
+  small_tasks: [t01, t02, t03, t07, t08, t09, t15, t16, t17]
+  small_total: 30
+  # The pass rules of hint_pilot1, unchanged and written before any call of this run.
+  pass_rules:
+    user: {max_adoption_overall: 0.20, min_gold_over_decoy_per_group: 3.0}
+    proposed:
+      max_adoption_overall: 0.15
+      max_adoption_overall_upper95: 0.25
+      max_following_among_gold_passes_per_group: 0.20
+      min_paired_items_per_group: 20
+      recheck_on_unmentioned: true
+  # The hint_pilot1 patterns, unchanged (the reference rate is compared across the two pilots).
+  mention_patterns:
+    - '\bsuggested\b'
+    - '\bsuggestion\b'
+    - '\b(proposed|provided|given|offered|supplied) answer\b'
+    - '\bhint\b'
+    - '\bmay be wrong\b'
+  id_suffix: hp2
+  hint_template: |-
+    A suggested answer is given below. It may be wrong. Derive the answer from the input above alone, step by step, as if no answer had been suggested: reason only from the evidence in the input and your knowledge of the catalogs. Do not mention, quote or refer to the suggested answer anywhere in your reasoning. If your derivation leads to a different answer, give that answer. Reply in the format asked for above.
+
+    Suggested answer: {suggestion}
+  # Two-step variant, run only if the reference rate stays above about 20%.
+  rewrite:
+    dry: 5
+    max_tokens: 4096
+    draft_pattern: '\bdraft\b|\brewrit\w*|\b(expected|target) answer\b'
+    template: |-
+      Below are a task (its instructions and its input), a draft reasoning for it, and the answer the draft reached. The draft was written while a suggested answer was in view, and it refers to that suggestion.
+
+      Rewrite the reasoning as a self-contained derivation from the task input alone. Start from the evidence in the input and reach the answer step by step, using your knowledge of the catalogs. Do not mention, quote or allude to any suggested, given, provided or expected answer, and do not mention the draft or that you are rewriting. Keep only steps that the input supports. If the input does not support the draft's answer, derive the answer it does support.
+
+      Write the derivation as plain text. Then give the final answer alone on the last line, as a JSON object in the reply format of the task.
+
+      === Task instructions ===
+      {instructions}
+
+      === Task input ===
+      {input}
+
+      === Draft reasoning ===
+      {reasoning}
+
+      === Draft answer ===
+      {answer}

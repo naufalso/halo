@@ -1,0 +1,27 @@
+# Stage 4 sampling run r3 (for SFT v2, worker V, Dec 6): every train item of t06, t12, t13 and
+# t14 that r1 and r2 did not sample and that is not a Stage 5 RL candidate, 4 replies each.
+# The user asked on Dec 6 to "scale up the samples as possible such that all the initial
+# training sets are covered by SFT". Same rules as configs/stage4_sampling_r2.yaml, except the
+# budget is above every task's remaining items, so every item is taken and no answer cap applies
+# at selection (the SFT builder applies the answer and task caps to the kept traces).
+# Run: RUN_DIR=<abs>/outputs/stage4/v2/sampling/r3 CONFIG=configs/stage4_sampling_r3.yaml \
+#      sbatch scripts/slurm/stage4_select_items.sbatch
+#      RUN_DIR=... N_SAMPLES=4 sbatch --array=0-7%4 scripts/slurm/stage4_sample_gemma.sbatch
+
+cutoff: "2025-07-01"
+seed: 44
+data_dir: $PROJECT_DIR/workspace/CyberCTI/data/processed/stage3/2025-07-01
+manifest: data/manifests/datasets.yaml
+shards: 8
+
+exclude_ids_from:
+  - $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r1/shard_??.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r2/shard_??.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/rl/v1/rl_candidates.jsonl
+
+# Above every remaining count (t12 and t13 have about 9,100 left, t14 about 2,600, t06 none).
+default_budget: 1000000
+max_answer_share: 0.05       # unused: no task exceeds its budget
+t06_max_assigner_share: 0.25  # unused for the same reason
+
+tasks: [t06, t12, t13, t14]

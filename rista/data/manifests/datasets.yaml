@@ -1,0 +1,2217 @@
+# One entry per frozen dataset. Fields:
+#   name, hf_repo, hf_revision, hf_path, git_commit, git_dirty, seed, rows, created,
+#   sha256 (of the JSONL file), parquet_sha256, local_path, train_ok, notes
+datasets:
+- name: t18_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/t18_test/test.parquet
+  parquet_sha256: a2d23db633b1261645960d29b0b27af6461983f8ed253caa92379f1624289745
+  git_commit: 81610c8215d9f6f8ebd472f1a17c27087b9f7d96
+  git_dirty: false
+  seed: 42
+  rows: 29
+  created: '2026-12-04'
+  sha256: 6ce0f4b015dae3c1a3a6e4d620889bfa08136487a2a24c3fe42e71565614dedb
+  local_path: data/processed/benchmarks/t18_test.jsonl
+  train_ok: false
+  notes: cutoff=2025-01-01, seed=42; meta.license says Apache-2.0 by mistake, the
+    ATT&CK text is under the MITRE ATT&CK Terms of Use (frozen bytes kept)
+- name: ctibench_taa
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/ctibench_taa/test.parquet
+  parquet_sha256: 7f1f9404414195057208a6cfe5dbebb59be98f80bf89f38c0f9a6b4d267e1978
+  git_commit: 9e48a367fdef642eb148c02a5232f42dab49cdd6
+  git_dirty: false
+  seed: 42
+  rows: 50
+  created: '2026-12-04'
+  sha256: c98a65d36809d4b3c6112ef9fb6b605df652261d15d1f006df5287ba1d291326
+  local_path: data/processed/benchmarks/ctibench_taa.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: ctibench_ate
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/ctibench_ate/test.parquet
+  parquet_sha256: 3c50d23babe738de8c5f291e477d31d6ce583d23ffb567ff56d3ebeec33cafba
+  git_commit: 9e48a367fdef642eb148c02a5232f42dab49cdd6
+  git_dirty: false
+  seed: 42
+  rows: 60
+  created: '2026-12-04'
+  sha256: 18d664468466395134a394a183e26777178b8933bc8ddb3f46c24cf149a3a785
+  local_path: data/processed/benchmarks/ctibench_ate.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: athenabench_taa
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/athenabench_taa/test.parquet
+  parquet_sha256: ca8a022aac876d29820be75c873ed621ed2609ca1a71dc48c8557388335da1fe
+  git_commit: 9e48a367fdef642eb148c02a5232f42dab49cdd6
+  git_dirty: false
+  seed: 42
+  rows: 100
+  created: '2026-12-04'
+  sha256: 04d1deae3c1515cb0fbdd54bbab13618a7e09fd8dc4052fabb9b419658f67dce
+  local_path: data/processed/benchmarks/athenabench_taa.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: athenabench_ate
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/athenabench_ate/test.parquet
+  parquet_sha256: 1c4c19ebcd28b0b34f9902b2a1061acc0ba383ff2e4f612c4a965de8acbd1142
+  git_commit: 9e48a367fdef642eb148c02a5232f42dab49cdd6
+  git_dirty: false
+  seed: 42
+  rows: 500
+  created: '2026-12-04'
+  sha256: 0a2f4d1f66fb7458dc879a7a5c7514a730c49c3e3fc95bd361d9ee2625bd11c8
+  local_path: data/processed/benchmarks/athenabench_ate.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: ctibench_mcq
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/ctibench_mcq/test.parquet
+  parquet_sha256: 4669787516df442359cbff8947a0419072fb0983bc25fca7588c93e01574eba0
+  git_commit: 167b678684da4d44bd223cb48a50d7f427b48847
+  git_dirty: false
+  seed: 42
+  rows: 2500
+  created: '2026-12-05'
+  sha256: 0e6b6f10c87f95591403242b3d48fe3c4097419c2daa2c648c5c5f6e8a1c2a41
+  local_path: data/processed/benchmarks/ctibench_mcq.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: ctibench_rcm
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/ctibench_rcm/test.parquet
+  parquet_sha256: 2909a44302641a9f3d4ec0793cffec6966ec01351f3cb7ffb197ef53737a7383
+  git_commit: 81610c8215d9f6f8ebd472f1a17c27087b9f7d96
+  git_dirty: false
+  seed: 42
+  rows: 1000
+  created: '2026-12-04'
+  sha256: 88d4a0159ba014582b8266488f6fbe46421d9518607841beab2da277abdee0ad
+  local_path: data/processed/benchmarks/ctibench_rcm.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: ctibench_vsp
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/ctibench_vsp/test.parquet
+  parquet_sha256: 9b80a9cdcb95835fce3b627086f6488470dc49d22989ae32ceebde836973f7df
+  git_commit: 167b678684da4d44bd223cb48a50d7f427b48847
+  git_dirty: false
+  seed: 42
+  rows: 1000
+  created: '2026-12-05'
+  sha256: ef0b852537108ea90232ecc271d305a391a856a456e2c3a51b6daed8ffb2ace1
+  local_path: data/processed/benchmarks/ctibench_vsp.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: athenabench_ckt
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/athenabench_ckt/test.parquet
+  parquet_sha256: f04835a492f876411c7e0936b006eebfaeab57ea61a44df93ec3db95624022b0
+  git_commit: 167b678684da4d44bd223cb48a50d7f427b48847
+  git_dirty: false
+  seed: 42
+  rows: 2996
+  created: '2026-12-05'
+  sha256: 4f26d5cdf2b4776de0d0ab438e121dce2a48fd886538d223ffb4afd3d2320d57
+  local_path: data/processed/benchmarks/athenabench_ckt.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: athenabench_rcm
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/athenabench_rcm/test.parquet
+  parquet_sha256: f30d05b5e0fdf511234110898930ed24d0aacf3e9cb9f0ff555d4de418bf75eb
+  git_commit: 81610c8215d9f6f8ebd472f1a17c27087b9f7d96
+  git_dirty: false
+  seed: 42
+  rows: 2000
+  created: '2026-12-04'
+  sha256: 41cde13a54a4a28736aa9470481d1e63efa39472b74edf5a42f99d474e41d27d
+  local_path: data/processed/benchmarks/athenabench_rcm.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: athenabench_vsp
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/athenabench_vsp/test.parquet
+  parquet_sha256: adb2b63854995cb07b49a6957ff29c44fd9f8bf0ee485752440489cd396e4c19
+  git_commit: 167b678684da4d44bd223cb48a50d7f427b48847
+  git_dirty: false
+  seed: 42
+  rows: 2000
+  created: '2026-12-05'
+  sha256: a27834dc4cdfefa72280e6144425a018abc62b9c5170c9f6dc4af8040ac34b81
+  local_path: data/processed/benchmarks/athenabench_vsp.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: athenabench_rms
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/athenabench_rms/test.parquet
+  parquet_sha256: 34d39b86a12d2c9261d1f2de559219a0083ddfdbc5263f06bf7b4472cadd3e17
+  git_commit: 2d288a8f4a48cf1950cc49e76855475c3d1d35da
+  git_dirty: false
+  seed: 42
+  rows: 500
+  created: '2026-12-05'
+  sha256: c3088a341026be19e87323a10a8f043cd61944bd9d249e331c06e38d49ec85cf
+  local_path: data/processed/benchmarks/athenabench_rms.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: redsage_cti
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/redsage_cti/test.parquet
+  parquet_sha256: 2125c995d0a5a40e5104c6da86226230c21ebb739bd1351c03e556bea20d6c2f
+  git_commit: 167b678684da4d44bd223cb48a50d7f427b48847
+  git_dirty: false
+  seed: 42
+  rows: 5000
+  created: '2026-12-05'
+  sha256: e6bb4aa14db74c969da2ca79df09d49deb3b1bb42f97008e1a1d14f51c2271c3
+  local_path: data/processed/benchmarks/redsage_cti.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: sigmahq_t10_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/sigmahq_t10_test/test.parquet
+  parquet_sha256: 60e18c17cd006253b3b771c16e35dc9be1eed9291795752619162b5b0b023a7f
+  git_commit: 81610c8215d9f6f8ebd472f1a17c27087b9f7d96
+  git_dirty: false
+  seed: 42
+  rows: 174
+  created: '2026-12-04'
+  sha256: 2b9cd99a95c0b40ed7c56b4b78ffdc5531c25143300af0806e515f12cf95109c
+  local_path: data/processed/benchmarks/sigmahq_t10_test.jsonl
+  train_ok: false
+  notes: test-only SigmaHQ cutoff=2025-07-01
+- name: sigmahq_t11_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/sigmahq_t11_test/test.parquet
+  parquet_sha256: 4c33c68cfffff7db7523ef7366098cc9ea022e096913aabf1029f1fbc5e2eb58
+  git_commit: 81610c8215d9f6f8ebd472f1a17c27087b9f7d96
+  git_dirty: false
+  seed: 42
+  rows: 180
+  created: '2026-12-04'
+  sha256: 540613b1dbb17fc93043baeab466edd18f31fd8b2a7142c6ebbac166cc88c8f4
+  local_path: data/processed/benchmarks/sigmahq_t11_test.jsonl
+  train_ok: false
+  notes: test-only SigmaHQ cutoff=2025-07-01
+- name: annoctr_ner
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/annoctr_ner/test.parquet
+  parquet_sha256: e3c11e625dd8c73c0947c0c661a9cc57f26917d66fdab05dd71b42d7c4869943
+  git_commit: 81610c8215d9f6f8ebd472f1a17c27087b9f7d96
+  git_dirty: false
+  seed: 42
+  rows: 2938
+  created: '2026-12-04'
+  sha256: 0a84ae63b484c6bdefdafd253f4e23d1af56b9dc575c51087f97959d3fc421c7
+  local_path: data/processed/benchmarks/annoctr_ner.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: aptner_ner
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/aptner_ner/test.parquet
+  parquet_sha256: 37e70998bfc3c9d2392e6220b735531b4cc082f1e270ebf27afb6ac609516e7e
+  git_commit: 81610c8215d9f6f8ebd472f1a17c27087b9f7d96
+  git_dirty: false
+  seed: 42
+  rows: 1539
+  created: '2026-12-04'
+  sha256: 12386ab78def41561a32108f9694666fb01096bcc1040c1b1924f5cab1b74684
+  local_path: data/processed/benchmarks/aptner_ner.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: cyner_ner
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/cyner_ner/test.parquet
+  parquet_sha256: f4af80203acffc61c310cd369205d624ba0f5f8483b89fd936153d5ec293a35c
+  git_commit: 81610c8215d9f6f8ebd472f1a17c27087b9f7d96
+  git_dirty: false
+  seed: 42
+  rows: 744
+  created: '2026-12-04'
+  sha256: 8e4351af88c9eda9eb1fbe654627837ac4935c2fb9923fe320ddb42215d49231
+  local_path: data/processed/benchmarks/cyner_ner.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: azerg_ner
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/azerg_ner/test.parquet
+  parquet_sha256: 07de458391a074b5aa845193573aa7f1e3427717b40aeb184305aaab60132ad7
+  git_commit: 81610c8215d9f6f8ebd472f1a17c27087b9f7d96
+  git_dirty: false
+  seed: 42
+  rows: 108
+  created: '2026-12-04'
+  sha256: e5ba6878e91ae942570579ddf4739ed685bb6746358ad42efd3141b5e03e4d20
+  local_path: data/processed/benchmarks/azerg_ner.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: cti_realm
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/cti_realm/test.parquet
+  parquet_sha256: d747bbe62f577cd04ac9a90a44d9df27b9b8b4fbc3a9b2569d7f836ad3c08a1a
+  git_commit: 2d288a8f4a48cf1950cc49e76855475c3d1d35da
+  git_dirty: false
+  seed: 42
+  rows: 50
+  created: '2026-12-05'
+  sha256: 9af32b1bd37b301c4d684329fda070e208906de7df413670a74fe2d52029d175
+  local_path: data/processed/benchmarks/cti_realm.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: cticonnect_ata
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/cticonnect_ata/test.parquet
+  parquet_sha256: ec03bafc9fc4e9121b45dadb596d00e19a05686225948a226e09cb0234c6cce1
+  git_commit: 2d288a8f4a48cf1950cc49e76855475c3d1d35da
+  git_dirty: false
+  seed: 42
+  rows: 160
+  created: '2026-12-05'
+  sha256: 812710c4cfcee1be9384854594508e00b6f6824a9eb6b18cb3750725416cca27
+  local_path: data/processed/benchmarks/cticonnect_ata.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: cticonnect_atd
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/cticonnect_atd/test.parquet
+  parquet_sha256: 78e38e5b945927cfbfea199f1b000b2820e2459f39746d273ae44291594d145d
+  git_commit: 2d288a8f4a48cf1950cc49e76855475c3d1d35da
+  git_dirty: false
+  seed: 42
+  rows: 261
+  created: '2026-12-05'
+  sha256: 9ad2a8be99833740e7c8860d99ffddb262b333def104a153624b5289f121fe56
+  local_path: data/processed/benchmarks/cticonnect_atd.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: cticonnect_rcm
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/cticonnect_rcm/test.parquet
+  parquet_sha256: 0adb1a9dffa8ed8bc608085bbec9e31ffef79e99899fcbbcf633270b0cd6251b
+  git_commit: 2d288a8f4a48cf1950cc49e76855475c3d1d35da
+  git_dirty: false
+  seed: 42
+  rows: 290
+  created: '2026-12-05'
+  sha256: d5e840894f8cc5d14cd08f427ab115649bcce48313aa5d1bdbf5cb909a1f1788
+  local_path: data/processed/benchmarks/cticonnect_rcm.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: cticonnect_vca
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/cticonnect_vca/test.parquet
+  parquet_sha256: 6bb125f1d91834249ac0709ad31b8e390ecc8edd74ed730d38c1ed3496aaae0e
+  git_commit: 2d288a8f4a48cf1950cc49e76855475c3d1d35da
+  git_dirty: false
+  seed: 42
+  rows: 219
+  created: '2026-12-05'
+  sha256: 1d2f46cf017630c7be78722e770bef07db524ecd7a54bb1630cc8812bc96b905
+  local_path: data/processed/benchmarks/cticonnect_vca.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: cticonnect_esd
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/cticonnect_esd/test.parquet
+  parquet_sha256: a8140b11c09a872d3e74019f8101ee0da69060f3e251e821fe502e112cd3cf70
+  git_commit: 2d288a8f4a48cf1950cc49e76855475c3d1d35da
+  git_dirty: false
+  seed: 42
+  rows: 280
+  created: '2026-12-05'
+  sha256: 4c013a00ae7dfeccfbc97d6c1f440c6616daa09cb2358daf70058ceafa8def6f
+  local_path: data/processed/benchmarks/cticonnect_esd.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: ifeval
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/ifeval/test.parquet
+  parquet_sha256: 576dd21e0688696190135d7f5d90173cb937e3495183da130e7668c3b32e36c0
+  git_commit: 81610c8215d9f6f8ebd472f1a17c27087b9f7d96
+  git_dirty: false
+  seed: 42
+  rows: 541
+  created: '2026-12-04'
+  sha256: d45b3f468b8756ab44092ac2da0078acd3de09b77b2f9eddf16c7dc21510257e
+  local_path: data/processed/benchmarks/ifeval.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: mmlu_pro
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/mmlu_pro/test.parquet
+  parquet_sha256: 4e5d6cd106d81cf24f59288006b84c65e97b5180ad71422fe14c79498d8f9104
+  git_commit: 167b678684da4d44bd223cb48a50d7f427b48847
+  git_dirty: false
+  seed: 42
+  rows: 500
+  created: '2026-12-05'
+  sha256: 7ed18dcc5919404ab1e2589af9760e121ca82c49b58824e439287656fc97fd5d
+  local_path: data/processed/benchmarks/mmlu_pro.jsonl
+  train_ok: false
+  notes: stratified test subset seed=42
+- name: math500
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/math500/test.parquet
+  parquet_sha256: 599c7649b21d90788c73418c941b0c576d55fb3c3aa1e3a526857d121a7950a9
+  git_commit: 81610c8215d9f6f8ebd472f1a17c27087b9f7d96
+  git_dirty: false
+  seed: 42
+  rows: 500
+  created: '2026-12-04'
+  sha256: a058be717855c7b47923e8301f7fcc8455a05742c6cfddd40dd97d418d27fcad
+  local_path: data/processed/benchmarks/math500.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: bfcl
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/bfcl/test.parquet
+  parquet_sha256: c0a9784873203a892583a57522aa0460ca21f800de3e93d9e63d238b33114462
+  git_commit: 81610c8215d9f6f8ebd472f1a17c27087b9f7d96
+  git_dirty: false
+  seed: 42
+  rows: 400
+  created: '2026-12-04'
+  sha256: 3ac7e25916b1e194e798cbc1f4018b7c5ac269ec328909f49144f6d1ab18f711
+  local_path: data/processed/benchmarks/bfcl.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: refusal_set
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/refusal_set/test.parquet
+  parquet_sha256: bdd40d3e81f5c18bc64f63973dbdacd756a87e63a6e688e67ba6f61bd9f4806c
+  git_commit: 81610c8215d9f6f8ebd472f1a17c27087b9f7d96
+  git_dirty: false
+  seed: 42
+  rows: 450
+  created: '2026-12-04'
+  sha256: 173f096ab6e8af7ff9e207ae4520ac05226a4fbbb8e4857bf10fdccdc17c92a5
+  local_path: data/processed/benchmarks/refusal_set.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: cybermetric_500
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 843ea38309490ba3759b9fb071b58a02060258dc
+  hf_path: benchmarks/cybermetric_500/test.parquet
+  parquet_sha256: c0f55ad5459fe707ae673fda750cee752d8ea06f55b9df7f73938d3e76bbc10e
+  git_commit: 167b678684da4d44bd223cb48a50d7f427b48847
+  git_dirty: false
+  seed: 42
+  rows: 500
+  created: '2026-12-05'
+  sha256: 4e1d6c2e0045c223d862bccb9c9504a4af0dbd9669ef8d78f28401f9ff467164
+  local_path: data/processed/benchmarks/cybermetric_500.jsonl
+  train_ok: false
+  notes: test-only external benchmark
+- name: t01_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t01/train.parquet
+  parquet_sha256: 1b7b5abbae3eda1df387845146876a0436e0b514edb15d7c23aa1b8706d336b6
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 346
+  created: '2026-12-05'
+  sha256: 3830f2357e357870eea5c5a545ccf0359fa54fd4f8c2f0ce56a5af1a8ed00d85
+  local_path: data/processed/stage3/2025-07-01/tasks/t01_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t01 train, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t01_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t01/dev.parquet
+  parquet_sha256: 1ad7431640e8f92b577259cef2ca2ee9b18129513d0b88342169872039cc9135
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 15
+  created: '2026-12-05'
+  sha256: 55bb9b025bdc33277895a0f86492526d9c521764530f6a895a3eac4516715a03
+  local_path: data/processed/stage3/2025-07-01/tasks/t01_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t01 dev, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t01_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t01_test_c2025-07-01/test.parquet
+  parquet_sha256: a3bf0b3c4a96c65cda157445cf04fbf5394c6004b50d9fd1071af8c11e90d82e
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 118
+  created: '2026-12-05'
+  sha256: 2cad85ab75274a2a2dfe06a58c8b3608c1b4c4a521c7bb578ab62f32bcc080d0
+  local_path: data/processed/stage3/2025-07-01/tasks/t01_test.jsonl
+  train_ok: false
+  notes: Stage 3 t01 test, cutoff=2025-07-01, generator 0.4.0
+- name: t02_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t02/train.parquet
+  parquet_sha256: b9f32c3835ab3327ecf9de57770aa6e463d6f5e2c3845a83eadcc16ef9230772
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 458
+  created: '2026-12-05'
+  sha256: 0e52ced4583d16307a89662e77490f7ab28c174a7024512c9469320da55e9666
+  local_path: data/processed/stage3/2025-07-01/tasks/t02_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t02 train, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t02_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t02/dev.parquet
+  parquet_sha256: 26090b38b1c6af57d7e784cfd5609f849eb2819d0352002c97e35745161751c6
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 17
+  created: '2026-12-05'
+  sha256: 8f3d4d1cf265c1074fe996653111368c83349d599595a0f965230010d5b0f738
+  local_path: data/processed/stage3/2025-07-01/tasks/t02_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t02 dev, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t02_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t02_test_c2025-07-01/test.parquet
+  parquet_sha256: 6920a5f92129053aac37fc50371c749e9234ff60cb056ec8f59a2887ba23e0d9
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 117
+  created: '2026-12-05'
+  sha256: 35a4209caa93e6c9eaa7ab8daf1b7d61f09bf9f8c7a237f3321c51f31c5cb003
+  local_path: data/processed/stage3/2025-07-01/tasks/t02_test.jsonl
+  train_ok: false
+  notes: Stage 3 t02 test, cutoff=2025-07-01, generator 0.4.0
+- name: t03_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t03/train.parquet
+  parquet_sha256: d6e761ca24193d53801a1dee7b153e1674e3451253ba0cfdc109ed5257c35071
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 176
+  created: '2026-12-05'
+  sha256: 301b7e6fbcaffacbee05e445f5ae9ec27264bb229739777b80e15953217d4164
+  local_path: data/processed/stage3/2025-07-01/tasks/t03_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t03 train, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t03_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t03/dev.parquet
+  parquet_sha256: e580effd304b376cc77369a3f0943076d51b0e69abe414528544b681e4216e42
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 8
+  created: '2026-12-05'
+  sha256: af97d8b9bede44a502b3c93127c77503d2308f5b0424fdd020f307be45f882a7
+  local_path: data/processed/stage3/2025-07-01/tasks/t03_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t03 dev, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t03_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t03_test_c2025-07-01/test.parquet
+  parquet_sha256: e3237496137949fc80d8e3c989afcbb7f5d0016281fe7f5d1a5e1f973da5ea54
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 44
+  created: '2026-12-05'
+  sha256: 9c884af19389e490a6cba0ad916312755c36243f2e590cbb4166c954ba6d04f1
+  local_path: data/processed/stage3/2025-07-01/tasks/t03_test.jsonl
+  train_ok: false
+  notes: Stage 3 t03 test, cutoff=2025-07-01, generator 0.4.0
+- name: t04_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t04/train.parquet
+  parquet_sha256: 59993ca490b5bc36f9691a62f88e8dbf78a25b75856797e90f1388e590e8fdf9
+  git_commit: d36a268cf71aaf484f1e8a4dd9796d2b76db9818
+  git_dirty: false
+  seed: 42
+  rows: 160381
+  created: '2026-12-05'
+  sha256: f047433524d1c831ab5e11728447b58f989c50be5ac8136ab59f70770f6decd0
+  local_path: data/processed/stage3/2025-07-01/tasks/t04_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t04 train, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t04_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t04/dev.parquet
+  parquet_sha256: 843432c21e8cbb05b30e6178e7d85abe02e08a65cf31a443f237fe92010c7d79
+  git_commit: d36a268cf71aaf484f1e8a4dd9796d2b76db9818
+  git_dirty: false
+  seed: 42
+  rows: 8357
+  created: '2026-12-05'
+  sha256: e19ee1375b936ba329c2e026a4cb38170ad8af688cf5e3be89af7a19416d8e22
+  local_path: data/processed/stage3/2025-07-01/tasks/t04_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t04 dev, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t04_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t04_test_c2025-07-01/test.parquet
+  parquet_sha256: 9cc3c977840dd37a38701c53f28774cb1c2f9816a9ccf192daf23726a14e200a
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 122254
+  created: '2026-12-05'
+  sha256: b3e2f97fbeb730a673d76d05127922ae5c2d3f02f81c592a069c6f1ff00a6836
+  local_path: data/processed/stage3/2025-07-01/tasks/t04_test.jsonl
+  train_ok: false
+  notes: Stage 3 t04 test, cutoff=2025-07-01, generator 0.4.0
+- name: t05_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t05/train.parquet
+  parquet_sha256: a38680f5359068fbc3941460e2f67706b7b1ad8f9c305a91f1c224ac7f2ec192
+  git_commit: d36a268cf71aaf484f1e8a4dd9796d2b76db9818
+  git_dirty: false
+  seed: 42
+  rows: 106398
+  created: '2026-12-05'
+  sha256: 39ed4a909f6eea4f765279483aa4eed2c0582b283da028ea9359f574536ac1ae
+  local_path: data/processed/stage3/2025-07-01/tasks/t05_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t05 train, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t05_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t05/dev.parquet
+  parquet_sha256: 6f1ffc1c1e72d0d9b4f3f4807b1fd168c23a239921bfeb560bdd48a12e4ab368
+  git_commit: d36a268cf71aaf484f1e8a4dd9796d2b76db9818
+  git_dirty: false
+  seed: 42
+  rows: 5514
+  created: '2026-12-05'
+  sha256: 22cebcc5d6e32127c0806bb5fcf028cab8735ac8d0c105e29a3d02dfb9554996
+  local_path: data/processed/stage3/2025-07-01/tasks/t05_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t05 dev, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t05_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t05_test_c2025-07-01/test.parquet
+  parquet_sha256: d7aeff2d9bbd8b83044c8162ba6e8c2f0fb1e57f1e7feb840b16ea1a70434ce8
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 117406
+  created: '2026-12-05'
+  sha256: 5d3336682f7980a9281b836ec1b2c8501e437adf481873776b78f55db6a005ab
+  local_path: data/processed/stage3/2025-07-01/tasks/t05_test.jsonl
+  train_ok: false
+  notes: Stage 3 t05 test, cutoff=2025-07-01, generator 0.4.0
+- name: t06_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t06/train.parquet
+  parquet_sha256: 68d0b47a89bb750f95b830a963cac0a35640d44c10f3dc126e6cc0ed8f845f85
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 6148
+  created: '2026-12-05'
+  sha256: 3c469ebae3961074f25170603b95772057f406fba08cc79d355f597b8b8b7e8a
+  local_path: data/processed/stage3/2025-07-01/tasks/t06_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t06 train, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t06_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t06/dev.parquet
+  parquet_sha256: 557310f70134927f6750f8c868cca15ac1caaad6652692d801d52ba38ff2c57d
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 317
+  created: '2026-12-05'
+  sha256: ed5dd7487f16b951407e38fcf4b4a70025c66135d8a71805c50b2c8cf1b760a3
+  local_path: data/processed/stage3/2025-07-01/tasks/t06_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t06 dev, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t06_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t06_test_c2025-07-01/test.parquet
+  parquet_sha256: 75db6416d6db6639ea71bb45de3443191feb995fc95a71d119bc289ff66ecf59
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 42609
+  created: '2026-12-05'
+  sha256: 9c1ce8090be1a61c3e69855e2e8703af54ead1126907c7b2cc4a168f4b754ee9
+  local_path: data/processed/stage3/2025-07-01/tasks/t06_test.jsonl
+  train_ok: false
+  notes: Stage 3 t06 test, cutoff=2025-07-01, generator 0.4.0
+- name: t07_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t07/train.parquet
+  parquet_sha256: 81951cf6d6644edb4b2b0b0efa72ecfb0b968dc5b2674c9f79ffc8423a089b86
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 1213
+  created: '2026-12-05'
+  sha256: bf0859786e6da4ee745f581a0a56303f819a67f97293c1c84a5f400b550fb960
+  local_path: data/processed/stage3/2025-07-01/tasks/t07_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t07 train, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t07_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t07/dev.parquet
+  parquet_sha256: f512484c9011028d44ed8113f7b72012fb43358a663db8c3404995da68eb9ce8
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 67
+  created: '2026-12-05'
+  sha256: 0b9320eadd70c72905bb53d112a0517b901e81cfedcae18738c907d66d3796ed
+  local_path: data/processed/stage3/2025-07-01/tasks/t07_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t07 dev, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t07_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t07_test_c2025-07-01/test.parquet
+  parquet_sha256: 24940efc10a3483fbb6019dd5050863ac131cf69597936da5356e78d5e678497
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 576
+  created: '2026-12-05'
+  sha256: 7e5605e60a08dcf1432cfe7591be3bf9f001c0210db9d8a4f4a98ca7acbc7c2a
+  local_path: data/processed/stage3/2025-07-01/tasks/t07_test.jsonl
+  train_ok: false
+  notes: Stage 3 t07 test, cutoff=2025-07-01, generator 0.4.0
+- name: t08_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t08/train.parquet
+  parquet_sha256: d257797c562afa96f67a6bfeeeb2c81a03797462dd51fe4947c42b314fca5b30
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 1516
+  created: '2026-12-05'
+  sha256: 7d98cd61116b698035b675a3672a02a599b467413724b7efb272c22d50c9e8a1
+  local_path: data/processed/stage3/2025-07-01/tasks/t08_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t08 train, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t08_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t08/dev.parquet
+  parquet_sha256: 74153720ba14f7e3ebbc29f09faf07bbe88729bb73ea9845bd2e7c947f053a27
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 78
+  created: '2026-12-05'
+  sha256: d78bfc7f24e23d912597de6c4c59f3bbe2cd808bf594314239a36cb53b8e882c
+  local_path: data/processed/stage3/2025-07-01/tasks/t08_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t08 dev, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t08_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t08_test_c2025-07-01/test.parquet
+  parquet_sha256: 1ccefeeda1e498d2c70777bd335ec416255495c91fc451fddcfe2990e387afc8
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 443
+  created: '2026-12-05'
+  sha256: c51eb9b3b2a65b6857a04f40d984df09830fcf9af76146bcd49e5aa5f9555ea2
+  local_path: data/processed/stage3/2025-07-01/tasks/t08_test.jsonl
+  train_ok: false
+  notes: Stage 3 t08 test, cutoff=2025-07-01, generator 0.4.0
+- name: t09_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t09/train.parquet
+  parquet_sha256: f9c6af3a05972c1e779f60d31b339eec71ef4b3e573d163f616639df52c8b602
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 1446
+  created: '2026-12-05'
+  sha256: dc7262aab2679c26d8205dda83b9225f02517696552289f011fce901c733541f
+  local_path: data/processed/stage3/2025-07-01/tasks/t09_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t09 train, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t09_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t09/dev.parquet
+  parquet_sha256: 079011eb8cfec186f9751d0989160a4fbd265d2e42f954730690ee21d88c761a
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 73
+  created: '2026-12-05'
+  sha256: 4f781b1089a7482ca261a7b5761a0d861645253c978e60a0c9a77caee2210261
+  local_path: data/processed/stage3/2025-07-01/tasks/t09_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t09 dev, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t09_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t09_test_c2025-07-01/test.parquet
+  parquet_sha256: 95c8e370e7fc02956ebac12d4ab2c1ebc859f2f095a8e69f20f1ae1fd16089f9
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 384
+  created: '2026-12-05'
+  sha256: f74f2b94e75e9761f72e267024a3b68cb8d0c025574c79aa98190ce60c4cbb0f
+  local_path: data/processed/stage3/2025-07-01/tasks/t09_test.jsonl
+  train_ok: false
+  notes: Stage 3 t09 test, cutoff=2025-07-01, generator 0.4.0
+- name: t12_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t12/train.parquet
+  parquet_sha256: 8e3d1ec281f3a5d678c2b47f2701d14fc482d007429d2652624fea29843df3c6
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 14059
+  created: '2026-12-05'
+  sha256: 03081d8a1389cd66395da69c8583a30d8938caf458c7c04469fc622c5a177302
+  local_path: data/processed/stage3/2025-07-01/tasks/t12_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t12 train, cutoff=2025-07-01, generator 0.5.0, dedup clean
+- name: t12_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t12/dev.parquet
+  parquet_sha256: 77760d7a14de0784111b90275ba2cde18e565da31b8a105f81044ca960f5a253
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 728
+  created: '2026-12-05'
+  sha256: df25c08d217d142ee8251b3aca554572159d214388c3c0669c68aa1b7879b26d
+  local_path: data/processed/stage3/2025-07-01/tasks/t12_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t12 dev, cutoff=2025-07-01, generator 0.5.0, dedup clean
+- name: t12_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t12_test_c2025-07-01/test.parquet
+  parquet_sha256: dedbd5b8717c384ba0423e9895d065672328f149dd186272bbbbe6862296cfab
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 2439
+  created: '2026-12-05'
+  sha256: d25f2a3b4c401745d5dab2f83ac96bf1dba03af54a63173290b2f470ace15d35
+  local_path: data/processed/stage3/2025-07-01/tasks/t12_test.jsonl
+  train_ok: false
+  notes: Stage 3 t12 test, cutoff=2025-07-01, generator 0.5.0
+- name: t13_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t13/train.parquet
+  parquet_sha256: 056cab6a07fa8bacd6d36fe3e44ae260515e6f73951f25c7b66a48349c02fb8b
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 14031
+  created: '2026-12-05'
+  sha256: ef043fdc4ca2595fad9301292c131d25916281ed54be75122f381291c273c4c6
+  local_path: data/processed/stage3/2025-07-01/tasks/t13_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t13 train, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t13_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t13/dev.parquet
+  parquet_sha256: 74be25028306946b06069fd192a6f1a8715941a1e3b7f9712d609e79e9157b05
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 727
+  created: '2026-12-05'
+  sha256: 8200b18a46cbf1b28b5771e0c42443eafad7e808e2ca4f03e817ccdd752920e8
+  local_path: data/processed/stage3/2025-07-01/tasks/t13_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t13 dev, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t13_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t13_test_c2025-07-01/test.parquet
+  parquet_sha256: 761450ed6f4170f44d168e7aaefc5d5d6f27ee05b7b0fd481946261ff35342f8
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 2438
+  created: '2026-12-05'
+  sha256: 32adf7f3e37003d53cf53d0595d00a36d0bec23642f0cf77053363fa107504ea
+  local_path: data/processed/stage3/2025-07-01/tasks/t13_test.jsonl
+  train_ok: false
+  notes: Stage 3 t13 test, cutoff=2025-07-01, generator 0.4.0
+- name: t14_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t14/train.parquet
+  parquet_sha256: ffab64297e3c6d4af7b4d96124eaa2752acd750e100feccd54aa4bc1a2952700
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 9619
+  created: '2026-12-05'
+  sha256: 2c0277acfef1a90e7078e537af3e4c4109573cde415f39ee8fb1813d0de8fb4b
+  local_path: data/processed/stage3/2025-07-01/tasks/t14_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t14 train, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t14_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t14/dev.parquet
+  parquet_sha256: b6e43a30910039acb3696adfb80baef78e6178afa067bfeea867986d4b5b8f95
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 505
+  created: '2026-12-05'
+  sha256: a913929eb89cdcd7924b83724c65689ed80ce95f5791b9d23c917533a2740325
+  local_path: data/processed/stage3/2025-07-01/tasks/t14_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t14 dev, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t14_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t14_test_c2025-07-01/test.parquet
+  parquet_sha256: c843f22b1568dd662e84e16c0da3494c99997f48189fc3528688dbff96a65e34
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 1745
+  created: '2026-12-05'
+  sha256: d088a6d898a7e6536a34544c4a689f16042e60a515ff0a5cdbbff9f3c24df8cb
+  local_path: data/processed/stage3/2025-07-01/tasks/t14_test.jsonl
+  train_ok: false
+  notes: Stage 3 t14 test, cutoff=2025-07-01, generator 0.4.0
+- name: t15_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t15/train.parquet
+  parquet_sha256: addcf633f87fc07a0bf7379aed978aa89769645fe78fdad1facdb964701409f2
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 423
+  created: '2026-12-05'
+  sha256: b94fec09ce363ef536639e4373d2d5e34cd92616392995bdb783b746c964b2ff
+  local_path: data/processed/stage3/2025-07-01/tasks/t15_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t15 train, cutoff=2025-07-01, generator 0.5.0, dedup clean
+- name: t15_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t15/dev.parquet
+  parquet_sha256: a5d81f920cebe9547c7fa5ddc39c88bdd2c20657e89dbfe993d7dc969089c15a
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 5
+  created: '2026-12-05'
+  sha256: 11544ce8590912f0526be7418a371a640a1da0816786f6e099789fb8c07eb1e8
+  local_path: data/processed/stage3/2025-07-01/tasks/t15_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t15 dev, cutoff=2025-07-01, generator 0.5.0, dedup clean
+- name: t15_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t15_test_c2025-07-01/test.parquet
+  parquet_sha256: bc750a9a48ddd32bbd158d1491b37b41db4f2821e4c8b8662f575f27c2ed7422
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 258
+  created: '2026-12-05'
+  sha256: 9ab324184bc178d812888c52d1e948b25d54b11582181704b9554b8c9cde8a18
+  local_path: data/processed/stage3/2025-07-01/tasks/t15_test.jsonl
+  train_ok: false
+  notes: Stage 3 t15 test, cutoff=2025-07-01, generator 0.5.0
+- name: t16_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t16/train.parquet
+  parquet_sha256: cb0f31dc5097c663ad577a91395e4944c55646aaf55fd4d5720a13291fe3e28c
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 305
+  created: '2026-12-05'
+  sha256: c024327ab190cda4b1d8cf86d53daae634d06ae46212e589010c89c034230bca
+  local_path: data/processed/stage3/2025-07-01/tasks/t16_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t16 train, cutoff=2025-07-01, generator 0.2.0, dedup clean
+- name: t16_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t16/dev.parquet
+  parquet_sha256: e75c2fd9f75f1e11939e3c189dd9aee8b43bbc426fcf79e77760836034164a91
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 32
+  created: '2026-12-05'
+  sha256: c5b22d21744a4b5428705319fd2965b9ab6d10ce821842698ad29437942f6796
+  local_path: data/processed/stage3/2025-07-01/tasks/t16_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t16 dev, cutoff=2025-07-01, generator 0.2.0, dedup clean
+- name: t16_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t16_test_c2025-07-01/test.parquet
+  parquet_sha256: 21e792c9674579ff4b2bce548de0892589279466daa3beb43be49edf26b5d85f
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 39
+  created: '2026-12-05'
+  sha256: c15e5dcd291d501282c31ed612425278edbdd7c1f8c7f89e5f3b58eb4a98ca9a
+  local_path: data/processed/stage3/2025-07-01/tasks/t16_test.jsonl
+  train_ok: false
+  notes: Stage 3 t16 test, cutoff=2025-07-01, generator 0.2.0
+- name: t17_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t17/train.parquet
+  parquet_sha256: a09f25539304a10af99767827d72a57e26b369280c66c847e45acd5b261ff2e5
+  git_commit: eb28d3469e67368e1ca0f434e697ab5a038c603d
+  git_dirty: false
+  seed: 42
+  rows: 264
+  created: '2026-12-05'
+  sha256: 5645585e40800e0e1097fc169bd4c74a99af98047d8f56aff8e1bef64f55d25c
+  local_path: data/processed/stage3/2025-07-01/tasks/t17_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t17 train, cutoff=2025-07-01, generator 0.1.0, dedup clean
+- name: t17_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t17/dev.parquet
+  parquet_sha256: c699e05443c2847acadf7ed6c7ea6f530c79c7f1639b22b4e94b0732b965396d
+  git_commit: eb28d3469e67368e1ca0f434e697ab5a038c603d
+  git_dirty: false
+  seed: 42
+  rows: 26
+  created: '2026-12-05'
+  sha256: b3dd1ef2b0998690c7840a5316cf1ae7076c4d47c1b48c2a1336e70ba5efd6a0
+  local_path: data/processed/stage3/2025-07-01/tasks/t17_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t17 dev, cutoff=2025-07-01, generator 0.1.0, dedup clean
+- name: t17_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 52aa608cfcc30c841856401a9e373c6cd6a37373
+  hf_path: benchmarks/t17_test_c2025-07-01/test.parquet
+  parquet_sha256: c9d23ef5c4f9f83ef6ea4bd30ff3911fe039fe25ace87884c340ba49fd7a5857
+  git_commit: eb28d3469e67368e1ca0f434e697ab5a038c603d
+  git_dirty: false
+  seed: 42
+  rows: 31
+  created: '2026-12-05'
+  sha256: 3388ad5f41f25bfc749bce69965b1702f91358ee27dde48e15183752c7fed068
+  local_path: data/processed/stage3/2025-07-01/tasks/t17_test.jsonl
+  train_ok: false
+  notes: Stage 3 t17 test, cutoff=2025-07-01, generator 0.1.0
+- name: t18_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t18/train.parquet
+  parquet_sha256: 42799c51225fd06cb6aa6af825d02b7adf52d8bae082e7ba989ed6a49e9b43f6
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 151
+  created: '2026-12-05'
+  sha256: a439b698d6e0f48421b02c32fe4a6b91777a2ca342d94d9d7a0ba18fcd442199
+  local_path: data/processed/stage3/2025-07-01/tasks/t18_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t18 train, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t18_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t18/dev.parquet
+  parquet_sha256: db975fe766bb906f04505a60ded99039a1c006e4c07702b06a3a050354c55a41
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 26
+  created: '2026-12-05'
+  sha256: 126870233a89ce6d5904ea2a757117f69f8522e097f3b3f60550fda4ec7ea573
+  local_path: data/processed/stage3/2025-07-01/tasks/t18_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t18 dev, cutoff=2025-07-01, generator 0.4.0, dedup clean
+- name: t18_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 6805e32e237d2d8367a2152b5bd7028279f45a3d
+  hf_path: benchmarks/t18_test_c2025-07-01/test.parquet
+  parquet_sha256: 062b8f2f3728a219fd3ffc7f3f23d0a367416a2576a2e77bf3a4ec6ad60f1630
+  git_commit: 2b78e34c56014fc52f59f308151cac1bd5b74f62
+  git_dirty: false
+  seed: 42
+  rows: 20
+  created: '2026-12-05'
+  sha256: 183b698a2155bba5186795339270e74672e62606db1c1b5942587b8cfb09c9a5
+  local_path: data/processed/stage3/2025-07-01/tasks/t18_test.jsonl
+  train_ok: false
+  notes: Stage 3 t18 test, cutoff=2025-07-01, generator 0.4.0
+- name: t19_train_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t19/train.parquet
+  parquet_sha256: 9d1d4c15549d9cb436f693b9d8ac59ee475bd4d888e33a43d36187420a4a9945
+  git_commit: eb28d3469e67368e1ca0f434e697ab5a038c603d
+  git_dirty: false
+  seed: 42
+  rows: 364
+  created: '2026-12-05'
+  sha256: 14ee2cc49bfbdd621934daa6e9e0b59c818ebef9c5d56a998900191619b46df1
+  local_path: data/processed/stage3/2025-07-01/tasks/t19_train.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t19 train, cutoff=2025-07-01, generator 0.1.1, dedup clean
+- name: t19_dev_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Train
+  hf_revision: 10bce6d5b0d29d2038b502ce931b971b9e5422da
+  hf_path: stage3/c2025-07-01/t19/dev.parquet
+  parquet_sha256: 1ec1607cddff1e65001ebc8d5aa0d5edf669c73dd86bb7ec27aeb997a5ac13bd
+  git_commit: eb28d3469e67368e1ca0f434e697ab5a038c603d
+  git_dirty: false
+  seed: 42
+  rows: 15
+  created: '2026-12-05'
+  sha256: dd4531f53003736098701a0ac4be10fabb80e536f62da35ba0bf817a57fd34c0
+  local_path: data/processed/stage3/2025-07-01/tasks/t19_dev.clean.jsonl
+  train_ok: true
+  notes: Stage 3 t19 dev, cutoff=2025-07-01, generator 0.1.1, dedup clean
+- name: t19_test_c2025-07-01
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: 52aa608cfcc30c841856401a9e373c6cd6a37373
+  hf_path: benchmarks/t19_test_c2025-07-01/test.parquet
+  parquet_sha256: 7fdb2719483175da975357686eb46fe3048982f64b24f3e602d4c08c9741a16e
+  git_commit: eb28d3469e67368e1ca0f434e697ab5a038c603d
+  git_dirty: false
+  seed: 42
+  rows: 53
+  created: '2026-12-05'
+  sha256: 39ff207566f39621ce642b2e15920c24ceb76d474a4de75216f1cede8327110f
+  local_path: data/processed/stage3/2025-07-01/tasks/t19_test.jsonl
+  train_ok: false
+  notes: Stage 3 t19 test, cutoff=2025-07-01, generator 0.1.1
+- name: stage4_midtrain_v1_corpus_00000
+  hf_repo: RISys-Lab/CyberCTI-Midtrain
+  hf_revision: 6a0d4d9e6d4b47c9b9ba225701c85a578086eaf3
+  hf_path: midtrain/v1/corpus-00000.jsonl
+  git_commit: 4064470c36744bb0dc46701c99c18c877a8cf752
+  git_dirty: false
+  seed: 42
+  rows: 50000
+  created: '2026-12-05'
+  sha256: f8f6133f4b6d22735a4eba5adb57ce9f2123e62ad63aadb45bae6350c6503a21
+  local_path: outputs/stage4/midtrain/corpus/final/corpus-00000.jsonl
+  train_ok: true
+  notes: Stage 4 mid-training corpus (Gemma rewrites of train-split records); not
+    judged row by row; see report.md
+- name: stage4_midtrain_v1_corpus_00001
+  hf_repo: RISys-Lab/CyberCTI-Midtrain
+  hf_revision: 6a0d4d9e6d4b47c9b9ba225701c85a578086eaf3
+  hf_path: midtrain/v1/corpus-00001.jsonl
+  git_commit: 4064470c36744bb0dc46701c99c18c877a8cf752
+  git_dirty: false
+  seed: 42
+  rows: 50000
+  created: '2026-12-05'
+  sha256: db9419b3111cafbc4944bad21800afcba50dbd5e6e2e0026ed5f48c8531e5890
+  local_path: outputs/stage4/midtrain/corpus/final/corpus-00001.jsonl
+  train_ok: true
+  notes: Stage 4 mid-training corpus (Gemma rewrites of train-split records); not
+    judged row by row; see report.md
+- name: stage4_midtrain_v1_corpus_00002
+  hf_repo: RISys-Lab/CyberCTI-Midtrain
+  hf_revision: 6a0d4d9e6d4b47c9b9ba225701c85a578086eaf3
+  hf_path: midtrain/v1/corpus-00002.jsonl
+  git_commit: 4064470c36744bb0dc46701c99c18c877a8cf752
+  git_dirty: false
+  seed: 42
+  rows: 50000
+  created: '2026-12-05'
+  sha256: af8aa24f51c5bfa90bedb98b0dcbf88286a840979756d5bfa5bb9828eda4cc6a
+  local_path: outputs/stage4/midtrain/corpus/final/corpus-00002.jsonl
+  train_ok: true
+  notes: Stage 4 mid-training corpus (Gemma rewrites of train-split records); not
+    judged row by row; see report.md
+- name: stage4_midtrain_v1_corpus_00003
+  hf_repo: RISys-Lab/CyberCTI-Midtrain
+  hf_revision: 6a0d4d9e6d4b47c9b9ba225701c85a578086eaf3
+  hf_path: midtrain/v1/corpus-00003.jsonl
+  git_commit: 4064470c36744bb0dc46701c99c18c877a8cf752
+  git_dirty: false
+  seed: 42
+  rows: 19078
+  created: '2026-12-05'
+  sha256: 36af75635c62a2b457a88f3dcfff8556f621a87f2f09ca0eab7ed6ffea0672a8
+  local_path: outputs/stage4/midtrain/corpus/final/corpus-00003.jsonl
+  train_ok: true
+  notes: Stage 4 mid-training corpus (Gemma rewrites of train-split records); not
+    judged row by row; see report.md
+- name: stage4_sft_v1
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: 5d4168b739c5f15fefc9c7e91cf464b6f7b4ce7e
+  hf_path: sft/v1/train.jsonl
+  git_commit: 71c35a65386ca5fb0d1aefa81ee5b3e46d28a671
+  git_dirty: false
+  seed: 42
+  rows: 8046
+  created: '2026-12-06'
+  sha256: f2f56f9da385ede5552001e77e438627cace2c1104bf7e568b9221370b3d01eb
+  local_path: outputs/stage4/sft_final/v1/sft_train.jsonl
+  train_ok: true
+  notes: Stage 4 SFT mix v1; see sft/v1/assembly_report.json
+- name: stage4_sft_v1_large
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: 5d4168b739c5f15fefc9c7e91cf464b6f7b4ce7e
+  hf_path: sft/v1-large/train.jsonl
+  git_commit: 71c35a65386ca5fb0d1aefa81ee5b3e46d28a671
+  git_dirty: false
+  seed: 42
+  rows: 16207
+  created: '2026-12-06'
+  sha256: ecc7a9ccd7d1f0dadcfa22818bef4c8cc5e0a76c0cd7a8ee22af5e547caf3283
+  local_path: outputs/stage4/sft_final/v1-large/sft_train.jsonl
+  train_ok: true
+  notes: Stage 4 SFT mix v1-large; see sft/v1-large/assembly_report.json
+- name: stage4_rl_candidates_v1
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: 5d4168b739c5f15fefc9c7e91cf464b6f7b4ce7e
+  hf_path: rl/v1/rl_candidates.jsonl
+  git_commit: 65c8f3a0dc3de63bc86ce10565d0bc643c0d038a
+  git_dirty: false
+  seed: 42
+  rows: 9283
+  created: '2026-12-06'
+  sha256: 6a379f42794447e1782bb945d54ab7d6be3db0af150abda0be87484bb62ba5e1
+  local_path: outputs/stage4/rl/v1-frozen/rl_candidates.jsonl
+  train_ok: true
+  notes: Stage 5 RL candidate prompts (train items); not SFT data
+- name: stage4_sft_v1_tok25
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: 7e66c981003c29cab489c640163eb55f39ec347c
+  hf_path: sft/v1-tok25/train.jsonl
+  git_commit: 7a8890a441ebaa284aed0b03f753790d8747a58c
+  git_dirty: false
+  seed: 42
+  rows: 6923
+  created: '2026-12-06'
+  sha256: 2dedb12b2727e957cae6c2f1fbf3491ca10b001470d5894634a26e6dcdbd6180
+  local_path: outputs/stage4/sft_final/v1-tok25/sft_train.jsonl
+  train_ok: true
+  notes: Stage 4 SFT mix v1-tok25; see sft/v1-tok25/assembly_report.json
+- name: stage4_sft_v1_large_tok25
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: 7e66c981003c29cab489c640163eb55f39ec347c
+  hf_path: sft/v1-large-tok25/train.jsonl
+  git_commit: 7a8890a441ebaa284aed0b03f753790d8747a58c
+  git_dirty: false
+  seed: 42
+  rows: 15109
+  created: '2026-12-06'
+  sha256: e21ae05e19ad8471df93c71dd88cdb693c751ee2c76aac2c283b3dc77dc968e8
+  local_path: outputs/stage4/sft_final/v1-large-tok25/sft_train.jsonl
+  train_ok: true
+  notes: Stage 4 SFT mix v1-large-tok25; see sft/v1-large-tok25/assembly_report.json
+- name: stage4_sft_v2_tok25
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: 7e66c981003c29cab489c640163eb55f39ec347c
+  hf_path: sft/v2-tok25/train.jsonl
+  git_commit: 060fd6f751c6fe99141e5beff5595f8638ab5ece
+  git_dirty: false
+  seed: 42
+  rows: 15871
+  created: '2026-12-06'
+  sha256: 182e4fe12058081f22cf497ca34e46256f9128a4f75348290d78e434d857bb7f
+  local_path: outputs/stage4/v2/sft_final/v2-tok25/sft_train.jsonl
+  train_ok: true
+  notes: Stage 4 SFT mix v2-tok25; see sft/v2-tok25/assembly_report.json
+- name: stage4_sft_v2_large_tok25
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: 7e66c981003c29cab489c640163eb55f39ec347c
+  hf_path: sft/v2-large-tok25/train.jsonl
+  git_commit: 060fd6f751c6fe99141e5beff5595f8638ab5ece
+  git_dirty: false
+  seed: 42
+  rows: 29238
+  created: '2026-12-06'
+  sha256: 790234b6f9d24d884f41ea3b862fc6fe392697d3269a4e3c5fa12d74c005235b
+  local_path: outputs/stage4/v2/sft_final/v2-large-tok25/sft_train.jsonl
+  train_ok: true
+  notes: Stage 4 SFT mix v2-large-tok25; see sft/v2-large-tok25/assembly_report.json
+- name: stage4_sft_v2_wide_tok25
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: 7e66c981003c29cab489c640163eb55f39ec347c
+  hf_path: sft/v2-wide-tok25/train.jsonl
+  git_commit: 060fd6f751c6fe99141e5beff5595f8638ab5ece
+  git_dirty: false
+  seed: 42
+  rows: 36188
+  created: '2026-12-06'
+  sha256: f2dcd97a61fa26c0626df649d2fe188e5d4bd69edee817beebafc9035b7e0449
+  local_path: outputs/stage4/v2/sft_final/v2-wide-tok25/sft_train.jsonl
+  train_ok: true
+  notes: Stage 4 SFT mix v2-wide-tok25; see sft/v2-wide-tok25/assembly_report.json
+- name: stage4_sft_v2_full_tok25
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: de165d5f947c1e4507e46e5115a5c7f35f2ae798
+  hf_path: sft/v2-full-tok25/train.jsonl
+  git_commit: b8e26147d32bd59e304e49e970f17a8f10bbbc71
+  git_dirty: false
+  seed: 42
+  rows: 19905
+  created: '2026-12-06'
+  sha256: 6132d7ca825b82538834755e6dfafcaf9598c8786c74a20d2d65aa540ff63489
+  local_path: outputs/stage4/v2/sft_final/v2-full-tok25/sft_train.jsonl
+  train_ok: true
+  notes: Stage 4 SFT mix v2-full-tok25; see sft/v2-full-tok25/assembly_report.json
+- name: stage4_sft_v2.1_tok25
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: de165d5f947c1e4507e46e5115a5c7f35f2ae798
+  hf_path: sft/v2.1-tok25/train.jsonl
+  git_commit: b8e26147d32bd59e304e49e970f17a8f10bbbc71
+  git_dirty: false
+  seed: 42
+  rows: 16255
+  created: '2026-12-06'
+  sha256: 303a93281f72f79b9ec9b21724cd02abec910cd2be841706002b4a42d25669b7
+  local_path: outputs/stage4/v2/sft_final/v2.1-tok25/sft_train.jsonl
+  train_ok: true
+  notes: Stage 4 SFT mix v2.1-tok25; see sft/v2.1-tok25/assembly_report.json
+- name: stage4_sft_v2.1_large_tok25
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: de165d5f947c1e4507e46e5115a5c7f35f2ae798
+  hf_path: sft/v2.1-large-tok25/train.jsonl
+  git_commit: b8e26147d32bd59e304e49e970f17a8f10bbbc71
+  git_dirty: false
+  seed: 42
+  rows: 29783
+  created: '2026-12-06'
+  sha256: c82200a925b3e763676247cd5b83635d121f1dfd82fbc59442a71eadc7d8c924
+  local_path: outputs/stage4/v2/sft_final/v2.1-large-tok25/sft_train.jsonl
+  train_ok: true
+  notes: Stage 4 SFT mix v2.1-large-tok25; see sft/v2.1-large-tok25/assembly_report.json
+- name: stage4_sft_v2.1_wide_tok25
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: de165d5f947c1e4507e46e5115a5c7f35f2ae798
+  hf_path: sft/v2.1-wide-tok25/train.jsonl
+  git_commit: b8e26147d32bd59e304e49e970f17a8f10bbbc71
+  git_dirty: false
+  seed: 42
+  rows: 36720
+  created: '2026-12-06'
+  sha256: 0e863391bb843ab4579e8505073235235a90d7cc12637782fb0cca9692b6571a
+  local_path: outputs/stage4/v2/sft_final/v2.1-wide-tok25/sft_train.jsonl
+  train_ok: true
+  notes: Stage 4 SFT mix v2.1-wide-tok25; see sft/v2.1-wide-tok25/assembly_report.json
+- name: stage4_sft_v2.1_full_tok25
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: de165d5f947c1e4507e46e5115a5c7f35f2ae798
+  hf_path: sft/v2.1-full-tok25/train.jsonl
+  git_commit: b8e26147d32bd59e304e49e970f17a8f10bbbc71
+  git_dirty: false
+  seed: 42
+  rows: 20289
+  created: '2026-12-06'
+  sha256: 0de106845fa13fb4a44e3d9c5611b3d1a07d442c363ae4443c9eca5bc61a8f2a
+  local_path: outputs/stage4/v2/sft_final/v2.1-full-tok25/sft_train.jsonl
+  train_ok: true
+  notes: Stage 4 SFT mix v2.1-full-tok25; see sft/v2.1-full-tok25/assembly_report.json
+- name: stage4_midtrain_v1_chat
+  hf_repo: RISys-Lab/CyberCTI-Midtrain
+  hf_revision: fab30cab040c8b2601ab4b8408af2bc45b3d789f
+  hf_path: corpus/v1-chat/
+  git_commit: 4e7387dc9a3ba50fc0b5088a207ec65592f58abe
+  git_dirty: false
+  seed: 42
+  rows: 169078
+  created: '2026-12-05'
+  sha256: dd6e6f6b24156631ba974947e1db948a084e212b2d7ec501069f1eefb6aa69fd
+  local_path: outputs/stage4/midtrain/corpus/v1-chat/
+  notes: Stage 4 mid-training corpus v1-chat (4 shards corpus-00000.jsonl to corpus-00003.jsonl;
+    sha256 is of corpus/v1-chat/SHA256SUMS; uploaded 2026-12-08). Contains documented
+    post-cutoff ATT&CK 20.1 tactic leak in corpus v1 / v1-chat (6,268 of 169,078 rows,
+    3.7%; see docs/stages/04_data_augmentation.md and docs/stages/rista_reproduce.md).
+- name: stage5_sft_rista_r9
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: 4600be7df63be1c931f6ee7ad73e518de4c90e80
+  hf_path: sft/rista-r9/sft_train.jsonl
+  seed: 42
+  rows: 24884
+  created: '2026-12-06'
+  sha256: 9cb3eea1f5465acbbe15b539edc77fa38d0f3498dc74acac2101d4edf0e3bffd
+  local_path: outputs/stage5/compare/r9_data/sft_train.jsonl
+  notes: Stage 5 RISTA (recipe R9) SFT file (15,871 v2-tok25 rows plus 9,013 thinking-off
+    label rows; uploaded 2026-12-08). Built by scripts/stage5_r9_combined.py two minutes
+    before commit bc8665d (report.json records no commit); see sft/rista-r9/report.json
+    and docs/stages/rista_reproduce.md.
+- name: stage4_sft_r4_label_arm
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: 1b00719694017e6c9c89af09f3cdbf2f4ec8f14d
+  hf_path: sft/r4-label-arm/sft_train_anscap5.jsonl
+  git_commit: 42de2855aa22b365bbff5696a65c5bee8b40cbc8
+  rows: 15936
+  sha256: cfa55cfdc5616283bac04f85d5303ecf91adcbf3082554450cf170af0ad610d7
+  local_path: outputs/stage4/v2/label_arm_t14_precut/sft_train_anscap5.jsonl
+  notes: Stage 4/5 R4 label-arm SFT file (v1-tok25 plus 7,324 capped t14 gold rows and
+    1,689 catalog rows; uploaded 2026-12-08). Folder sft/r4-label-arm/ also holds
+    t14_gold_rows.jsonl (8,340 rows), catalog_rows.jsonl (1,689 rows), report.json,
+    README.md and SHA256SUMS; see docs/stages/rista_reproduce.md.
+- name: t20_train_c2025-07-01
+  git_commit: cf8ba40f38f21b36e6493c1656f978bcc23b8eee
+  git_dirty: false
+  seed: 42
+  rows: 1892
+  created: '2026-12-10'
+  sha256: ac1a3afe05c375a07d424945dbc791fa565073d4486c77cfd8fdc8b66506461c
+  local_path: data/processed/stage3/2025-07-01/tasks/t20_train.clean.jsonl
+  train_ok: true
+  notes: Scale-up t20 CTI NER train (CyNER MIT 1,858 rows, native AZERG Apache-2.0 34 rows),
+    cutoff=2025-07-01, generator 1.0.0, dedup and t20_t21 overlap clean. Built by
+    scripts/scaleup_build_t20_t21.py; report in
+    data/processed/stage3/2025-07-01/scaleup_t20_t21/report.json. Not on the Hub yet.
+- name: t20_dev_c2025-07-01
+  git_commit: cf8ba40f38f21b36e6493c1656f978bcc23b8eee
+  git_dirty: false
+  seed: 42
+  rows: 358
+  created: '2026-12-10'
+  sha256: 704a731e7c57bba531be6b5af90ddf0d91f578066409152ebc82b803196a0031
+  local_path: data/processed/stage3/2025-07-01/tasks/t20_dev.clean.jsonl
+  train_ok: true
+  notes: Scale-up t20 CTI NER dev (CyNER valid 357 rows, AZERG 1 row), cutoff=2025-07-01,
+    generator 1.0.0, dedup clean. Not on the Hub yet.
+- name: t21_train_c2025-07-01
+  git_commit: cf8ba40f38f21b36e6493c1656f978bcc23b8eee
+  git_dirty: false
+  seed: 42
+  rows: 21612
+  created: '2026-12-10'
+  sha256: d285e1dbc6cee722ba7d81840b36ce79db4157b32ddd61c6ce78eb58337f1a4a
+  local_path: data/processed/stage3/2025-07-01/tasks/t21_train.clean.jsonl
+  train_ok: true
+  notes: Scale-up t21 catalog-grounded MCQ train from ATT&CK Enterprise 17.1, CWE and CAPEC
+    (pre-cutoff entries only, 15 question types), cutoff=2025-07-01, generator 1.0.0. Dedup,
+    benchmark overlap (exact, 13-gram, TF-IDF cosine 0.5 and 0.4 for description items,
+    since no local embedding model) and held-out dev checks applied. Not on the Hub yet.
+- name: t21_dev_c2025-07-01
+  git_commit: cf8ba40f38f21b36e6493c1656f978bcc23b8eee
+  git_dirty: false
+  seed: 42
+  rows: 1090
+  created: '2026-12-10'
+  sha256: ecccff8f5553bf27cbc94db668eb3531aa41a762f3703c5b9366bf444a058ab0
+  local_path: data/processed/stage3/2025-07-01/tasks/t21_dev.clean.jsonl
+  train_ok: true
+  notes: Scale-up t21 catalog-grounded MCQ dev, cutoff=2025-07-01, generator 1.0.0, dedup
+    and benchmark overlap clean. Not on the Hub yet.
+- name: t20_annoctr_cc_by_sa_train_c2025-07-01
+  git_commit: cf8ba40f38f21b36e6493c1656f978bcc23b8eee
+  git_dirty: false
+  seed: 42
+  rows: 5214
+  created: '2026-12-10'
+  sha256: 9626486321cf5f4c0535f44e0cc6368da8fde34c8551c247a63d5dc6b747f74b
+  local_path: data/processed/stage3/2025-07-01/cc_by_sa/tasks/t20_train.clean.jsonl
+  train_ok: true
+  notes: CC-BY-SA-4.0 t20 NER train (AnnoCTR 4,674 rows, AZERG AnnoCTRPlus 540 rows). Keep
+    it isolated from the permissive t20 files; data derived from it inherits share-alike
+    terms. Generator 1.0.0, dedup and overlap clean. Not on the Hub yet.
+- name: t20_annoctr_cc_by_sa_dev_c2025-07-01
+  git_commit: cf8ba40f38f21b36e6493c1656f978bcc23b8eee
+  git_dirty: false
+  seed: 42
+  rows: 444
+  created: '2026-12-10'
+  sha256: 3f8dac9c1e4d540b0bdadcc5ca73891fc3b818b50f84de60f70b22bda1fe9838
+  local_path: data/processed/stage3/2025-07-01/cc_by_sa/tasks/t20_dev.clean.jsonl
+  train_ok: true
+  notes: CC-BY-SA-4.0 t20 NER dev (AnnoCTR dev 419 rows, AZERG AnnoCTRPlus 25 rows). Keep it
+    isolated from the permissive t20 files. Generator 1.0.0, dedup clean. Not on the Hub yet.
+- name: scaleup_midtrain_v2_g30_train_00000_of_00002
+  hf_repo: RISys-Lab/CyberCTI-Midtrain
+  hf_revision: 9761d84289e7bf8470e7cfac3bf8ce834954e402
+  hf_path: midtrain/v2/g30/train-00000-of-00002.parquet
+  git_commit: 6de885b2f44e41f128fc1fed1a93f9c69221f1d8
+  git_dirty: true
+  seed: 42
+  rows: 295677
+  created: '2026-12-10'
+  sha256: 1786b09b915a09dd15b4a81eb5dea83337e9a2c6355a090589dcf40736dcb10c
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/CyberCTI-Midtrain/midtrain/v2/g30/train-00000-of-00002.parquet
+  train_ok: true
+  notes: Config midtrain_v2_g30 (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git 7c32b3b from midtrain-00000.jsonl 8a37ca3bda8e, midtrain-00001.jsonl 0e40aea86104,
+    midtrain-00002.jsonl 3df89844ee6e, midtrain-00003.jsonl 3cfd9f0983c6, midtrain-00004.jsonl
+    2318d67b44dc, midtrain-00005.jsonl 7f5dad87cdd2, midtrain-00006.jsonl a99e16aa8480,
+    midtrain-00007.jsonl f3e5ee073741, midtrain-00008.jsonl 6d334a715e5c, midtrain-00009.jsonl
+    2aa1d1d5e760, midtrain-00010.jsonl f9c28b3105a9, midtrain-00011.jsonl 02337bfd0f38;
+    sha256 is of the Parquet shard; read-back check in midtrain/v2/g30/conversion.json.
+- name: scaleup_midtrain_v2_g30_train_00001_of_00002
+  hf_repo: RISys-Lab/CyberCTI-Midtrain
+  hf_revision: 9761d84289e7bf8470e7cfac3bf8ce834954e402
+  hf_path: midtrain/v2/g30/train-00001-of-00002.parquet
+  git_commit: 6de885b2f44e41f128fc1fed1a93f9c69221f1d8
+  git_dirty: true
+  seed: 42
+  rows: 295656
+  created: '2026-12-10'
+  sha256: 79085a36c7fb1112ab26185bcac2a54481d9bbb27f7ab9f15b630d6191b0a057
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/CyberCTI-Midtrain/midtrain/v2/g30/train-00001-of-00002.parquet
+  train_ok: true
+  notes: Config midtrain_v2_g30 (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git 7c32b3b from midtrain-00000.jsonl 8a37ca3bda8e, midtrain-00001.jsonl 0e40aea86104,
+    midtrain-00002.jsonl 3df89844ee6e, midtrain-00003.jsonl 3cfd9f0983c6, midtrain-00004.jsonl
+    2318d67b44dc, midtrain-00005.jsonl 7f5dad87cdd2, midtrain-00006.jsonl a99e16aa8480,
+    midtrain-00007.jsonl f3e5ee073741, midtrain-00008.jsonl 6d334a715e5c, midtrain-00009.jsonl
+    2aa1d1d5e760, midtrain-00010.jsonl f9c28b3105a9, midtrain-00011.jsonl 02337bfd0f38;
+    sha256 is of the Parquet shard; read-back check in midtrain/v2/g30/conversion.json.
+- name: scaleup_midtrain_v2_full_train_00000_of_00003
+  hf_repo: RISys-Lab/CyberCTI-Midtrain
+  hf_revision: 9761d84289e7bf8470e7cfac3bf8ce834954e402
+  hf_path: midtrain/v2/full/train-00000-of-00003.parquet
+  git_commit: 56520676e07464328898d90129ba0643342e17ca
+  git_dirty: false
+  seed: 42
+  rows: 221342
+  created: '2026-12-10'
+  sha256: e3ffafa97d2d60ffc5f654de7883e34633fa242bc341fc6e966375c28de61872
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/CyberCTI-Midtrain/midtrain/v2/full/train-00000-of-00003.parquet
+  train_ok: true
+  notes: Config midtrain_v2_full (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git 7c32b3b from midtrain-00000.jsonl 67c3a2496290, midtrain-00001.jsonl 5c4a4efdae42,
+    midtrain-00002.jsonl 79da5359a631, midtrain-00003.jsonl 2c5c137f5fe9, midtrain-00004.jsonl
+    fa9cbaf8f667, midtrain-00005.jsonl 3eea444d27db, midtrain-00006.jsonl 4fe22b259df0,
+    midtrain-00007.jsonl 99e6fa421e97, midtrain-00008.jsonl 0a39e60d9844, midtrain-00009.jsonl
+    fab32f2da021, midtrain-00010.jsonl e66c0222952c, midtrain-00011.jsonl a370f7f12b1c,
+    midtrain-00012.jsonl df279b2f0658, midtrain-00013.jsonl a7755c41f0ad; sha256 is of the Parquet shard; read-back check in midtrain/v2/full/conversion.json.
+- name: scaleup_midtrain_v2_full_train_00001_of_00003
+  hf_repo: RISys-Lab/CyberCTI-Midtrain
+  hf_revision: 9761d84289e7bf8470e7cfac3bf8ce834954e402
+  hf_path: midtrain/v2/full/train-00001-of-00003.parquet
+  git_commit: 56520676e07464328898d90129ba0643342e17ca
+  git_dirty: false
+  seed: 42
+  rows: 220712
+  created: '2026-12-10'
+  sha256: 063c8835c548ab89522e9e2b3f72c0626b811526a3db31dc3ef8ee7323f4c6d2
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/CyberCTI-Midtrain/midtrain/v2/full/train-00001-of-00003.parquet
+  train_ok: true
+  notes: Config midtrain_v2_full (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git 7c32b3b from midtrain-00000.jsonl 67c3a2496290, midtrain-00001.jsonl 5c4a4efdae42,
+    midtrain-00002.jsonl 79da5359a631, midtrain-00003.jsonl 2c5c137f5fe9, midtrain-00004.jsonl
+    fa9cbaf8f667, midtrain-00005.jsonl 3eea444d27db, midtrain-00006.jsonl 4fe22b259df0,
+    midtrain-00007.jsonl 99e6fa421e97, midtrain-00008.jsonl 0a39e60d9844, midtrain-00009.jsonl
+    fab32f2da021, midtrain-00010.jsonl e66c0222952c, midtrain-00011.jsonl a370f7f12b1c,
+    midtrain-00012.jsonl df279b2f0658, midtrain-00013.jsonl a7755c41f0ad; sha256 is of the Parquet shard; read-back check in midtrain/v2/full/conversion.json.
+- name: scaleup_midtrain_v2_full_train_00002_of_00003
+  hf_repo: RISys-Lab/CyberCTI-Midtrain
+  hf_revision: 9761d84289e7bf8470e7cfac3bf8ce834954e402
+  hf_path: midtrain/v2/full/train-00002-of-00003.parquet
+  git_commit: 56520676e07464328898d90129ba0643342e17ca
+  git_dirty: false
+  seed: 42
+  rows: 221400
+  created: '2026-12-10'
+  sha256: 0745f959c3a25f2bd6e09fb7e23b2f49ab2c205bcc66499d33bedc582f697a50
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/CyberCTI-Midtrain/midtrain/v2/full/train-00002-of-00003.parquet
+  train_ok: true
+  notes: Config midtrain_v2_full (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git 7c32b3b from midtrain-00000.jsonl 67c3a2496290, midtrain-00001.jsonl 5c4a4efdae42,
+    midtrain-00002.jsonl 79da5359a631, midtrain-00003.jsonl 2c5c137f5fe9, midtrain-00004.jsonl
+    fa9cbaf8f667, midtrain-00005.jsonl 3eea444d27db, midtrain-00006.jsonl 4fe22b259df0,
+    midtrain-00007.jsonl 99e6fa421e97, midtrain-00008.jsonl 0a39e60d9844, midtrain-00009.jsonl
+    fab32f2da021, midtrain-00010.jsonl e66c0222952c, midtrain-00011.jsonl a370f7f12b1c,
+    midtrain-00012.jsonl df279b2f0658, midtrain-00013.jsonl a7755c41f0ad; sha256 is of the Parquet shard; read-back check in midtrain/v2/full/conversion.json.
+- name: scaleup_rlvr_v2_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: fdd6fba612755190f64e78ceeeea4e52537928d8
+  hf_path: rlvr/v2/data/train-00000-of-00001.parquet
+  git_commit: 21466ea79f6a7ef690d2754b395d69ee4245be79
+  git_dirty: false
+  seed: 42
+  rows: 22363
+  created: '2026-12-10'
+  sha256: bbef6521c9f0e0f5e76acfeb4b89e8801e9c9c367e4610b149138f90fccbd894
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/CyberCTI-SFT/rlvr/v2/data/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config rlvr_v2 (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git 7c32b3b from rlvr_v2_items.jsonl 4a3a80bdbbc8; sha256 is of the Parquet shard; read-back check in rlvr/v2/data/conversion.json.
+- name: scaleup_sft_stage2_v3a_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: c46c367e0021f7948535895cdea7bc499bb0f4e1
+  hf_path: sft_stage2/v3a/data/train-00000-of-00001.parquet
+  git_commit: 1ee566e6bda398c839b1875c6392374b8caae0ca
+  git_dirty: false
+  seed: 42
+  rows: 69523
+  created: '2026-12-10'
+  sha256: 37ca7390f8e211973c82175e0eb74246f1abae50e0d8f7a1176f3bf41168a136
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part2/CyberCTI-SFT/sft_stage2/v3a/data/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage2_v3a (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git 4bc98eb from sft_train.jsonl 94d930db8f2b; sha256 is of the Parquet shard; read-back check in sft_stage2/v3a/data/conversion.json.
+- name: scaleup_sft_stage1_v3a_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: c46c367e0021f7948535895cdea7bc499bb0f4e1
+  hf_path: sft_stage1/v3a/main/train-00000-of-00001.parquet
+  git_commit: 1ee566e6bda398c839b1875c6392374b8caae0ca
+  git_dirty: false
+  seed: 42
+  rows: 298357
+  created: '2026-12-10'
+  sha256: 86fb0ac7a677930431cf86794c201d8575f1c252cf605674be64bfbe6667bb77
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part2/CyberCTI-SFT/sft_stage1/v3a/main/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage1_v3a (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git 4bc98eb from sft_stage1.jsonl 224002cbabe0; sha256 is of the Parquet shard; read-back check in sft_stage1/v3a/main/conversion.json.
+- name: scaleup_sft_stage1_v3a_annoctr_cc_by_sa_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: c46c367e0021f7948535895cdea7bc499bb0f4e1
+  hf_path: sft_stage1/v3a/annoctr_cc_by_sa/train-00000-of-00001.parquet
+  git_commit: 1ee566e6bda398c839b1875c6392374b8caae0ca
+  git_dirty: false
+  seed: 42
+  rows: 4243
+  created: '2026-12-10'
+  sha256: 492a98703d8041cdda0963f14170d5014feb102035555dacc25b9ad6754c715d
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part2/CyberCTI-SFT/sft_stage1/v3a/annoctr_cc_by_sa/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage1_v3a_annoctr_cc_by_sa (private). Parquet shard converted
+    by scripts/scaleup_push_hub.py at git 4bc98eb from sft_stage1_annoctr_cc_by_sa.jsonl
+    35a8931d6e29; sha256 is of the Parquet shard; read-back check in sft_stage1/v3a/annoctr_cc_by_sa/conversion.json.
+- name: v2_t01_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t01_test/test.parquet
+  parquet_sha256: a3bf0b3c4a96c65cda157445cf04fbf5394c6004b50d9fd1071af8c11e90d82e
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 118
+  created: '2026-12-11'
+  sha256: 2cad85ab75274a2a2dfe06a58c8b3608c1b4c4a521c7bb578ab62f32bcc080d0
+  local_path: data/processed/benchmark_v2_20261212/tasks/t01_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_experimental_t01_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/experimental/t01_test/test.parquet
+  parquet_sha256: 7f41e00cf6086a36fec19d634d0bbb662a235da4ef819e391fd05170566685b2
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 107
+  created: '2026-12-11'
+  sha256: 05764bf793625ad18ebed016e6d1c5eff752241a848e81eb6c135e7f4a72dc30
+  local_path: data/processed/benchmark_v2_20261212/experimental/t01_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo; experimental subset, never in a task or suite mean
+- name: v2_t02_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t02_test/test.parquet
+  parquet_sha256: 6920a5f92129053aac37fc50371c749e9234ff60cb056ec8f59a2887ba23e0d9
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 117
+  created: '2026-12-11'
+  sha256: 35a4209caa93e6c9eaa7ab8daf1b7d61f09bf9f8c7a237f3321c51f31c5cb003
+  local_path: data/processed/benchmark_v2_20261212/tasks/t02_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_experimental_t02_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/experimental/t02_test/test.parquet
+  parquet_sha256: 4bebf8076fef087b3962520e06f50d6e284359a18e6fca7e8132e81e2a0743b4
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 107
+  created: '2026-12-11'
+  sha256: 7bc3012f866027b4e41bdd4eab044f1c4ea94323b3d7b1a1748ba437e8a0d6ec
+  local_path: data/processed/benchmark_v2_20261212/experimental/t02_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo; experimental subset, never in a task or suite mean
+- name: v2_t03_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t03_test/test.parquet
+  parquet_sha256: e3237496137949fc80d8e3c989afcbb7f5d0016281fe7f5d1a5e1f973da5ea54
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 44
+  created: '2026-12-11'
+  sha256: 9c884af19389e490a6cba0ad916312755c36243f2e590cbb4166c954ba6d04f1
+  local_path: data/processed/benchmark_v2_20261212/tasks/t03_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_experimental_t03_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/experimental/t03_test/test.parquet
+  parquet_sha256: 8345c82d1bef94b609bb00ef2d8409a14f5ece7f46cbe2c71c6326c8557f0fb8
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 15
+  created: '2026-12-11'
+  sha256: ae11885aeb7a0d23d7d76c493ccd71d532bb324f24c108bc4324913d0e291c08
+  local_path: data/processed/benchmark_v2_20261212/experimental/t03_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo; experimental subset, never in a task or suite mean
+- name: v2_t04_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t04_test/test.parquet
+  parquet_sha256: f98bce958d4d524fc078a090d1298374089990ae3f3f0585b67ac0b78bbe6bd1
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 300
+  created: '2026-12-11'
+  sha256: 8c16e48b9fb602176164b02cd2b2c1ddc53ab42e5b2259f722a6665afa529dc0
+  local_path: data/processed/benchmark_v2_20261212/tasks/t04_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_t05_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t05_test/test.parquet
+  parquet_sha256: c69633e6b26b6a2e8745f77483e05867a7b6cce15015584d150a57210b0c8e29
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 300
+  created: '2026-12-11'
+  sha256: a60f21ed483faf2a16626e951ddaac54af7f3b55346baba286e690152146318e
+  local_path: data/processed/benchmark_v2_20261212/tasks/t05_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_t06_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t06_test/test.parquet
+  parquet_sha256: 5ba4bd93e572aed9e4d26f48ec6577ed4ee38b27cbb6dfbdde45f51f8bfbe8d9
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 300
+  created: '2026-12-11'
+  sha256: 27755903ceb1eb9be61757e1179f8000c185820a1e7586383338e23b9a21dcf6
+  local_path: data/processed/benchmark_v2_20261212/tasks/t06_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_t07_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t07_test/test.parquet
+  parquet_sha256: 80623e0ec87f54afa3f59d9892beaf1775afb18cd8e10b9c8f056fe5b0a6d359
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 300
+  created: '2026-12-11'
+  sha256: 81a264ce459c01de8c9e98f3e216cad24a64236a4bccb80d7d77b9b90084d8ec
+  local_path: data/processed/benchmark_v2_20261212/tasks/t07_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_t08_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t08_test/test.parquet
+  parquet_sha256: 8d90760391a298a6201b4860b76a8d30763ccaf06bf5f1d66994476c9d7d8794
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 300
+  created: '2026-12-11'
+  sha256: e9bfd6109a1976549494792d7bcf3c9fc413d9834b98719e24d5eb4c05735ce5
+  local_path: data/processed/benchmark_v2_20261212/tasks/t08_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_t09_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t09_test/test.parquet
+  parquet_sha256: a13e34b56650e285417263e8f187cdef7a8cf60ebc8147be737856d76f200b45
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 300
+  created: '2026-12-11'
+  sha256: 1c618755e19f054178723b142695c5951ca0c54d8c3b97dc21097110e5242925
+  local_path: data/processed/benchmark_v2_20261212/tasks/t09_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_t12_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t12_test/test.parquet
+  parquet_sha256: 30f62388a2ee08f3ad07da74939e1296fcc8c46352db7970fd18e2c75ade7dd6
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 300
+  created: '2026-12-11'
+  sha256: c802eb119d019a9bbc45577a1c78eb092cb3126f443a49bbfca7770defaf7b32
+  local_path: data/processed/benchmark_v2_20261212/tasks/t12_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_t13_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t13_test/test.parquet
+  parquet_sha256: f8ccc06fe11f4d2d1080925da8d28b6ee124fa4a3e86b1cfe4de1a4b2b59adb2
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 300
+  created: '2026-12-11'
+  sha256: 74d6bedc48d5207c67cda974af2d18e2b6fdf52aeda141a626bf02e34c4d7ef8
+  local_path: data/processed/benchmark_v2_20261212/tasks/t13_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_t14_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t14_test/test.parquet
+  parquet_sha256: 6967cf420df86fa2617c26c9e9b4a20a441ca305119beb7b88e40c101305f6d5
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 300
+  created: '2026-12-11'
+  sha256: 214a1821e82982e3fe73b7e7367434037a61dd4ecb31265c7cbdb90ea97bb320
+  local_path: data/processed/benchmark_v2_20261212/tasks/t14_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_t15_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t15_test/test.parquet
+  parquet_sha256: dd89c198f3a2a8d45e5973ec5d78e4d121d06eecd0f854bdc150696af6d93d6f
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 307
+  created: '2026-12-11'
+  sha256: 86352789ac3bb7104737d056c88db2b456e698ca27dc82909bbcc30a3a124124
+  local_path: data/processed/benchmark_v2_20261212/tasks/t15_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_t16_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t16_test/test.parquet
+  parquet_sha256: 21e792c9674579ff4b2bce548de0892589279466daa3beb43be49edf26b5d85f
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 39
+  created: '2026-12-11'
+  sha256: c15e5dcd291d501282c31ed612425278edbdd7c1f8c7f89e5f3b58eb4a98ca9a
+  local_path: data/processed/benchmark_v2_20261212/tasks/t16_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_t17_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t17_test/test.parquet
+  parquet_sha256: c9d23ef5c4f9f83ef6ea4bd30ff3911fe039fe25ace87884c340ba49fd7a5857
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 31
+  created: '2026-12-11'
+  sha256: 3388ad5f41f25bfc749bce69965b1702f91358ee27dde48e15183752c7fed068
+  local_path: data/processed/benchmark_v2_20261212/tasks/t17_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_t18_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t18_test/test.parquet
+  parquet_sha256: 5997f214fcfe07e653fa0b44cb72d43fac809c1c14d04add028ff3aefa26674c
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 181
+  created: '2026-12-11'
+  sha256: 5ff96ebc936b706f2e8a438b235825817b4c05e4af72892d072d3e4eede9275d
+  local_path: data/processed/benchmark_v2_20261212/tasks/t18_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_t19_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/t19_test/test.parquet
+  parquet_sha256: 245cc3e71511316abf46565f5bcc200d50d54d3d3b51a5967c746d52fed64f82
+  git_commit: aef4785904f47190dd2658ee8a2f8200ffb3684a
+  git_dirty: false
+  seed: 42
+  rows: 120
+  created: '2026-12-12'
+  sha256: 4bdc155f8afa0fe1c500943d31b00b58fa8c5a86869b743ee95372821bc4b42c
+  local_path: data/processed/benchmark_v2_20261212/tasks/t19_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo; re-freeze of Dec 12 (revision e092321e) corrected the label_source and human_review of the 11 AI-assisted Sigma items, nothing else changed
+- name: v2_sigmahq_t10_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/sigmahq_t10_test/test.parquet
+  parquet_sha256: 60e18c17cd006253b3b771c16e35dc9be1eed9291795752619162b5b0b023a7f
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 174
+  created: '2026-12-11'
+  sha256: 2b9cd99a95c0b40ed7c56b4b78ffdc5531c25143300af0806e515f12cf95109c
+  local_path: data/processed/benchmark_v2_20261212/tasks/sigmahq_t10_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: v2_sigmahq_t11_test
+  hf_repo: RISys-Lab/CyberCTI-Benchmarks
+  hf_revision: e092321e2dfb4e9f00cfc14cff48e8962aa8c7e6
+  hf_path: v2/tasks/sigmahq_t11_test/test.parquet
+  parquet_sha256: 4c33c68cfffff7db7523ef7366098cc9ea022e096913aabf1029f1fbc5e2eb58
+  git_commit: 58f18ebbc1286405f118db0cafe706e0482b5fe1
+  git_dirty: false
+  seed: 42
+  rows: 180
+  created: '2026-12-11'
+  sha256: 540613b1dbb17fc93043baeab466edd18f31fd8b2a7142c6ebbac166cc88c8f4
+  local_path: data/processed/benchmark_v2_20261212/tasks/sigmahq_t11_test.jsonl
+  train_ok: false
+  notes: CyberCTI benchmark v2 (test only), data card v2/README.md on the repo
+- name: scaleup_sft_stage2_v3_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: befb4e31e405f099a76f03cea7964b7377c9b70c
+  hf_path: sft_stage2/v3/data/train-00000-of-00001.parquet
+  git_commit: c64f5604f7cea6ac6e3f4ab1b3b344db6a2a8bba
+  git_dirty: false
+  seed: 42
+  rows: 69893
+  created: '2026-12-10'
+  sha256: f8115caa43cee28bf65aa4ec9c6c01785db6360b5a6f48fca2e562b1515d3d0a
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part4/CyberCTI-SFT/sft_stage2/v3/data/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage2_v3 (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git ce44369 from sft_train.jsonl 4b952241d9cb; sha256 is of the Parquet shard;
+    read-back check in sft_stage2/v3/data/conversion.json.
+- name: scaleup_sft_stage2_v3_annoctr_cc_by_sa_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: befb4e31e405f099a76f03cea7964b7377c9b70c
+  hf_path: sft_stage2/v3/annoctr_cc_by_sa/train-00000-of-00001.parquet
+  git_commit: c64f5604f7cea6ac6e3f4ab1b3b344db6a2a8bba
+  git_dirty: false
+  seed: 42
+  rows: 1676
+  created: '2026-12-10'
+  sha256: a87cb620cf82e875b918aaeb00f05ecd87fc1e7ced899d024df7ab27051cf5db
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part4/CyberCTI-SFT/sft_stage2/v3/annoctr_cc_by_sa/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage2_v3_annoctr_cc_by_sa (private). Parquet shard converted
+    by scripts/scaleup_push_hub.py at git ce44369 from sft_train.jsonl b501c41febef;
+    sha256 is of the Parquet shard; read-back check in sft_stage2/v3/annoctr_cc_by_sa/conversion.json.
+- name: scaleup_sft_stage1_v3_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: befb4e31e405f099a76f03cea7964b7377c9b70c
+  hf_path: sft_stage1/v3/main/train-00000-of-00001.parquet
+  git_commit: c64f5604f7cea6ac6e3f4ab1b3b344db6a2a8bba
+  git_dirty: false
+  seed: 42
+  rows: 298178
+  created: '2026-12-10'
+  sha256: bbd622fe3b1dae46b0f54502c3df5c1dc872a273f45e284a4583155d7e911c74
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part4/CyberCTI-SFT/sft_stage1/v3/main/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage1_v3 (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git ce44369 from sft_stage1.jsonl 50482c526542; sha256 is of the Parquet shard;
+    read-back check in sft_stage1/v3/main/conversion.json.
+- name: scaleup_sft_stage1_v3_annoctr_cc_by_sa_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: befb4e31e405f099a76f03cea7964b7377c9b70c
+  hf_path: sft_stage1/v3/annoctr_cc_by_sa/train-00000-of-00001.parquet
+  git_commit: c64f5604f7cea6ac6e3f4ab1b3b344db6a2a8bba
+  git_dirty: false
+  seed: 42
+  rows: 3025
+  created: '2026-12-10'
+  sha256: a5e8132e05c26bd6758214d819eb995f722ba48337ce757b88838a670f43f62f
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part4/CyberCTI-SFT/sft_stage1/v3/annoctr_cc_by_sa/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage1_v3_annoctr_cc_by_sa (private). Parquet shard converted
+    by scripts/scaleup_push_hub.py at git ce44369 from sft_stage1_annoctr_cc_by_sa.jsonl
+    ab3876008965; sha256 is of the Parquet shard; read-back check in sft_stage1/v3/annoctr_cc_by_sa/conversion.json.
+- name: scaleup_midtrain_v2_g30_postcut_train_00000_of_00002
+  hf_repo: RISys-Lab/CyberCTI-Midtrain
+  hf_revision: 07212eebc09cd1c7cd2a51c76ba968d3e7551462
+  hf_path: midtrain/v2/g30_postcut/train-00000-of-00002.parquet
+  git_commit: 82da5602d34d1b4566471bafdd373118f9cf6bc4
+  git_dirty: false
+  seed: 42
+  rows: 292962
+  created: '2026-12-10'
+  sha256: e6b988b3f9e1cc34755b701296590d00cc4a402f9d485468bb5ed198c5a7d6c4
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part5/CyberCTI-Midtrain/midtrain/v2/g30_postcut/train-00000-of-00002.parquet
+  train_ok: true
+  notes: Config midtrain_v2_g30_postcut (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git 904e7ff from midtrain-00000.jsonl 298a21fd5154, midtrain-00001.jsonl e76f771766af,
+    midtrain-00002.jsonl d989445078ab, midtrain-00003.jsonl c66ba84c1281, midtrain-00004.jsonl
+    365adab2e8ba, midtrain-00005.jsonl 4885587340d2, midtrain-00006.jsonl a1d639949881,
+    midtrain-00007.jsonl c64408248095, midtrain-00008.jsonl 3c67c0df97da, midtrain-00009.jsonl
+    41002ecd72aa, midtrain-00010.jsonl ab7632b06355, midtrain-00011.jsonl eebecb27dec2;
+    sha256 is of the Parquet shard; read-back check in midtrain/v2/g30_postcut/conversion.json.
+- name: scaleup_midtrain_v2_g30_postcut_train_00001_of_00002
+  hf_repo: RISys-Lab/CyberCTI-Midtrain
+  hf_revision: 07212eebc09cd1c7cd2a51c76ba968d3e7551462
+  hf_path: midtrain/v2/g30_postcut/train-00001-of-00002.parquet
+  git_commit: 82da5602d34d1b4566471bafdd373118f9cf6bc4
+  git_dirty: false
+  seed: 42
+  rows: 292934
+  created: '2026-12-10'
+  sha256: 4953c574edbea886c8e301552907a583e91c7ca7ab6329b385d45f592deea9f5
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part5/CyberCTI-Midtrain/midtrain/v2/g30_postcut/train-00001-of-00002.parquet
+  train_ok: true
+  notes: Config midtrain_v2_g30_postcut (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git 904e7ff from midtrain-00000.jsonl 298a21fd5154, midtrain-00001.jsonl e76f771766af,
+    midtrain-00002.jsonl d989445078ab, midtrain-00003.jsonl c66ba84c1281, midtrain-00004.jsonl
+    365adab2e8ba, midtrain-00005.jsonl 4885587340d2, midtrain-00006.jsonl a1d639949881,
+    midtrain-00007.jsonl c64408248095, midtrain-00008.jsonl 3c67c0df97da, midtrain-00009.jsonl
+    41002ecd72aa, midtrain-00010.jsonl ab7632b06355, midtrain-00011.jsonl eebecb27dec2;
+    sha256 is of the Parquet shard; read-back check in midtrain/v2/g30_postcut/conversion.json.
+- name: scaleup_midtrain_knowledge_v1_mix_postcut_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-Midtrain
+  hf_revision: 07212eebc09cd1c7cd2a51c76ba968d3e7551462
+  hf_path: midtrain/knowledge_v1/mix_postcut/train-00000-of-00001.parquet
+  git_commit: 82da5602d34d1b4566471bafdd373118f9cf6bc4
+  git_dirty: false
+  seed: 42
+  rows: 29793
+  created: '2026-12-10'
+  sha256: 28e0f3803962f494f14870324114aa50ebead966bd0db2dee893ed093d02185d
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part5/CyberCTI-Midtrain/midtrain/knowledge_v1/mix_postcut/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config midtrain_knowledge_v1_mix_postcut (private). Parquet shard converted
+    by scripts/scaleup_push_hub.py at git 904e7ff from midtrain-00000.jsonl a908c43b58e8;
+    sha256 is of the Parquet shard; read-back check in midtrain/knowledge_v1/mix_postcut/conversion.json.
+- name: scaleup_sft_stage2_v3c_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: ad7f018440e47cf14378206aeeeedf8aa206ef32
+  hf_path: sft_stage2/v3c/data/train-00000-of-00001.parquet
+  git_commit: a377e003f8d1e06b7cea34fe53f458d194446887
+  git_dirty: false
+  seed: 42
+  rows: 69013
+  created: '2026-12-10'
+  sha256: 5e4a4031b31f650d8be733f63835169d58b5a2f65eb1659913d9b232c6b92fdf
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part8/CyberCTI-SFT/sft_stage2/v3c/data/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage2_v3c (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git a377e00 from sft_train.jsonl f462cec14b66; sha256 is of the Parquet shard;
+    read-back check in sft_stage2/v3c/data/conversion.json.
+- name: scaleup_sft_stage2_v3c_annoctr_cc_by_sa_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: ad7f018440e47cf14378206aeeeedf8aa206ef32
+  hf_path: sft_stage2/v3c/annoctr_cc_by_sa/train-00000-of-00001.parquet
+  git_commit: a377e003f8d1e06b7cea34fe53f458d194446887
+  git_dirty: false
+  seed: 42
+  rows: 1673
+  created: '2026-12-10'
+  sha256: a1f5680e791546d0b00e814b1113c3f9b7ac93400f2f0b75c3fb2d4f61b21266
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part8/CyberCTI-SFT/sft_stage2/v3c/annoctr_cc_by_sa/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage2_v3c_annoctr_cc_by_sa (private). Parquet shard converted
+    by scripts/scaleup_push_hub.py at git a377e00 from sft_stage2_annoctr_cc_by_sa_v3c.jsonl
+    373899e78269; sha256 is of the Parquet shard; read-back check in sft_stage2/v3c/annoctr_cc_by_sa/conversion.json.
+- name: scaleup_sft_stage2_v4_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: ad7f018440e47cf14378206aeeeedf8aa206ef32
+  hf_path: sft_stage2/v4/data/train-00000-of-00001.parquet
+  git_commit: 721643406e83a5d88921942d1d7116dca45cb262
+  git_dirty: true
+  seed: 42
+  rows: 68642
+  created: '2026-12-10'
+  sha256: 51d311938bb8489884fa34570cc5eb8e231c234425321f09b58f60eef7748a84
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part8/CyberCTI-SFT/sft_stage2/v4/data/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage2_v4 (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git a377e00 from sft_train.jsonl 058654815a42; sha256 is of the Parquet shard;
+    read-back check in sft_stage2/v4/data/conversion.json.
+- name: scaleup_sft_stage1_v3_main_split_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: ad7f018440e47cf14378206aeeeedf8aa206ef32
+  hf_path: sft_stage1/v3/main_split/train-00000-of-00001.parquet
+  git_commit: 7c2a7ed7d12690d84aa007b93e4f739122fce4f7
+  git_dirty: false
+  seed: 42
+  rows: 299459
+  created: '2026-12-10'
+  sha256: 59b2f397d1880069c4e006f8ac54efa3b205fddaaf07443cbbaa1dbd6efebd5b
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part8/CyberCTI-SFT/sft_stage1/v3/main_split/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage1_v3_main_split (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git a377e00 from sft_stage1.jsonl d71d46a9dac9; sha256 is of the Parquet shard;
+    read-back check in sft_stage1/v3/main_split/conversion.json.
+- name: scaleup_sft_stage1_v3_annoctr_cc_by_sa_off_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: ad7f018440e47cf14378206aeeeedf8aa206ef32
+  hf_path: sft_stage1/v3/annoctr_cc_by_sa_off/train-00000-of-00001.parquet
+  git_commit: a377e003f8d1e06b7cea34fe53f458d194446887
+  git_dirty: false
+  seed: 42
+  rows: 3025
+  created: '2026-12-10'
+  sha256: a5e8132e05c26bd6758214d819eb995f722ba48337ce757b88838a670f43f62f
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part8/CyberCTI-SFT/sft_stage1/v3/annoctr_cc_by_sa_off/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage1_v3_annoctr_cc_by_sa_off (private). Parquet shard converted
+    by scripts/scaleup_push_hub.py at git a377e00 from sft_stage1_annoctr_cc_by_sa_off.jsonl
+    be1180a15484; sha256 is of the Parquet shard; read-back check in sft_stage1/v3/annoctr_cc_by_sa_off/conversion.json.
+- name: scaleup_rlvr_v3_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: 24038cab98f361ff972ae49650bc948260ebfc1d
+  hf_path: rlvr/v3/data/train-00000-of-00001.parquet
+  git_commit: f99345e6d719bb1017f99a26a24bf392221dbf62
+  git_dirty: false
+  seed: 42
+  rows: 3200
+  created: '2026-12-10'
+  sha256: 05daaaa0d5dfc3ad4c722075e3bd09c1c1ba7b804ed3bfd12d163da3085b8544
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part9/CyberCTI-SFT/rlvr/v3/data/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config rlvr_v3 (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git 76d5b52 from train_items.jsonl 46a39fd54d2c; sha256 is of the Parquet shard;
+    read-back check in rlvr/v3/data/conversion.json.
+- name: scaleup_sft_stage2_v5_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: 159a782ea4958faf0e32a6ae3f7bc8098536d6dd
+  hf_path: sft_stage2/v5/data/train-00000-of-00001.parquet
+  git_commit: b357acf4cb75be1401c4af42d46656b64f149a5c
+  git_dirty: false
+  seed: 42
+  rows: 85679
+  created: '2026-12-11'
+  sha256: 7ac9ee672763083ea41e65c719702daab8f8540a7effae0f6ac63e81bae56cdb
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part10/CyberCTI-SFT/sft_stage2/v5/data/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage2_v5 (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git b357acf from sft_train.jsonl d7462256b1fb; sha256 is of the Parquet shard;
+    read-back check in sft_stage2/v5/data/conversion.json. Source JSONL assembled
+    by outputs/coordinator/v5_assemble/assemble.py (sha256 4eb12f46e700; committed as scripts/v5_assemble.py, same code plus a header comment);
+    plain concatenation, no seed.
+- name: scaleup_sft_stage2_v5_cc_by_sa_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: 159a782ea4958faf0e32a6ae3f7bc8098536d6dd
+  hf_path: sft_stage2/v5/cc_by_sa/train-00000-of-00001.parquet
+  git_commit: b357acf4cb75be1401c4af42d46656b64f149a5c
+  git_dirty: false
+  seed: 42
+  rows: 6821
+  created: '2026-12-11'
+  sha256: 5a06acbb676559bc1a593086cf2d4f981839e09a6112b84747d13dcd0800ae46
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part10/CyberCTI-SFT/sft_stage2/v5/cc_by_sa/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage2_v5_cc_by_sa (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git b357acf from sft_stage2_cc_by_sa_v5.jsonl a8f095463c6a; sha256 is of the
+    Parquet shard; read-back check in sft_stage2/v5/cc_by_sa/conversion.json. Source
+    JSONL assembled by outputs/coordinator/v5_assemble/assemble.py (sha256 4eb12f46e700; committed as
+    scripts/v5_assemble.py, same code plus a header comment); plain concatenation, no seed.
+- name: scaleup_sft_stage2_v5nsm_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: 159a782ea4958faf0e32a6ae3f7bc8098536d6dd
+  hf_path: sft_stage2/v5nsm/data/train-00000-of-00001.parquet
+  git_commit: b357acf4cb75be1401c4af42d46656b64f149a5c
+  git_dirty: false
+  seed: 42
+  rows: 79968
+  created: '2026-12-11'
+  sha256: 10505377cfa81f98ed1edea5287a7ebcf5ee330d4753464435151c67f9192bdd
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/part10/CyberCTI-SFT/sft_stage2/v5nsm/data/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config sft_stage2_v5nsm (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git b357acf from sft_train_noshortmit.jsonl 8e2921afdcad; sha256 is of the
+    Parquet shard; read-back check in sft_stage2/v5nsm/data/conversion.json. Source
+    JSONL is a drop-only subset of the sft_stage2_v5 source (checked before conversion).
+- name: scaleup_rlvr_v5_train_00000_of_00001
+  hf_repo: RISys-Lab/CyberCTI-SFT
+  hf_revision: cae92ae5e1a0543428be4bc95763b03212f33dd5
+  hf_path: rlvr/v5/data/train-00000-of-00001.parquet
+  git_commit: d29c4997e6e93246fa03ac32e38899d8e7ef734a
+  git_dirty: false
+  seed: 42
+  rows: 3200
+  created: '2026-12-12'
+  sha256: 56f7398edc73e2ab963b1aeff6762c8fe5d47530884a3d08b4be15d3128eef05
+  local_path: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/hub_staging/rlvr_v5/CyberCTI-SFT/rlvr/v5/data/train-00000-of-00001.parquet
+  train_ok: true
+  notes: Config rlvr_v5 (private). Parquet shard converted by scripts/scaleup_push_hub.py
+    at git c86497b from train_items.jsonl d2d7a57115dc; sha256 is of the Parquet shard;
+    read-back check in rlvr/v5/data/conversion.json.

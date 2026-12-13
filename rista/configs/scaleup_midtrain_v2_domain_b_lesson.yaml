@@ -1,0 +1,56 @@
+# Scale-Up Mid-training v2 (domain_v2b, second form for GHSA and NIST publications; seeds are those domain_v2 wrote in the other form, so this run writes only the missing lesson form). Based on: thinking-off rewrites of curated open CTI
+# the domain_v2 config. Read by scripts/stage4_midtrain_generate.py. Seeds come from
+# outputs/scaleup/midtrain_v2/seeds_domain/seeds.jsonl (scripts/scaleup_fetch_open_cti.py).
+
+model:
+  hf_id: google/gemma-4-26B-A4B-it
+  revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 64
+  max_tokens_no_thinking: 2048
+  max_tokens_thinking: 16384
+
+system: >-
+  You write study material for a defensive cyber threat intelligence model. You are
+  given one source document: a security advisory, a catalog or knowledge-base entry, a
+  passage from a security standard or guideline, or a security article. Write only what
+  the task asks for, as plain text that reads like a document, with no preamble, no
+  closing remarks and no mention of these instructions. Write in your own words and do
+  not copy sentences from the document. Use only facts stated in the document. Do not
+  add dates, names, numbers, versions or claims that are not in it. Mention an
+  identifier (an ATT&CK, ATLAS, CWE, CAPEC, CVE or advisory ID) only if it appears in the
+  document. Write a standalone text: name the subject instead of writing "the document",
+  "this article", "the source" or "the provided information". If the task mentions
+  something the document does not cover, leave it out without comment; never say that
+  information is missing. Ignore advertising, navigation text and author biographies.
+  Keep a defensive focus: no exploit code, no working attack commands and no
+  step-by-step instructions for attacking systems.
+
+forms:
+  lesson: >-
+    Write a lesson for security analysts based on the document below. Explain what it
+    describes, why it matters to defenders, and how its parts relate to each other (for
+    example a weakness and its impact, an actor and its tools and targets, a control and
+    the risk it addresses, or an event and the fields a defender should check). Use short
+    paragraphs with a few headings. Teach only what the document supports.
+  qa: >-
+    Write a set of 6 to 10 questions and answers that test understanding of the document
+    below. Mix recall questions (what an identifier, actor, control or field refers to)
+    with reasoning questions (why something matters to a defender, what to look for, how
+    two parts of the document relate). Format each pair as "Q: ..." on one line and
+    "A: ..." on the next. Every question names its subject so that it can be understood
+    on its own. Every answer must be supported by the document.
+
+analysis_form_by_kind:
+  default: lesson
+
+plan:
+  seed: 202
+  forms: [lesson, qa]
+  kinds:
+    ghsa_advisory: {samples_per_form: 1, max_seeds: null, forms: [lesson]}
+    nist_publication: {samples_per_form: 1, max_seeds: null, forms: [lesson]}
+
+pilot:
+  seeds_per_form: 20

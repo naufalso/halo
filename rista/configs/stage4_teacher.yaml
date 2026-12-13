@@ -1,0 +1,60 @@
+# Stage 4 worker W: teacher traces for SFT-pool items Gemma never solved.
+# Read by scripts/stage4_teacher.py; run by scripts/slurm/stage4_teacher.sbatch.
+# Spec: outputs/stage4/analysis/specs/w_teacher.md in the Stage 4 worktree (Dec 6).
+
+seed: 42
+out_dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/teacher
+run_name: teacher1
+
+# Gemma sampling runs that define "never solved" (n = replies per item). Worker V's r3 is added
+# here when it reports.
+sampling_runs:
+  r1: {dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r1, n: 8}
+  r2: {dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r2, n: 4}
+  # Worker V's r3 (job 1854253): t12, t13, t14 items no earlier run sampled, 4 replies. Read on
+  # its own (select --runs r3 --select-dir select_r3) while it runs: items count once complete.
+  r3: {dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/r3, n: 4}
+
+# Pass rules (decision 1) and the SFT/RL split (decision 2): src/cybercti/data/stage4.py with
+# this config (relative to the repo root; its catalog_flags key is not used here).
+sft_config: configs/stage4_sft.yaml
+rl_candidates: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/rl/v1/rl_candidates.jsonl
+# Catalog-name flags of every passing r1 reply (worker B); later runs are checked here.
+r1_catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/hints/catalog_check/flags_allpass.jsonl
+catalog_dir: $PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs
+
+# Task value order from the spec: t14, t12, t13, t06, the small tasks, then t04 and t05.
+task_priority: [t14, t12, t13, t06, t01, t02, t03, t07, t08, t09, t15, t16, t17, t18, t19, t04, t05]
+
+# Spend caps for this task (USD, per provider, from the spec). No Meta, no OpenAI.
+providers:
+  nebius: {base_url: https://api.tokenfactory.nebius.com/v1, key_env: NEBIUS_API_KEY, cap_usd: 45.0}
+  mistral: {base_url: https://api.mistral.ai/v1, key_env: MISTRAL_API_KEY, cap_usd: 25.0, seed_param: random_seed}
+
+# Teacher models: provider model name and price in USD per million tokens [input, output].
+# Nebius prices as in the pilot (outputs/stage4/teacher_pilot/run_meta.json). Mistral serves
+# the same Flash model "without Mistral modifications" at 0.3 / 1.2 (docs.mistral.ai pricing,
+# read Dec 6); it has no V4 Pro.
+models:
+  flash:
+    licence: MIT (deepseek-ai DeepSeek-V4.1-Flash-1017)
+    nebius: {name: deepseek-ai/DeepSeek-V4.1-Flash-1017, price: [0.3, 1.2]}
+    # Mistral serves it with thinking off unless reasoning_effort is set (probe, Dec 6 07:05);
+    # the reasoning comes back as "thinking" chunks inside a list-valued content.
+    mistral: {name: deepseek-v4-1-flash-1017, price: [0.3, 1.2], extra_body: {reasoning_effort: high}}
+  pro:
+    licence: MIT (deepseek-ai DeepSeek-V4-Pro-0813)
+    nebius: {name: deepseek-ai/DeepSeek-V4-Pro-0813, price: [1.32, 3.96]}
+
+generation:
+  temperature: 1.0
+  top_p: 0.95
+  # DeepSeek tokens for reasoning plus answer. Gemma tokens are counted afterwards
+  # (scripts/stage4_teacher_tokens.py); prompt + reasoning + answer must stay at or below
+  # max_gemma_tokens, well under the 16,384 training length.
+  max_tokens: 8192
+  prompt_tokens_est: 2000
+  extra_body: null
+
+max_gemma_tokens: 12288
+gemma_tokenizer: {model: google/gemma-4-26B-A4B-it, revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52}

@@ -1,0 +1,116 @@
+# Candidate base models for Stage 2. See docs/00_overview.md and docs/stages/02_base_model_eval.md.
+# Checked 2026-12-04:
+# - hf_id, revision, license, params and model_type from the public Hub API (/api/models/<id>).
+# - vllm_reasoning_parser: a name registered in .venv-vllm (vLLM 0.32.0, vllm/reasoning/__init__.py);
+#   null means the model does not think and needs no parser. Every architecture below is in the
+#   vLLM 0.32.0 model registry.
+# - halo_online_rl: Halo `competition` branch at commit f872dce (agent-docs/models/*,
+#   agent-docs/infrastructure/rollout-servers.md). "yes" means online and environmental GRPO can sync
+#   weights into the vLLM 0.32.0 rollout engine.
+# - sampling: each model's recommended settings (Pass 1 protocol, docs/decisions.md). temperature goes to
+#   --temperature; the other keys go in --extra-body.
+# download_gb is the approximate weight size to fetch (safetensors only).
+# entry (D1, decided Dec 5, docs/decisions.md): main, second (if compute allows) or third (candidate);
+#   models without it are not trained.
+candidates:
+  - name: gpt-oss-20b
+    group: A
+    track: ft-gpt-oss
+    hf_id: openai/gpt-oss-20b
+    revision: 6cee5e81ee83917806bbde320786a8fb61efebee
+    license: apache-2.0
+    params_b: 21
+    model_type: gpt_oss
+    vllm_reasoning_parser: openai_gptoss
+    sampling: {temperature: 1.0, top_p: 1.0}  # openai/gpt-oss README; the HF card gives none
+    halo_online_rl: "yes (examples/grpo/online/gptoss, environmental/gptoss)"
+    download_gb: 14
+  - name: Gemma 4 26B-A4B
+    group: A
+    track: ft-gemma
+    entry: main
+    hf_id: google/gemma-4-26B-A4B-it
+    revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+    license: apache-2.0
+    params_b: 25
+    model_type: gemma4
+    vllm_reasoning_parser: gemma4
+    sampling: {temperature: 1.0, top_p: 0.95, top_k: 64}  # model card
+    halo_online_rl: "yes, no routing replay (examples/grpo/online/gemma4, environmental/gemma4)"
+    download_gb: 52
+  - name: Qwen3.6-35B-A3B
+    group: Ref
+    track: ft-hf (reference only)
+    hf_id: Qwen/Qwen3.6-35B-A3B
+    revision: 345d467b117d1fd5eda9b879a5988de9ae5f47a7
+    license: apache-2.0
+    params_b: 35
+    model_type: qwen3_5_moe
+    vllm_reasoning_parser: qwen3
+    sampling: {temperature: 1.0, top_p: 0.95, top_k: 20, min_p: 0.0, presence_penalty: 1.5}  # model card, thinking mode for general tasks
+    halo_online_rl: "yes (examples/grpo/online/qwen3_5, environmental/qwen3_5)"
+    download_gb: 71
+  - name: Gemma 4 12B
+    group: B
+    track: ft-gemma
+    hf_id: google/gemma-4-12B-it
+    revision: 43c9d014b231474fa7212dbb48a762566c2b255d
+    license: apache-2.0
+    params_b: 11
+    model_type: gemma4_unified
+    vllm_reasoning_parser: gemma4
+    sampling: {temperature: 1.0, top_p: 0.95, top_k: 64}  # model card
+    halo_online_rl: "unverified: dense, so the generic dense sync rule applies, but gemma4_unified has no Halo page or recipe"
+    download_gb: 0  # already in $PROJECT_DIR/hf_home at this revision
+  - name: Ministral-3-8B
+    group: B
+    track: ft-mistral
+    hf_id: mistralai/Ministral-3-8B-Instruct-2512-BF16
+    revision: fb3313d27dd71163eb24636a1845883489b542f2
+    license: apache-2.0
+    params_b: 8
+    model_type: mistral3
+    vllm_reasoning_parser: null  # Instruct does not think; the Reasoning-2512 sibling would use `mistral`
+    sampling: {temperature: 0.05}  # model card: "a temperature below 0.1"; not a thinking model
+    halo_online_rl: "yes (full-weight sync of dense mistral3 towers; Halo recipes use this BF16 checkpoint)"
+    download_gb: 17
+    notes: "mistralai/Ministral-3-8B-Instruct-2512 ships FP8 weights; the BF16 repo is the one Halo trains."
+  - name: Muse Glimmer
+    group: B
+    track: ft-meta
+    entry: second
+    hf_id: meta-models/Muse-Glimmer-30B
+    revision: 1297fd7dfeac4598948a5d15886968435c81c2b7
+    license: apache-2.0
+    params_b: 29
+    model_type: muse_glimmer
+    vllm_reasoning_parser: muse_glimmer
+    sampling: {temperature: 1.0, top_p: 0.95, top_k: 64}  # model card and generation_config.json
+    halo_online_rl: "yes (examples/grpo/online/muse_glimmer, environmental/muse_glimmer; weight push tested on both engines)"
+    download_gb: 59
+    notes: "meta-models is the verified Meta Inc. organization on the Hub."
+  - name: Nemotron 3.5 Lightning 30B-A3B
+    group: C
+    track: ft-nemotron
+    entry: third
+    hf_id: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+    revision: a9904d24bcc1d289a1950fa9d2b978c47cf903b9
+    license: other (openmdw-1.1)
+    params_b: 31
+    model_type: nemotron_h
+    vllm_reasoning_parser: nemotron_v3
+    sampling: {temperature: 1.0, top_p: 0.95}  # model card "Recommended Sampling"
+    halo_online_rl: "no: Nemotron-H is refused by both rollout engines' weight sync; SFT, SMPO, DPO and offline GRPO only"
+    download_gb: 63
+  - name: Qwen3.8-27B
+    group: Ref
+    track: ft-hf (comparison only)
+    hf_id: Qwen/Qwen3.8-27B
+    revision: 37561816e66b5b9153b1b64c10968c18c1e6f4a0
+    license: apache-2.0
+    params_b: 28
+    model_type: qwen3_5
+    vllm_reasoning_parser: qwen3
+    sampling: {temperature: 1.0, top_p: 0.95, top_k: 20, min_p: 0.0}  # model card and generation_config.json
+    halo_online_rl: "unverified: loads through dense qwen3_5 path; no recipe shipped or trained"
+    download_gb: 0  # already in $PROJECT_DIR/hf_home at this revision

@@ -1,0 +1,24 @@
+# Secrets
+.env
+
+# Runtime caches and virtual environments
+.cache/
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Slurm output
+slurm_logs/
+slurm-*.out
+
+# Data, outputs and model artifacts (live outside git)
+data/raw/
+data/interim/
+data/processed/
+outputs/
+checkpoints/
+trajectories/
+*.parquet
+*.safetensors
+*.bin

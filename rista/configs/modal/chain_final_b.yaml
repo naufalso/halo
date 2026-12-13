@@ -1,0 +1,89 @@
+# Final rerun chain, branch B (Modal: scripts/modal/halo_pipeline.py, logic in cybercti.halo_rerun):
+# mid-training (1 epoch) -> knowledge continuation (low LR, knowledge mix) -> SFT Stage 1 -> SFT Stage 2, then RL
+# (separate rl function), on H200:4. Branch A (no continuation) is chain_final_a.yaml; which branch is final is decided
+# on dev. The mid-training stage is the same config and output folder as in A, so with the same --tag the second
+# chain skips it by its done marker.
+#
+# Each stage trains a rerun cluster config (configs/train/halo/rerun_v3_*.yaml) that equals the Dec 10 recipe config
+# named in recipe_config outside path keys (checked by cybercti.halo_rerun.check_recipe). Data fixes as in
+# chain_final_a.yaml; here the knowledge mix also loses its 60 rows with post-cutoff technique IDs (all replay rows
+# sampled from v2d_g30).
+#
+# Datasets with a `pending` block are built on the cluster but NOT on the Hub yet. Planning commands accept them with
+# --allow-pending; `prepare` and `chain` refuse them until the Parquet configs are pushed (user approval) and their
+# manifest entries exist. Until then this chain cannot run on Modal.
+#
+# Estimates: as chain_final_a.yaml. The knowledge continuation uses the mid-training rate (same model and pack size).
+name: final_b
+datasets:
+  midtrain_v2d_g30_postcut:
+    repo: RISys-Lab/CyberCTI-Midtrain
+    folder: midtrain/v2/g30_postcut
+    pending: {dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/modal_final_v3/midtrain_v2d_g30_postcut}
+  knowledge_mix_postcut:
+    repo: RISys-Lab/CyberCTI-Midtrain
+    folder: midtrain/knowledge_v1/mix_postcut
+    pending: {dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/modal_final_v3/knowledge_mix_postcut}
+  sft_stage1_v3_split:
+    repo: RISys-Lab/CyberCTI-SFT
+    folder: sft_stage1/v3/main_split
+    pending: {dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/modal_final_v3/sft_stage1_split_v2}
+  sft_stage1_v3_annoctr_cc_by_sa_off:
+    # The Hub config sft_stage1/v3/annoctr_cc_by_sa holds the copy without reasoning_effort (ab3876008965); the
+    # configs train the thinking-off copy (be1180a1548e), which is not on the Hub yet.
+    repo: RISys-Lab/CyberCTI-SFT
+    folder: sft_stage1/v3/annoctr_cc_by_sa_off
+    pending: {dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_v3_train, sha256sums: SHA256SUMS_stage1,
+              files: [sft_stage1_annoctr_cc_by_sa_off.jsonl]}
+  sft_stage2_v3c:
+    # v3 minus 880 rows that name a held-out CVE (or a test or benchmark CVE): outputs/scaleup/sft_stage2/final/
+    # cti_traces_v3c-tok25. Its SHA256SUMS also lists dropped.jsonl and report.json, so the files are named.
+    repo: RISys-Lab/CyberCTI-SFT
+    folder: sft_stage2/v3c/data
+    pending: {dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/final/cti_traces_v3c-tok25,
+              files: [sft_train.jsonl]}
+  sft_stage2_v3c_annoctr_cc_by_sa:
+    # v3 AnnoCTR traces minus 3 rows (sft_v3_train/sft_stage2_annoctr_cc_by_sa_v3c.jsonl, 1,673 rows).
+    repo: RISys-Lab/CyberCTI-SFT
+    folder: sft_stage2/v3c/annoctr_cc_by_sa
+    pending: {dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_v3_train, sha256sums: SHA256SUMS_stage2_v3c_bn,
+              files: [sft_stage2_annoctr_cc_by_sa_v3c.jsonl]}
+  rlvr_v2: {repo: RISys-Lab/CyberCTI-SFT, folder: rlvr/v2/data}
+prepare_extra: [rlvr_v2]   # downloaded and checked by prepare; read by the rl function, not by a stage
+rl:
+  # Read by people, not by code: the rl function takes --rl-config and starts from the last stage of this chain.
+  config: configs/train/halo/scaleup_rl_v3_grpo.yaml
+  status: "TODO-verify. On scaleup-v2 since f522374 (Dec 10, after this branch forked). Not runnable on Modal as it is: it starts from scaleup_sft_stage2_v3_full, not this chain's rerun Stage 2; its data (rl_v3 train_items.jsonl, selected by a prescreen on the cluster Stage 2 checkpoint) is not on the Hub and the rl function hard-codes rlvr_v2; it is laid out for 5 GPUs. See docs/stages/modal_rerun.md, RL."
+stages:
+- name: midtrain
+  cluster_config: configs/train/halo/rerun_v3_midtrain_v2d_g30_postcut_full.yaml
+  recipe_config: configs/train/halo/scaleup_midtrain_v2d_g30_full.yaml
+  datasets: [midtrain_v2d_g30_postcut]
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 5042, sec_per_step: 2.66, startup_min: 8, save_min: 3}
+- name: midtrain_kanneal
+  cluster_config: configs/train/halo/rerun_v3_midtrain_v2d_g30_postcut_kanneal.yaml
+  recipe_config: configs/train/halo/scaleup_midtrain_v2d_g30_kanneal.yaml
+  datasets: [knowledge_mix_postcut]
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 106, sec_per_step: 2.66, startup_min: 15, save_min: 6}
+- name: sft_stage1
+  cluster_config: configs/train/halo/rerun_v3_sft_stage1_kanneal_full.yaml
+  recipe_config: configs/train/halo/scaleup_sft_stage1_v3_kanneal_full.yaml
+  datasets: [sft_stage1_v3_split, sft_stage1_v3_annoctr_cc_by_sa_off]
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 3120, sec_per_step: 2.80, startup_min: 8, save_min: 3}
+- name: sft_stage2
+  cluster_config: configs/train/halo/rerun_v3_sft_stage2_kanneal_full.yaml
+  recipe_config: configs/train/halo/scaleup_sft_stage2_v3_kanneal_full.yaml
+  datasets: [sft_stage2_v3c, sft_stage2_v3c_annoctr_cc_by_sa]
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 1798, sec_per_step: 2.80, startup_min: 8, save_min: 3}

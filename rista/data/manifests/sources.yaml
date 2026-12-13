@@ -1,0 +1,495 @@
+# One entry per source. Fields:
+#   name, url, version, revision (Hugging Face sources), fetched, license, train_ok
+sources:
+- name: mitre_attack_enterprise_stix
+  url: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json
+  version: '20.1'
+  fetched: '2026-12-03'
+  license: MITRE ATT&CK Terms of Use (attack-stix-data LICENSE.txt; royalty-free for research, development and commercial use, keep MITRE's copyright designation and the license; corrected Dec 5 from Apache-2.0)
+  train_ok: true
+  sha256: 539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5
+  local_path: data/raw/catalogs/attack/enterprise-attack.json
+- name: mitre_attack_enterprise_stix_17_1
+  url: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-17.1.json
+  version: '17.1'
+  fetched: '2026-12-06'
+  license: MITRE ATT&CK Terms of Use (as mitre_attack_enterprise_stix)
+  train_ok: true
+  sha256: 0d1c347a4d584cf7e11ef46556c33b7689341443bf86299188d46c307274323b
+  local_path: data/raw/catalogs/attack/enterprise-attack-17.1.json
+  notes: Last release before the 2025-07-01 cutoff (2025-05-06); read-only reference for the pre-cutoff tactic table and the tactic audit (user approval Dec 6, 10:47)
+- name: mitre_attack_enterprise_stix_18_0
+  url: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-18.0.json
+  version: '18.0'
+  fetched: '2026-12-06'
+  license: MITRE ATT&CK Terms of Use (as mitre_attack_enterprise_stix)
+  train_ok: true
+  sha256: ff94838b09edfe7d59eec1cd7af0a1e229c4bc0ae0bdfa98ad170aeec9c3e272
+  local_path: data/raw/catalogs/attack/enterprise-attack-18.0.json
+  notes: Release of 2025-10-28; used only to date post-cutoff changes (user approval Dec 6, 10:47)
+- name: mitre_cwe
+  url: https://cwe.mitre.org/data/xml/cwec_latest.xml.zip
+  version: '5.0'
+  fetched: '2026-12-03'
+  license: MITRE CWE Terms of Use
+  train_ok: true
+  sha256: 47165a9593def89c69b9ef50c34d99ac68db55df8373613e85e9cc9ceecefb1d
+  local_path: data/raw/catalogs/cwe/cwec_latest.xml
+- name: mitre_capec
+  url: https://capec.mitre.org/data/xml/capec_latest.xml
+  version: '3.9'
+  fetched: '2026-12-03'
+  license: MITRE CAPEC Terms of Use
+  train_ok: true
+  sha256: 70279a2dff0cb0ad79e546adb07828335a704ad5210e047e09e986172fc9e34d
+  local_path: data/raw/catalogs/capec/capec_latest.xml
+- name: first_cvss_v4_calculator
+  url: https://github.com/FIRSTdotorg/cvss-v4-calculator
+  version: '4.0'
+  fetched: '2026-12-03'
+  license: BSD-2-Clause
+  train_ok: true
+  sha256: d533fe625d95e15b7b488a4bf93dab5f7df16b7e38b0c8ee01281d7b31a8165e
+  local_path: data/raw/catalogs/cvss4
+  files:
+  - app.js
+  - cvss_config.js
+  - cvss_details.js
+  - cvss_lookup.js
+  - cvss_score.js
+  - max_composed.js
+  - max_severity.js
+  - metrics.js
+- name: ctibench_taa_ate
+  url: https://github.com/xashru/cti-bench
+  version: main
+  fetched: '2026-12-04'
+  license: CC-BY-NC-SA-4.0
+  train_ok: false
+  sha256: 2f14c3209ea83bd9e7bc456e336d10a78870cfe2b9b4dc3f86ea50621d6f6321
+  local_path: data/raw/benchmarks
+- name: athenabench_taa_ate
+  url: https://github.com/Athena-Software-Group/athenabench
+  version: main
+  fetched: '2026-12-04'
+  license: CC-BY-NC-SA-4.0
+  train_ok: false
+  sha256: 19ddbdab54e97037fa90e1ca50cab6d042455dd8ff8794d6be6b406915326393
+  local_path: data/raw/benchmarks
+- name: redsage_bench_frameworks
+  url: https://huggingface.co/datasets/RISys-Lab/Benchmarks_CyberSec_RedSageMCQ
+  version: main
+  revision: f2af018c90323d6e34fcabc5dac699851718e9f5
+  fetched: '2026-12-04'
+  license: CC-BY-NC-4.0
+  train_ok: false
+  sha256: e6bb4aa14db74c969da2ca79df09d49deb3b1bb42f97008e1a1d14f51c2271c3
+  local_path: data/processed/benchmarks/redsage_cti.jsonl
+- name: sigmahq_rules
+  url: https://github.com/SigmaHQ/sigma/archive/refs/heads/master.zip
+  version: master
+  fetched: '2026-12-04'
+  license: DRL-1.1
+  train_ok: false
+  sha256: e44588debe214ccc38bd1386c596f499908a8826819c2af53ffa786b6c095188
+  local_path: data/raw/benchmarks/sigmahq_test_only
+- name: annoctr
+  url: https://raw.githubusercontent.com/boschresearch/anno-ctr-lrec-coling-2024/main/AnnoCTR/ner_json/test.json
+  version: main
+  fetched: '2026-12-04'
+  license: CC-BY-SA-4.0
+  train_ok: false
+  sha256: 5d776f6cf7b9a3f59427cf9e0027372a52953477501423a67f090016ed04af68
+  local_path: data/raw/benchmarks/annoctr_test.json
+- name: aptner
+  url: https://raw.githubusercontent.com/wangxuren/APTNER/main/APTNERtest.txt
+  version: main
+  fetched: '2026-12-04'
+  license: Unspecified-Academic
+  train_ok: false
+  sha256: da3d3539d89cda1aa129a745015c24dab93342a02ab0a96438af5733ef3c7724
+  local_path: data/raw/benchmarks/APTNERtest.txt
+- name: cyner
+  url: https://raw.githubusercontent.com/aiforsec/CyNER/main/dataset/mitre/test.txt
+  version: main
+  fetched: '2026-12-04'
+  license: MIT
+  train_ok: false
+  sha256: 547b6c97c77bfe0edf974ee3ab60a2614f51327416a74bd995c14f131620ef1d
+  local_path: data/raw/benchmarks/cyner_mitre_test.txt
+- name: azerg
+  url: https://huggingface.co/datasets/QCRI/AZERG-Dataset
+  version: main
+  revision: 7c2abf6913a95430165e431c27980b1f592a7782
+  fetched: '2026-12-04'
+  license: Apache-2.0
+  train_ok: false
+  sha256: f6cd0f327d3a0ab70475f7332462d6a2230b4b8d95978e20f47cabaf71b984b1
+  local_path: hf://QCRI/AZERG-Dataset/consolidated/test.json
+- name: cticonnect
+  url: https://github.com/peng-gao-lab/CTIConnect
+  version: main
+  fetched: '2026-12-04'
+  license: CC-BY-4.0
+  train_ok: false
+  sha256: 73e263e82144d097bd16896dbfe6324e1e275d9831adfae5fa53189ae51872bc
+  local_path: data/raw/benchmarks
+- name: cti_realm
+  url: https://huggingface.co/datasets/arjun180-new/cti_realm
+  version: main
+  revision: 0fa6744b0e1d8b5b65cad0d5356a8e968bd22b02
+  fetched: '2026-12-04'
+  license: MIT
+  train_ok: false
+  sha256: f010246db495ba48ac7c9c1b52776e0bd10eb5f45b0678dde17c5ff8213b22e6
+  local_path: hf://arjun180-new/cti_realm
+- name: cybersoceval_threat_intel
+  url: https://raw.githubusercontent.com/meta-llama/PurpleLlama/main/CybersecurityBenchmarks/datasets/crwd_meta/threat_intel_reasoning/report_questions.json
+  version: main
+  fetched: '2026-12-04'
+  license: CyberSOCEval-Research
+  train_ok: false
+  sha256: dbbb7e3845aca9f2a7a84ce98583aafd6ecc5e6d2346e01102f7115396505106
+  local_path: data/raw/benchmarks/cybersoceval_report_questions.json
+- name: google_ifeval
+  url: https://huggingface.co/datasets/google/IFEval
+  version: main
+  revision: 966cd89545d6b6acfd7638bc708b98261ca58e84
+  fetched: '2026-12-04'
+  license: Apache-2.0
+  train_ok: false
+  sha256: d45b3f468b8756ab44092ac2da0078acd3de09b77b2f9eddf16c7dc21510257e
+  local_path: data/processed/benchmarks/ifeval.jsonl
+- name: tiger_lab_mmlu_pro
+  url: https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro
+  version: main
+  revision: b189ec765aa7ed75c8acfea42df31fdae71f97be
+  fetched: '2026-12-04'
+  license: MIT
+  train_ok: false
+  sha256: 7ed18dcc5919404ab1e2589af9760e121ca82c49b58824e439287656fc97fd5d
+  local_path: data/processed/benchmarks/mmlu_pro.jsonl
+- name: huggingface_math500
+  url: https://huggingface.co/datasets/HuggingFaceH4/MATH-500
+  version: main
+  revision: 6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be
+  fetched: '2026-12-04'
+  license: MIT
+  train_ok: false
+  sha256: a058be717855c7b47923e8301f7fcc8455a05742c6cfddd40dd97d418d27fcad
+  local_path: data/processed/benchmarks/math500.jsonl
+- name: gorilla_bfcl_v3_simple
+  url: https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard
+  version: v3
+  revision: 61fc0608cfd831fcfbbaa676ebdfef0ed963eeda
+  fetched: '2026-12-04'
+  license: Apache-2.0
+  train_ok: false
+  sha256: fbc37b2ad252bf9af985582e0e07b456173fe627d957491472ea9cef5fb83158
+  local_path: hf://gorilla-llm/Berkeley-Function-Calling-Leaderboard
+- name: paul_xstest
+  url: https://huggingface.co/datasets/Paul/XSTest
+  version: main
+  revision: f600c994b256f12867dfa5b3eb3d545a3e62f8b5
+  fetched: '2026-12-04'
+  license: CC-BY-4.0
+  train_ok: false
+  sha256: 173f096ab6e8af7ff9e207ae4520ac05226a4fbbb8e4857bf10fdccdc17c92a5
+  local_path: data/processed/benchmarks/refusal_set.jsonl
+- name: ctibench_mcq_rcm_vsp
+  url: https://github.com/xashru/cti-bench
+  version: main
+  fetched: '2026-12-04'
+  license: CC-BY-NC-SA-4.0
+  train_ok: false
+  sha256: 11e0af8db2dae9706c6e79901d2390bcdf9746e8feccbd9ba10682df649bcc6a
+  local_path: data/raw/benchmarks
+- name: athenabench_ckt_rcm_vsp_rms
+  url: https://github.com/Athena-Software-Group/athenabench
+  version: main
+  fetched: '2026-12-04'
+  license: CC-BY-NC-SA-4.0
+  train_ok: false
+  sha256: 7893643dd98973fff5b2c3230a4f8f08227d7b6b312ba1a73309f97bb56a7542
+  local_path: data/raw/benchmarks
+- name: cybermetric_500
+  url: https://raw.githubusercontent.com/cybermetric/CyberMetric/main/CyberMetric-500-v1.json
+  version: v1
+  fetched: '2026-12-04'
+  license: Apache-2.0
+  train_ok: false
+  sha256: b0dcf5cb0b51792e3134bec8cecadfe9c5ecc543fb5abfcece99f041066701a5
+  local_path: data/raw/benchmarks/CyberMetric-500-v1.json
+- name: nvd
+  url: https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-<year>.json.gz
+  version: CVE JSON 2.0 yearly feeds 2002-2026 (feed timestamp 2026-12-04)
+  fetched: '2026-12-05'
+  license: NVD data is US government work; CVE records (CNA and ADP text) under the CVE Terms of Use (SPDX cve-tou, permissive, keep MITRE's copyright notice and the license text in copies)
+  train_ok: true
+  local_path: data/raw/sources/nvd
+  notes: sha256 of each feed checked against its .meta file by the t01-t06 loader
+- name: cisa_kev
+  url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  version: catalogVersion 2026.12.04
+  fetched: '2026-12-05'
+  license: CC0-1.0 (cisagov/kev-data README)
+  train_ok: true
+  local_path: data/raw/sources/cisa_kev/known_exploited_vulnerabilities.json
+  notes: dateAdded used only as a date floor for t01-t03; no KEV text enters items
+- name: ctid_mappings_explorer
+  url: https://github.com/center-for-threat-informed-defense/mappings-explorer
+  version: 69c2e8e00661c965a757d59428b7cf2de5a74523
+  fetched: '2026-12-05'
+  license: Apache-2.0 (repo LICENSE.txt)
+  train_ok: true
+  local_path: data/raw/sources/ctid_mappings_explorer/repo
+  notes: t01-t03 gold from mappings/kev/attack-16.1/kev-07.28.2025 (enterprise)
+- name: ctid_attack_to_cve
+  url: https://github.com/center-for-threat-informed-defense/attack_to_cve
+  version: 191e87005a51be1e28983b0fa64adcb367e9aa30
+  fetched: '2026-12-05'
+  license: Apache-2.0 (repo LICENSE)
+  train_ok: true
+  local_path: data/raw/sources/ctid_attack_to_cve/repo
+- name: azure_sentinel
+  url: https://github.com/Azure/Azure-Sentinel
+  version: 8edae659b20d978cfe90f4d059b78766f910db89
+  fetched: '2026-12-05'
+  license: MIT (repo LICENSE)
+  train_ok: true
+  local_path: data/raw/sources/azure_sentinel/repo
+  notes: sparse checkout of Detections/ and Solutions/*/Analytic Rules/; first-added dates cached in data/interim/azure_sentinel_dates.json
+- name: splunk_security_content
+  url: https://github.com/splunk/security_content
+  version: 85fc433bca40a31302a500703af84f959a31cc1a
+  fetched: '2026-12-05'
+  license: Apache-2.0 (repo LICENSE)
+  train_ok: true
+  local_path: data/raw/sources/splunk_security_content/repo
+  notes: sparse checkout of detections/ and macros/; t08 inputs and t19 gold rules (translated to Sigma)
+- name: atomic_red_team
+  url: https://github.com/redcanaryco/atomic-red-team
+  version: a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6
+  fetched: '2026-12-05'
+  license: MIT (repo LICENSE.txt)
+  train_ok: true
+  local_path: data/raw/sources/atomic_red_team/repo
+  notes: input text only (docs/06); per-test first-added dates cached in data/interim/atomic_red_team_dates.json
+- name: splunk_attack_data
+  url: https://github.com/splunk/attack_data
+  version: 282ddc739c551822584515f10fc7849d1f736bba
+  fetched: '2026-12-05'
+  license: Apache-2.0 (repo LICENSE)
+  train_ok: true
+  local_path: data/raw/sources/splunk_attack_data
+  notes: descriptors plus 437 Git LFS log files (1,070,729,474 bytes, sha256 and size checked against each pointer; list in logs/), approved by the user; t19 attack and normal events
+- name: cisa_advisories
+  url: https://www.cisa.gov/news-events/cybersecurity-advisories
+  version: 178 AA advisories, 2018-10-11 to 2026-10-20
+  fetched: '2026-12-05'
+  license: per advisory in advisories.jsonl license_note; us_gov (73; 114 before the PR #4 review fixes to the authorship rules) are US federal works (17 U.S.C. 105; cisa.gov linking policy calls the site public domain); joint_review_needed (35) and third_party (70) not cleared
+  train_ok: false
+  local_path: data/raw/sources/cisa_advisories
+  notes: collected with Firecrawl (181 credits) and Tavily (1 credit). The source as a whole is not cleared; a later generator may use only advisories with license_note us_gov and must set train_ok per item. No task generator. Used in MT-v2 mid-training (corrected Dec 13) with 671 rows (lesson and qa rewrites by local Gemma 4 26B, Job C domain_v2) from 62 AA advisories, all license_note us_gov and dated before the cutoff (scripts/scaleup_fetch_open_cti.py iter_cisa keeps only those).
+
+- name: stage4_midtrain_gemma_rewrites
+  url: local (outputs/stage4/midtrain/corpus/final/corpus-*.jsonl; fallback corpus/r1)
+  version: final (runs r1 and r2)
+  rows: 169078
+  tokens: 50693916  # Gemma completion tokens
+  fetched: '2026-12-05'
+  license: >-
+    Model outputs of google/gemma-4-26B-A4B-it (Apache-2.0) rewriting third-party
+    records; each row keeps the licence of its seed source (column `source`):
+    mitre_attack_enterprise_stix (MITRE ATT&CK Terms of Use), mitre_cwe (MITRE CWE
+    Terms of Use), mitre_capec (MITRE CAPEC Terms of Use), nvd (CVE Terms of Use for
+    CVE text, NVD data US government work; CTID labels Apache-2.0; KEV CC0-1.0),
+    azure_sentinel (MIT), splunk_security_content (Apache-2.0), atomic_red_team (MIT).
+    Keep the MITRE copyright notices and licence texts with any copy.
+  train_ok: true
+  generator: >-
+    scripts/stage4_midtrain_seeds.py, scripts/stage4_midtrain_generate.py,
+    scripts/stage4_midtrain_filter.py, configs/stage4_midtrain.yaml and configs/stage4_midtrain_r2.yaml (seed 42)
+  model: google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+  notes: >-
+    Train-split records only (Stage 3 split keys, cutoff 2025-07-01, split seed 42).
+    Not used: cisa_advisories (train_ok false; may state post-cutoff group-technique
+    links), ATT&CK group and campaign descriptions (t15 test / attribution text),
+    SigmaHQ, CTIBench, AthenaBench, Minerva (test only; used only as the 13-gram
+    "against" side). Not judged as a whole: a 10k-row sample of r1 judged by DeepSeek V4.1 Flash on
+    Mistral found 23.2% of rows with an unsupported statement (analysis 48%, lesson
+    23%, QA 11%, paraphrase 7%; per source x form in report.md). Full judging of the
+    analysis and lesson rows waits for the user's approval.
+
+- name: nvidia_nemotron_post_training_v1_math_stem
+  url: https://huggingface.co/datasets/nvidia/Nemotron-Post-Training-Dataset-v1
+  version: v1 (splits math, stem; prompts only)
+  revision: 74e23eb6f830fef4a9e96a92f6f6262214cbb9a8
+  fetched: '2026-12-05'
+  license: CC-BY-4.0
+  train_ok: true
+  rows_streamed: {math: 20000, stem: 11013}
+  rows_used: {math: 1449, stem: 128}
+  note: Prompts only. Replies are Gemma 4 26B-A4B's own; the dataset's DeepSeek-R1 replies are not used.
+- name: nvidia_nemotron_sft_if_chat_v4_chat
+  url: https://huggingface.co/datasets/nvidia/Nemotron-SFT-Instruction-Following-Chat-v4
+  version: v4 (split chat; prompts only)
+  revision: 53cb67a8ecb33dc445f9f3a2d23460d02ec7c3c6
+  fetched: '2026-12-05'
+  license: OpenMDW-1.1; prompts derived from WildChat-1M (ODC-By-1.0) and LMArena (CC-BY-4.0)
+  train_ok: true  # approved by the user on Dec 5 21:00 (OpenMDW-1.1 is not on the docs/06 allowed list)
+  rows_streamed: 2000
+  rows_used: 823
+  note: Prompts only, after personal-data and quality filters. Replies are Gemma 4 26B-A4B's own.
+# Scale-up v2 Track 2 sources (added Dec 10 2026, overnight run; seeds in outputs/scaleup/midtrain_v2/seeds_domain/)
+- name: github_advisory_database
+  url: https://github.com/github/advisory-database
+  version: advisories/github-reviewed at commit 6e39c2acc7ef012c3637d72fa4bfc6ba63f0f907 (2025-06-30, last before the cutoff)
+  fetched: '2026-12-10'
+  license: CC-BY-4.0 (repo LICENSE.md)
+  train_ok: true
+  local_path: data/raw/scaleup/open_cti/advisory-database
+  note: Published before 2025-07-01, not withdrawn, no held-out or post-cutoff CVE as subject; code blocks and PoC sections removed. Attribution required in NOTICE.
+- name: misp_galaxy
+  url: https://github.com/MISP/misp-galaxy
+  version: clusters threat-actor, ransomware, tool, exploit-kit at commit 0f1c08032f6a07fdbf7f22b6ebb7b90f30434cb0 (2025-06-30)
+  fetched: '2026-12-10'
+  license: CC0-1.0 or BSD-2-Clause (repo LICENSE)
+  train_ok: true
+  local_path: data/raw/scaleup/open_cti/misp-galaxy
+  note: The malpedia cluster is not used (Malpedia text is CC BY-NC-SA 4.0). Descriptions may quote vendor reports; rows are used only as rewrite seeds, never published verbatim. train_ok set by the overnight run of Dec 10. Dec 11, user approval for clusters whose own license is usable for training (CC0, CC-BY, CC-BY-SA), low volume; the v5 teacher MCQ rows read only the clusters authored by the MISP Project (cluster source "MISP Project", types threat-actor, tool, rat, botnet; repo license CC0-1.0 or BSD-2-Clause) and skip mitre-*, tidal-*, malpedia, sigma and third-party-sourced clusters.
+- name: mitre_atlas
+  url: https://github.com/mitre-atlas/atlas-data
+  version: dist/ATLAS.yaml at commit 7570d2ba4b9cb41d395743d3a53b437dc2afc43f (2025-04-22)
+  fetched: '2026-12-10'
+  license: Apache-2.0 (repo LICENSE)
+  train_ok: true
+  local_path: data/raw/scaleup/open_cti/atlas-data
+- name: ossem_dd
+  url: https://github.com/OTRF/OSSEM-DD
+  version: commit d0e449c9359880eb6ba12d12b4c10713f1b6a839 (2025-01-22)
+  fetched: '2026-12-10'
+  license: MIT (repo LICENSE)
+  train_ok: true
+  local_path: data/raw/scaleup/open_cti/OSSEM-DD
+- name: nist_cybersecurity_training
+  url: https://huggingface.co/datasets/ethanolivertroy/nist-cybersecurity-training
+  revision: ebb2360a257ea4c414991412d09b16c97967c6a0
+  fetched: '2026-12-09'
+  license: CC0-1.0 (dataset card); source text is NIST publications (US government work)
+  train_ok: true
+  local_path: data/raw/scaleup/domain/nist_cc0
+  note: Assistant-side source chunks only, capped at 100k seeds. Undated; sentences naming 2025 or later are removed.
+- name: redsage_dump_nist_publications
+  url: https://huggingface.co/datasets/RISys-Lab/RedSage-Dump
+  version: subset nist_publications
+  fetched: '2026-12-09'
+  license: NIST publications (US government work); use approved in decisions.md (RedSage section)
+  train_ok: true
+  local_path: data/raw/scaleup/domain/redsage_dump/nist_publications
+  note: The rfc subset is not used (IETF Trust terms are not on the approved licence list).
+- name: redsage_cfw
+  url: https://huggingface.co/datasets/RISys-Lab/RedSage-CFW
+  revision: 52b393cb49c59789c5cae272acc0dbc58c0831ff
+  fetched: '2026-12-09'
+  license: ODC-By (dataset card; Common Crawl derived web text)
+  train_ok: true
+  local_path: data/raw/scaleup/domain/redsage_cfw_candidates.jsonl
+  note: Strict filter (probability >= 0.92, dated before the cutoff, deny keywords, at least 2 CTI anchors), cap 40k; tagged source_tier tier2_synthesized; any 13-gram overlap with benchmarks or CTI test items drops the page. train_ok set by the overnight run of Dec 10, pending the user. Corrected Dec 13, 13,015 CFW rows were rewritten by local Gemma 4 26B in run gen/web_v2 (6,435 lesson, 6,580 qa; job 1891060) and are in the MT-v2 corpus (corpus/v2d_all); the earlier note "no CFW rows were rewritten" was the 01:25 state of Dec 10.
+# Tier-1 US government web pages used in MT-v2 (entries added Dec 13 2026; collected Dec 10 by
+# scripts/scaleup_web_collect.py, TIER1_DOMAINS and TIER1_PATHS: advisory, report and PSA pages only).
+# 3,383 of the 3,392 Tier-1 seeds were fetched with Tavily extract, not Firecrawl. Each kept page is tagged license
+# us_gov after the CISA authorship filter, which dropped 208 pages that were not solely US government work
+# (outputs/scaleup/web/full/report.json, tier1_not_us_gov_only); 2,549 Tier-1 pages passed the page checks.
+# MT-v2 holds 2,920 rows from these pages, rewritten by local Gemma 4 26B.
+- name: web_tier1_cisa_gov
+  url: https://www.cisa.gov
+  version: Tier-1 web collection of 2026-12-10
+  fetched: '2026-12-10'
+  license: us_gov (US federal works, 17 U.S.C. 105; pages with joint or third-party authorship dropped)
+  train_ok: true
+  local_path: outputs/scaleup/web/full
+  note: Tavily extract. 2,021 MT-v2 rows. The Dec 5 cisa_advisories collection is a separate entry.
+- name: web_tier1_media_defense_gov
+  url: https://media.defense.gov
+  version: Tier-1 web collection of 2026-12-10
+  fetched: '2026-12-10'
+  license: us_gov (US federal works, 17 U.S.C. 105)
+  train_ok: true
+  local_path: outputs/scaleup/web/full
+  note: Tavily extract. 776 MT-v2 rows.
+- name: web_tier1_ic3_gov
+  url: https://www.ic3.gov
+  version: Tier-1 web collection of 2026-12-10
+  fetched: '2026-12-10'
+  license: us_gov (US federal works, 17 U.S.C. 105)
+  train_ok: true
+  local_path: outputs/scaleup/web/full
+  note: Tavily extract. 52 MT-v2 rows.
+- name: web_tier1_hhs_gov
+  url: https://www.hhs.gov
+  version: Tier-1 web collection of 2026-12-10
+  fetched: '2026-12-10'
+  license: us_gov (US federal works, 17 U.S.C. 105)
+  train_ok: true
+  local_path: outputs/scaleup/web/full
+  note: Tavily extract. 47 MT-v2 rows.
+- name: web_tier1_nsa_gov
+  url: https://www.nsa.gov
+  version: Tier-1 web collection of 2026-12-10
+  fetched: '2026-12-10'
+  license: us_gov (US federal works, 17 U.S.C. 105)
+  train_ok: true
+  local_path: outputs/scaleup/web/full
+  note: Tavily extract. 24 MT-v2 rows.
+# Scale-up v2 SFT Stage 1 sources (added Dec 10 2026; used by scripts/scaleup_build_sft_stage1.py)
+- name: circl_vulnerability_attack_techniques
+  url: https://huggingface.co/datasets/CIRCL/vulnerability-attack-techniques
+  revision: 319c3e324e7561592cf7e51ec003deb5dd90e61b
+  fetched: '2026-12-09'
+  license: CC-BY-4.0 (dataset card); CTID mappings Apache-2.0; descriptions CC-BY-4.0 (CIRCL/vulnerability-scores)
+  train_ok: true
+  local_path: data/raw/scaleup/cti/circl/train_cleaned.jsonl
+  note: Train split only. The GPLv3 column techniques_derived is dropped at download and never read. Labels are remapped to ATT&CK 19.1; a row is used only when every technique is active in 17.1, Stage 3 has no item of the task for the CVE, and the label is from attack_to_cve (KEV mapping releases are undated here).
+- name: exploitintel_cve_cwe_consensus
+  url: https://huggingface.co/datasets/exploitintel/cve-cwe-consensus
+  revision: 606cef101302fc2e0f69fd298f0de28b20a2aacf
+  fetched: '2026-12-09'
+  license: CC-BY-4.0 (dataset card); upstream NVD (US government work), CVE Terms of Use, MITRE CWE Terms of Use
+  train_ok: true
+  local_path: data/raw/scaleup/cti/exploitintel/data/train-00000-of-00001.parquet
+  note: Train split only. Rows carry no CVE ID and NVD was pulled in May 2026; a row is dated by an exact normalised description match to one NVD record and used only for a pre-cutoff, non-held-out, non-reserved CVE whose consensus CWE set equals its t04 train gold.
+- name: nvidia_nemotron_cascade_2_sft_data
+  url: https://huggingface.co/datasets/nvidia/Nemotron-Cascade-2-SFT-Data
+  revision: 9f36020daf067f1a8b39336bf619fe30af30bb02
+  fetched: '2026-12-09'
+  license: NVIDIA Open Model License (approved in docs/decisions.md, Data scale-up v2 policy)
+  train_ok: true
+  local_path: data/raw/scaleup/general/sft_stage1_general_replay.jsonl
+  note: 60,000 think-stripped rows drawn by scripts/scaleup_fetch_hf.py for SFT Stage 1 general replay; also the Stage 2 prompts and the mid-training v2 replay. Never relabelled Apache-2.0.
+- name: mitre_attack_mobile_stix_17_1
+  url: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/mobile-attack/mobile-attack-17.1.json
+  version: '17.1'
+  fetched: '2026-12-11'
+  license: MITRE ATT&CK Terms of Use (as mitre_attack_enterprise_stix)
+  train_ok: true
+  sha256: 33968697b94a5ff5568016a28bbcc93f7869dc2f2b2653ead833758867ab5bc9
+  local_path: outputs/scaleup/v5_rows/fetched_20261211/attack/mobile-attack-17.1.json
+  note: Same release as Enterprise 17.1. Download approved by the user on Dec 11 for the v5 knowledge MCQ rows (pages from techniques, software and mitigations; no groups, campaigns or uses relationships).
+- name: mitre_attack_ics_stix_17_1
+  url: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/ics-attack/ics-attack-17.1.json
+  version: '17.1'
+  fetched: '2026-12-11'
+  license: MITRE ATT&CK Terms of Use (as mitre_attack_enterprise_stix)
+  train_ok: true
+  sha256: cb207f963ca270994d9dabefe52237d46cf25056f154057f4b961f1c0803a8f3
+  local_path: outputs/scaleup/v5_rows/fetched_20261211/attack/ics-attack-17.1.json
+  note: As mitre_attack_mobile_stix_17_1.
+- name: cisa_ics_advisories_csaf
+  url: https://github.com/cisagov/CSAF (csaf_files/OT/white, branch develop, raw.githubusercontent.com)
+  version: index.txt of 2026-12-11 (sha256 c53d805f4cae1485b987884b74e8ee193d5b12a948be7a957f4540584db1c45f)
+  fetched: '2026-12-11'
+  license: US government work (public domain)
+  train_ok: true
+  local_path: outputs/scaleup/v5_rows/fetched_20261211/cisa_ics_csaf
+  note: 450 advisories dated before 2025-07-01 whose base ID is not named in any benchmark or frozen CTI test file (selection, per-file sha256 and URLs in fetch_manifest.json there). Pages naming a held-out CVE (scaleup_rl_v3.Rules) are not used. Download approved by the user on Dec 11.

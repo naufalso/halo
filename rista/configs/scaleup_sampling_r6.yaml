@@ -1,0 +1,28 @@
+# Scale-up v2 sampling run r6 (Dec 10, user approved): t20 (CTI NER) train items for SFT Stage 2
+# traces: the items never sampled and the items with 0 of 4 correct replies in r5. Sampled with
+# N_SAMPLES=8: per-request seeds are 42*1000 + sample index, so samples 4 to 7 are new for the
+# r5 items (samples 0 to 3 repeat r5's). RL lists and the RLVR v2 items are left out.
+# Run: RUN_DIR=$PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sampling/r6 CONFIG=configs/scaleup_sampling_r6.yaml \
+#      sbatch scripts/slurm/stage4_select_items.sbatch
+#      RUN_DIR=... N_SAMPLES=8 sbatch --array=0 scripts/slurm/stage4_sample_gemma.sbatch
+
+cutoff: "2025-07-01"
+seed: 47
+data_dir: $PROJECT_DIR/workspace/CyberCTI/data/processed/stage3/2025-07-01
+manifest: data/manifests/datasets.yaml
+shards: 1
+
+default_budget: 5000
+max_answer_share: 1.0
+t06_max_assigner_share: 0.25
+
+include_ids_from:
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sampling/r6_inputs/t20_never.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sampling/r6_inputs/t20_unsampled.jsonl
+exclude_ids_from:
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/stage4/rl/v1/rl_candidates.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/rl/items_v1_clean.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/rl/items_v2_clean.jsonl
+  - $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rlvr_v2_final/b/rlvr_v2_items_cti.jsonl
+
+tasks: [t20]

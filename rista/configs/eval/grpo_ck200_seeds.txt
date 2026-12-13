@@ -1,0 +1,2 @@
+# RL v5 GRPO step 200 public full sets, seeds 43/44, thinking on. RUN_NAME KIND CKPT PARTS SEEDS THINKING
+su_v5_rl_ck200_final_s4344 full $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v5/runs/scaleup_rl_v5_grpo/checkpoint-200 final 43,44 on

@@ -1,0 +1,45 @@
+# Hugging Face store of record for data/raw (docs/decisions.md, Step 18).
+# raw_files maps each path under data/raw to its sha256.
+repo: RISys-Lab/CyberCTI-Benchmarks
+revision: 843ea38309490ba3759b9fb071b58a02060258dc
+uploaded: '2026-12-05'
+git_commit: 167b678684da4d44bd223cb48a50d7f427b48847
+git_dirty: false
+seed: 42
+raw_files:
+  benchmarks/APTNERtest.txt: da3d3539d89cda1aa129a745015c24dab93342a02ab0a96438af5733ef3c7724
+  benchmarks/CyberMetric-500-v1.json: b0dcf5cb0b51792e3134bec8cecadfe9c5ecc543fb5abfcece99f041066701a5
+  benchmarks/annoctr_test.json: 5d776f6cf7b9a3f59427cf9e0027372a52953477501423a67f090016ed04af68
+  benchmarks/athena-cti-ate.jsonl: f2d071e68980870d3e0e42987be3677ae8cdb7d53dd285c658d66165d6f6eaf0
+  benchmarks/athena-cti-ckt-3k.jsonl: 7893643dd98973fff5b2c3230a4f8f08227d7b6b312ba1a73309f97bb56a7542
+  benchmarks/athena-cti-rcm.jsonl: 05319b3e349288d6b65a493a2b1d1d025a0e63c42a6074bcc7b5484464557a38
+  benchmarks/athena-cti-rms.jsonl: 5aa616aafee140c26639bd615dd766b44716cfb5765dc2b08dd03268a7d74bd6
+  benchmarks/athena-cti-taa.jsonl: 19ddbdab54e97037fa90e1ca50cab6d042455dd8ff8794d6be6b406915326393
+  benchmarks/athena-cti-vsp.jsonl: cfb7953aa22ba34badc611432e245071405270463f6022f5d46099c4e14d3178
+  benchmarks/ctibench_ate.tsv: 79e5354a5c6aae0c979389786853e768201f8d129fb0f0ca5af392555f238f28
+  benchmarks/ctibench_mcq.tsv: 11e0af8db2dae9706c6e79901d2390bcdf9746e8feccbd9ba10682df649bcc6a
+  benchmarks/ctibench_rcm.tsv: ed7d7fa79fc912c627f96e229eaa38b3c4b6be813d834d434580be6d4703d700
+  benchmarks/ctibench_taa.tsv: 2f14c3209ea83bd9e7bc456e336d10a78870cfe2b9b4dc3f86ea50621d6f6321
+  benchmarks/ctibench_taa_responses.tsv: 3d776cf7f36fc9890b9fd728a5df786139ae1ad4fe4413d09c7c1b67044ca764
+  benchmarks/ctibench_vsp.tsv: 43d4ceefe042236a7d0885cb8506bf6537426cf2359eddb2450dd151864a498b
+  benchmarks/cticonnect_ata.jsonl: 73e263e82144d097bd16896dbfe6324e1e275d9831adfae5fa53189ae51872bc
+  benchmarks/cticonnect_atd.jsonl: 34619e01add2a5e286df554f706b40a1f8bfa1e83d1a7c70c2365c128f6ca22f
+  benchmarks/cticonnect_esd.jsonl: 56c0c3eb110ae1f57d58fc68fdec230b3077a0f6f9ce99b7f68c3b29f504f1d6
+  benchmarks/cticonnect_rcm.jsonl: 8adc1dde139532b1be76774ca296b6a801159dba477d0df88a736e6b1c11097b
+  benchmarks/cticonnect_vca.jsonl: 4cceb8527c055b6241882ab63490bc197becb4e3bdab08846350a2cebd0173f5
+  benchmarks/cybersoceval_report_questions.json: dbbb7e3845aca9f2a7a84ce98583aafd6ecc5e6d2346e01102f7115396505106
+  benchmarks/cyner_mitre_test.txt: 547b6c97c77bfe0edf974ee3ab60a2614f51327416a74bd995c14f131620ef1d
+  benchmarks/sigmahq_test_only/sigma-master.zip: e44588debe214ccc38bd1386c596f499908a8826819c2af53ffa786b6c095188
+  catalogs/attack/enterprise-attack.json: 539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5
+  catalogs/attack/index.json: cac2458fdcf9368aec5354f4c942f7b078cd83e10f1d372bae40a96b7e4f2527
+  catalogs/capec/capec_latest.xml: 70279a2dff0cb0ad79e546adb07828335a704ad5210e047e09e986172fc9e34d
+  catalogs/cvss4/app.js: 4437149a33f4fd698e1a34dfc8bbc337788dd06f768b5b9f8e31f18ccf3455f0
+  catalogs/cvss4/cvss_config.js: 9e01e899638826d882e44c5ea51efd882ccd2dc89aee7701d9e955631250ec03
+  catalogs/cvss4/cvss_details.js: 8cb2c30fb503aa87fd0b7332eecbc4491e1f3a36b9188216b10e250fa2608962
+  catalogs/cvss4/cvss_lookup.js: d533fe625d95e15b7b488a4bf93dab5f7df16b7e38b0c8ee01281d7b31a8165e
+  catalogs/cvss4/cvss_score.js: 453ce6767b5c3939b51d1f21315f2649e47b5abeca674be287e94b524472a1bc
+  catalogs/cvss4/max_composed.js: be707cc82c17993a04a84e47b1a8aaa1d0d212b56852254659ce77fd7d959f63
+  catalogs/cvss4/max_severity.js: f838ecb41bfd5114456e7fa7df8a8449ca2735c176867886fa34bd011dee0b24
+  catalogs/cvss4/metrics.js: 99ee2643587071bf744cd090c4bb2db58d523ed0276efd809871b00a12985a4c
+  catalogs/cwe/cwec_latest.xml: 47165a9593def89c69b9ef50c34d99ac68db55df8373613e85e9cc9ceecefb1d
+  catalogs/cwe/cwec_latest.xml.zip: bcda44c9abf61ff977f50c3c6649eea5a97a7b0626b0396c2c3ec4bfb973a3dc

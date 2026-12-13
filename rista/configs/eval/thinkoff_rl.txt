@@ -1,0 +1,2 @@
+# Thinking-off public full sets, 3 seeds, RL v5 GRPO checkpoints (default chat template mode check). RUN_NAME KIND CKPT PARTS SEEDS THINKING
+su_v5_rl_ck100_final_thinkoff full $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v5/runs/scaleup_rl_v5_grpo/checkpoint-100 final 42,43,44 off

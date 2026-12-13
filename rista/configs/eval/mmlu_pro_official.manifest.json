@@ -1,0 +1,26 @@
+{
+  "path": "$PROJECT_DIR/workspace/CyberCTI/outputs/coordinator/mmlu_official/mmlu_pro_official_full.jsonl",
+  "sha256": "db2250f99bd3df8639f3d6f6a6b57ea248314508e399f116d0af2165439e7b25",
+  "rows": 12032,
+  "task": "mmlu_pro",
+  "dataset": "TIGER-Lab/MMLU-Pro",
+  "split": "test",
+  "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+  "form": "official TIGER-Lab 5-shot CoT, one user message, no system prompt",
+  "official_script": "https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/main/evaluate_from_local.py",
+  "official_script_sha256": "d0a4ae51b80efa8f99713a21253ad5542913ef2ac9915e95d40c8a62174e9401",
+  "initial_prompt": "configs/eval/mmlu_pro_official_initial_prompt.txt",
+  "initial_prompt_sha256": "d7337806b4d84eef7a86bcb20bf3d64b65e72736c1603e16d08cadebac436f0a",
+  "source_full_file_sha256": "517a0838bbd864204d9938316695f5d4e3bc3d462bd7e4059df05cb7928e2264",
+  "shots_by_k": {
+    "0": 1,
+    "1": 2,
+    "2": 27,
+    "3": 103,
+    "4": 214,
+    "5": 11685
+  },
+  "builder": "scripts/build_mmlu_pro_official.py",
+  "git_commit": "13504f094889e7081af42ce45b90b16705ad8422",
+  "git_dirty": false
+}

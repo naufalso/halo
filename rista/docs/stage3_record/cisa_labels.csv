@@ -1,0 +1,179 @@
+id,release_date,title,label_original,label_review_r1,label_review_r2,label_review_r3,label_final,final_reason
+AA18-284A,2018-10-11,Publicly Available Tools Seen in Cyber Incidents Worldwide,us_gov,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:foreign-partner
+AA18-337A,2018-12-03,SamSam Ransomware,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DHS,FBI"
+AA19-024A,2019-01-24,DNS Infrastructure Hijacking Campaign,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA19-122A,2019-05-02,New Exploits for Unsecure SAP Systems,us_gov,us_gov,us_gov,third_party,third_party,third_party_content:worked with security researchers from On
+AA19-168A,2019-06-17,Microsoft Operating Systems BlueKeep Vulnerability,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA19-290A,2019-10-17,Microsoft Ending Support for Windows 7 and Windows Server 2008 R2,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA19-339A,2019-12-05,Dridex Malware,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI,U.S. Department of the Treasury"
+AA20-006A,2019-01-06,Potential for Iranian Cyber Response to U.S. Military Strike in Baghdad,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA20-010A,2020-01-10,Continued Exploitation of Pulse Secure VPN Vulnerability,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA20-014A,2020-01-14,Critical Vulnerabilities in Microsoft Windows Operating Systems,us_gov,us_gov,us_gov,us_gov,third_party,"third_party_content:According to Microsoft, “a"
+AA20-020A,2020-01-20,"Critical Vulnerability in Citrix Application Delivery Controller, Gateway, and SD-WAN WANOP",us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA20-031A,2020-01-31,Detecting Citrix CVE-2019-19781,us_gov,us_gov,us_gov,third_party,third_party,third_party_content:detection content provided by
+AA20-049A,2020-02-18,Ransomware Impacting Pipeline Operations,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA20-073A,2020-03-13,Enterprise VPN Security,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA20-099A,2020-04-08,COVID-19 Exploited by Malicious Cyber Actors,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:NCSC
+AA20-106A,2020-04-15,Guidance on the North Korean Cyber Threat,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA20-107A,2020-04-16,Continued Threat Actor Exploitation Post Pulse Secure VPN Patching,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DHS"
+AA20-120A,2020-04-29,Microsoft Office 365 Security Recommendations,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA20-126A,2020-05-05,APT Groups Target Healthcare and Essential Services,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:NCSC
+AA20-133A,2020-05-12,Top 10 Routinely Exploited Vulnerabilities,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA20-183A,2020-07-01,Defending Against Malicious Cyber Activity Originating from Tor,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DHS,FBI"
+AA20-195A,,Critical Vulnerability in SAP NetWeaver AS Java,us_gov,third_party,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA20-198A,2020-07-16,Malicious Cyber Actor Use of Network Tunneling and Spoofing to Obfuscate Geolocation,us_gov,third_party,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA20-205A,2020-07-23,NSA and CISA Recommend Immediate Actions to Reduce Exposure Across Operational Technologies and Control Systems,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DoD,NSA"
+AA20-206A,2020-07-24,Threat Actor Exploitation of F5 BIG-IP CVE-2020-5902,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA20-209A,2020-07-27,Potential Legacy Risk from Malware Targeting QNAP NAS Devices,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:NCSC
+AA20-225A,2020-08-12,Malicious Cyber Actor Spoofing COVID-19 Loan Relief Webpage via Phishing Emails,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA20-227A,2020-08-14,Phishing Emails Used to Deploy KONNI Malware,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA20-239A,2020-08-26,FASTCash 2.0: North Korea's BeagleBoyz Robbing Banks,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI,U.S. Department of the Treasury,USCYBERCOM"
+AA20-245A,2020-09-01,Technical Approaches to Uncovering and Remediating Malicious Activity,us_gov,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:foreign-partner
+AA20-258A,2020-09-14,Chinese Ministry of State Security-Affiliated Cyber Threat Actor Activity,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DHS,FBI"
+AA20-259A,2020-09-15,Iran-Based Threat Actor Exploits VPN Vulnerabilities,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DHS,FBI"
+AA20-266A,2020-09-22,LokiBot Malware,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA20-275A,2020-10-01,Potential for China Cyber Response to Heightened U.S.–China Tensions,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,NSA"
+AA20-280A,2020-10-06,Emotet Malware,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA20-283A,2020-10-09,"APT Actors Chaining Vulnerabilities Against SLTT, Critical Infrastructure, and Elections Organizations",us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA20-296A,2020-10-22,Russian State-Sponsored Advanced Persistent Threat Actor Compromises U.S. Government Targets,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DHS,FBI"
+AA20-296B,2020-10-22,Iranian Advanced Persistent Threat Actors Threaten Election-Related Systems,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DHS,FBI"
+AA20-301A,2020-10-27,North Korean Advanced Persistent Threat Focus: Kimsuky,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DHS,FBI,USCYBERCOM"
+AA20-302A,2020-10-28,Ransomware Activity Targeting the Healthcare and Public Health Sector,us_gov,us_gov,third_party,third_party,third_party,"third_party_content:author = ""NCSC"""
+AA20-304A,2020-10-30,Iranian Advanced Persistent Threat Actor Identified Obtaining Voter Registration Data,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA20-336A,2020-12-01,Advanced Persistent Threat Actors Targeting U.S. Think Tanks,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA20-345A,2020-12-10,Cyber Actors Target K-12 Distance Learning Education to Cause Disruptions and Steal Data,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA20-352A,2020-12-17,"Advanced Persistent Threat Compromise of Government Agencies, Critical Infrastructure, and Private Sector Organizations",us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DHS"
+AA21-008A,2021-01-08,Detecting Post-Compromise Threat Activity in Microsoft Cloud Environments,us_gov,us_gov,us_gov,us_gov,third_party,"third_party_content:According to CrowdStrike, ""T"
+AA21-042A,2021-02-11,Compromise of U.S. Water Treatment Facility,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA21-048A,2021-02-17,AppleJeus: Analysis of North Korea’s Cryptocurrency Malware,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA21-055A,2021-02-24,Exploitation of Accellion File Transfer Appliance,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA21-062A,2021-03-03,Mitigate Microsoft Exchange Server Vulnerabilities,us_gov,us_gov,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA21-076A,2021-03-17,TrickBot Malware,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA21-077A,,Detecting Post-Compromise Threat Activity Using the CHIRP IOC Detection Tool,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA21-110A,2021-04-20,Exploitation of Pulse Connect Secure Vulnerabilities,us_gov,us_gov,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA21-116A,2021-04-26,Russian Foreign Intelligence Service (SVR) Cyber Operations: Trends and Best Practices for Network Defenders,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DHS,FBI,NSA"
+AA21-131A,2021-05-11,DarkSide Ransomware: Best Practices for Preventing Business Disruption from Ransomware Attacks,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DHS,FBI,USSS"
+AA21-148A,2021-05-28,"Sophisticated Spearphishing Campaign Targets Government Organizations, IGOs, and NGOs",us_gov,us_gov,us_gov,us_gov,third_party,third_party_content:trusted third-party reporting
+AA21-200A,2021-07-19,"Tactics, Techniques, and Procedures of Indicted APT40 Actors Associated with China’s MSS Hainan State Security Department",us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DHS,DOJ,FBI"
+AA21-200B,2021-07-19,Chinese State-Sponsored Cyber Operations: Observed TTPs,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI,NSA"
+AA21-201A,2021-07-20,"Chinese Gas Pipeline Intrusion Campaign, 2011 to 2013",us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA21-209A,2021-07-28,Top Routinely Exploited Vulnerabilities,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ASD-ACSC,NCSC"
+AA21-229A,2021-08-17,BadAlloc Vulnerability Affecting BlackBerry QNX RTOS,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA21-243A,2021-08-31,Ransomware Awareness for Holidays and Weekends,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA21-259A,2021-09-16,APT Actors Exploiting Newly Identified Vulnerability in ManageEngine ADSelfService Plus,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA21-287A,2021-10-14,Ongoing Cyber Threats to U.S. Water and Wastewater Systems,us_gov,us_gov,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA21-291A,2021-10-18,BlackMatter Ransomware,us_gov,us_gov,us_gov,us_gov,third_party,third_party_content:from trusted third-party
+AA21-321A,2021-11-17,Iranian Government-Sponsored APT Cyber Actors Exploiting Microsoft Exchange and Fortinet Vulnerabilities in Furtherance of Malicious Activities,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ASD-ACSC,NCSC"
+AA21-336A,2021-12-02,APT Actors Exploiting CVE-2021-44077 in Zoho ManageEngine ServiceDesk Plus,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA21-356A,2021-12-22,Mitigating Log4Shell and Other Log4j-Related Vulnerabilities,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ASD-ACSC,CCCS,NCSC-NZ,NCSC-UK"
+AA22-011A,2022-01-11,Understanding and Mitigating Russian State-Sponsored Cyber Threats to U.S. Critical Infrastructure,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI,NSA"
+AA22-040A,2022-02-09,2021 Trends Show Increased Globalized Threat of Ransomware,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ASD-ACSC,NCSC-UK"
+AA22-047A,2022-02-16,Russian State-Sponsored Cyber Actors Target Cleared Defense Contractor Networks to Obtain Sensitive U.S. Defense Information and Technology,us_gov,us_gov,us_gov,us_gov,third_party,third_party_content:technical information shared by
+AA22-054A,2022-02-23,New Sandworm Malware Cyclops Blink Replaces VPNFilter,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:NCSC-UK
+AA22-055A,2022-02-24,Iranian Government-Sponsored Actors Conduct Cyber Operations Against Global Government and Commercial Networks,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:NCSC-UK
+AA22-057A,,Update: Destructive Malware Targeting Organizations in Ukraine,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA22-074A,2022-03-15,Russian State-Sponsored Cyber Actors Gain Network Access by Exploiting Default Multifactor Authentication Protocols and “PrintNightmare” Vulnerability,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA22-076A,2022-03-17,Strengthening Cybersecurity of SATCOM Network Providers and Customers,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA22-083A,2022-03-24,"Tactics, Techniques, and Procedures of Indicted State-Sponsored Russian Cyber Actors Targeting the Energy Sector",us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DOE,DOJ,FBI"
+AA22-103A,2022-04-13,APT Cyber Tools Targeting ICS/SCADA Devices,us_gov,us_gov,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA22-108A,2022-04-18,TraderTraitor: North Korean State-Sponsored APT Targets Blockchain Companies,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA22-110A,2022-04-20,Russian State-Sponsored and Criminal Cyber Threats to Critical Infrastructure,joint_review_needed,joint_review_needed,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA22-117A,2022-04-27,2021 Top Routinely Exploited Vulnerabilities,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ASD-ACSC,CCCS,NCSC-NZ,NCSC-UK"
+AA22-131A,2022-05-11,Protecting Against Cyber Threats to Managed Service Providers and their Customers,joint_review_needed,joint_review_needed,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA22-137A,2022-05-17,Weak Security Controls and Practices Routinely Exploited for Initial Access,us_gov,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:foreign-partner
+AA22-138A,2022-05-18,Threat Actors Exploiting F5 BIG-IP CVE-2022-1388,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA22-138B,2022-05-18,Threat Actors Chaining Unpatched VMware Vulnerabilities for Full System Control,us_gov,us_gov,us_gov,third_party,third_party,third_party_content:from trusted third parties
+AA22-152A,2022-06-01,Karakurt Data Extortion Group,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI,U.S. Department of the Treasury"
+AA22-158A,2022-06-07,People’s Republic of China State-Sponsored Cyber Actors Exploit Network Providers and Devices,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI,NSA"
+AA22-174A,2022-06-23,Malicious Cyber Actors Continue to Exploit Log4Shell in VMware Horizon Systems,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA22-181A,2022-06-30,#StopRansomware: MedusaLocker,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DHS,FBI,U.S. Department of the Treasury"
+AA22-187A,2022-07-06,North Korean State-Sponsored Cyber Actors Use Maui Ransomware to Target the Healthcare and Public Health Sector,us_gov,us_gov,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA22-216A,2022-08-04,2021 Top Malware Strains,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,third_party,third_party_content:from trusted third parties
+AA22-223A,2022-08-11,#StopRansomware: Zeppelin Ransomware,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA22-228A,2022-08-16,Threat Actors Exploiting Multiple CVEs Against Zimbra Collaboration Suite,third_party,third_party,third_party,third_party,third_party,"non_gov_coauthor:MS-ISAC,contributor"
+AA22-249A,2022-09-06,#StopRansomware: Vice Society,us_gov,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA22-257A,2022-09-14,Iranian Islamic Revolutionary Guard Corps-Affiliated Cyber Actors Exploiting Vulnerabilities for Data Extortion and Disk Encryption for Ransom Operations,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ASD-ACSC,CCCS,NCSC"
+AA22-264A,2022-09-21,Iranian State Actors Conduct Cyber Operations Against the Government of Albania,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA22-265A,,Control System Defense: Know the Opponent,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,NSA"
+AA22-277A,2022-10-04,Impacket and Exfiltration Tool Used to Steal Sensitive Information from Defense Industrial Base Organization,us_gov,us_gov,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA22-279A,,Top CVEs Actively Exploited By People’s Republic of China State-Sponsored Cyber Actors,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI,NSA"
+AA22-294A,,#StopRansomware: Daixin Team,us_gov,us_gov,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA22-320A,2022-11-16,"Iranian Government-Sponsored APT Actors Compromise Federal Network, Deploy Crypto Miner, Credential Harvester",us_gov,us_gov,us_gov,us_gov,third_party,third_party_content:trusted third-party reporting
+AA22-321A,2022-11-17,#StopRansomware: Hive Ransomware,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI,HHS"
+AA22-335A,2022-12-01,#StopRansomware: Cuba Ransomware,us_gov,us_gov,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA23-025A,2023-01-25,Protecting Against Malicious Use of Remote Monitoring and Management Software,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA23-039A,2023-02-08,ESXiArgs Ransomware Virtual Machine Recovery Guidance,us_gov,us_gov,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA23-040A,2023-02-09,#StopRansomware: Ransomware Attacks on Critical Infrastructure Fund DPRK Malicious Cyber Activities,us_gov,third_party,third_party,third_party,third_party,"non_gov_coauthor:MS-ISAC,contributor"
+AA23-059A,2023-02-28,CISA Red Team Shares Key Findings to Improve Monitoring and Hardening of Networks,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA23-061A,2023-03-02,#StopRansomware: Blacksuit (Royal) Ransomware,us_gov,third_party,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA23-074A,,Threat Actors Exploit Progress Telerik Vulnerabilities in Multiple U.S. Government IIS Servers,third_party,third_party,third_party,third_party,third_party,"non_gov_coauthor:MS-ISAC,contributor"
+AA23-075A,2023-03-16,#StopRansomware: LockBit 3.0,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA23-108,2023-04-18,APT28 Exploits Known Vulnerability to Carry Out Reconnaissance and Deploy Malware on Cisco Routers,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:NCSC
+AA23-129A,,Hunting Russian Intelligence “Snake” Malware,third_party,third_party,third_party,third_party,third_party,explicit_copyright_or_permission_notice
+AA23-131A,,Malicious Actors Exploit CVE-2023-27350 in PaperCut MF and NG,us_gov,third_party,third_party,third_party,third_party,"non_gov_coauthor:MS-ISAC,contributor"
+AA23-136A,2024-11-20,#StopRansomware: BianLian Ransomware Group,joint_review_needed,third_party,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA23-144A,2023-05-24,People's Republic of China State-Sponsored Cyber Actor Living off the Land to Evade Detection,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ASD-ACSC,CCCS,NCSC-NZ,NCSC-UK"
+AA23-158A,2023-06-07,#StopRansomware: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability,us_gov,us_gov,third_party,third_party,third_party,"third_party_content:author = ""Ahmet Payaslioglu - Binalyze D"
+AA23-165A,2023-06-14,Understanding Ransomware Threat Actors: LockBit,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA23-187A,2023-07-06,Increased Truebot Activity Infects U.S. and Canada Based Networks,third_party,third_party,third_party,third_party,third_party,"non_gov_coauthor:MS-ISAC,contributor"
+AA23-193A,2023-07-12,Enhanced Monitoring to Detect APT Activity Targeting Outlook Online,us_gov,third_party,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA23-201A,2023-07-20,Threat Actors Exploiting Citrix CVE-2023-3519 to Implant Webshells,us_gov,third_party,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA23-208A,2023-07-27,Preventing Web Application Access Control Abuse,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:ASD-ACSC
+AA23-213A,2023-08-01,Threat Actors Exploiting Ivanti EPMM Vulnerabilities,joint_review_needed,third_party,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA23-215A,2023-08-03,2022 Top Routinely Exploited Vulnerabilities,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ASD-ACSC,CCCS,NCSC-NZ,NCSC-UK"
+AA23-242A,2023-08-30,Identification and Disruption of QakBot Infrastructure,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA23-250A,2023-09-07,Multiple Nation-State Threat Actors Exploit CVE-2022-47966 and CVE-2022-42475,us_gov,us_gov,us_gov,us_gov,third_party,third_party_content:in coordination with a trusted third-par
+AA23-263A,2023-09-20,#StopRansomware: Snatch Ransomware,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA23-270A,2023-09-27,People's Republic of China-Linked Cyber Actors Hide in Router Firmware,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:Japan-NISC/NPA
+AA23-278A,2023-10-05,NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,NSA"
+AA23-284A,2023-10-11,#StopRansomware: AvosLocker Ransomware (Update),us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI,U.S. Department of the Treasury"
+AA23-289A,2023-10-16,Threat Actors Exploit Atlassian Confluence CVE-2023-22515 for Initial Access to Networks,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA23-319A,2023-11-15,#StopRansomware: Rhysida Ransomware,third_party,third_party,third_party,third_party,third_party,"non_gov_coauthor:MS-ISAC,contributor"
+AA23-320A,2023-11-16,Scattered Spider,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,third_party,third_party_content:According to trusted third parties
+AA23-325A,2023-11-21,#StopRansomware: LockBit 3.0 Ransomware Affiliates Exploit CVE 2023-4966 Citrix Bleed Vulnerability,third_party,third_party,third_party,third_party,third_party,"non_gov_coauthor:MS-ISAC,contributor"
+AA23-335A,,"IRGC-Affiliated Cyber Actors Exploit PLCs in Multiple Sectors, Including US Water and Wastewater Systems Facilities",joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:CCCS,NCSC"
+AA23-339A,2023-12-05,Threat Actors Exploit Adobe ColdFusion CVE-2023-26360 for Initial Access to Government Servers,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI"
+AA23-341A,2023-12-07,Russian FSB Cyber Actor Star Blizzard Continues Worldwide Spearphishing Campaigns,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,uk_crown_copyright
+AA23-347A,2023-12-13,Russian Foreign Intelligence Service (SVR) Exploiting JetBrains TeamCity CVE Globally,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:NCSC
+AA23-349A,2023-12-15,Enhancing Cyber Resilience: Insights from the CISA Healthcare and Public Health Sector Risk and Vulnerability Assessment,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,NSA"
+AA23-352A,2023-12-18,#StopRansomware: Play Ransomware,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:ASD-ACSC
+AA23-353A,2023-12-19,#StopRansomware: ALPHV Blackcat,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI,HHS"
+AA24-016A,2024-01-16,Known Indicators of Compromise Associated with Androxgh0st Malware,us_gov,third_party,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA24-038A,2024-02-07,PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure,joint_review_needed,third_party,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA24-046A,2024-02-15,Threat Actor Leverages Compromised Account of Former Employee to Access State Government Organization,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA24-057A,2024-02-26,SVR Cyber Actors Adapt Tactics for Initial Cloud Access,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,uk_crown_copyright
+AA24-060A,2024-02-29,#StopRansomware: Phobos Ransomware,third_party,third_party,third_party,third_party,third_party,"non_gov_coauthor:MS-ISAC,contributor"
+AA24-060B,2024-02-29,Threat Actors Exploit Multiple Vulnerabilities in Ivanti Connect Secure and Policy Secure Gateways,third_party,third_party,third_party,third_party,third_party,"non_gov_coauthor:MS-ISAC,contributor"
+AA24-109A,2024-04-18,#StopRansomware: Akira Ransomware,joint_review_needed,third_party,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA24-131A,2024-05-10,#StopRansomware: Black Basta,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA24-190A,2024-07-08,People’s Republic of China (PRC) Ministry of State Security APT40 Tradecraft in Action,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ASD-ACSC,BfV,CCCS,Japan-NISC/NPA,NCSC-NZ,NCSC-UK,ROK-NIS/KISA"
+AA24-193A,2024-07-11,CISA Red Team’s Operations Against a Federal Civilian Executive Branch Organization Highlights the Necessity of Defense-in-Depth,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,NSA"
+AA24-207A,2024-07-25,North Korea Cyber Group Conducts Global Espionage Campaign to Advance Regime’s Military and Nuclear Programs,joint_review_needed,third_party,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA24-241A,2024-08-28,Iran-based Cyber Actors Enabling Ransomware Attacks on US Organizations,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DC3,DoD,FBI"
+AA24-242A,2024-08-29,#StopRansomware: RansomHub Ransomware,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA24-249A,2024-09-05,Russian Military Cyber Actors Target US and Global Critical Infrastructure,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ASD-ACSC,BfV,CCCS,MIVD,NCSC-UK"
+AA24-290A,2024-10-16,Iranian Cyber Actors’ Brute Force and Credential Access Activity Compromises Critical Infrastructure Organizations,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:AFP,ASD-ACSC,CCCS"
+AA24-317A,2024-11-12,2023 Top Routinely Exploited Vulnerabilities,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ASD-ACSC,CCCS,NCSC-NZ,NCSC-UK"
+AA24-326A,2024-11-21,Enhancing Cyber Resilience: Insights from CISA Red Team Assessment of a US Critical Infrastructure Sector Organization,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,NSA"
+AA25-022A,2025-01-22,Threat Actors Chained Vulnerabilities in Ivanti Cloud Service Applications,us_gov,us_gov,us_gov,us_gov,third_party,third_party_content:trusted third-party incident
+AA25-050A,2025-02-19,#StopRansomware: Ghost (Cring) Ransomware,third_party,third_party,third_party,third_party,third_party,non_gov_coauthor:MS-ISAC
+AA25-071A,2025-03-12,#StopRansomware: Medusa Ransomware,us_gov,third_party,third_party,third_party,third_party,"non_gov_coauthor:MS-ISAC,contributor"
+AA25-093A,2025-04-03,Fast Flux: A National Security Threat,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ASD-ACSC,CCCS,NCSC-NZ"
+AA25-141A,,Russian GRU Targeting Western Logistics Entities and Technology Companies,us_gov,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ABW,ANSSI,ASD-ACSC,BND,BSI,BfV,CCCS,DDIS,EFIS,MIVD,NCSC-EE,NCSC-UK,NUKIB,SKW"
+AA25-141B,2025-05-21,Threat Actors Deploy LummaC2 Malware to Exfiltrate Sensitive Data from Organizations,us_gov,third_party,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA25-163A,2025-06-12,Ransomware Actors Exploit Unpatched SimpleHelp Remote Monitoring and Management to Compromise Utility Billing Software Provider,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA25-203A,2025-07-22,#StopRansomware: Interlock,third_party,third_party,third_party,third_party,third_party,"non_gov_coauthor:MS-ISAC,contributor"
+AA25-212A,2025-07-31,CISA and USCG Identify Areas for Cyber Hygiene Improvement After Conducting Proactive Threat Hunt at US Critical Infrastructure Organization,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,USCG"
+AA25-239A,,Countering Chinese State-Sponsored Actors Compromise of Networks Worldwide to Feed Global Espionage System,us_gov,joint_review_needed,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA25-266A,2025-09-23,CISA Shares Lessons Learned from an Incident Response Engagement,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA25-343A,2025-12-09,Pro-Russia Hacktivists Conduct Opportunistic Attacks Against US and Global Critical Infrastructure,joint_review_needed,third_party,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA26-097A,2026-04-07,Iranian-Affiliated Cyber Actors Exploit Programmable Logic Controllers Across US Critical Infrastructure,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DOE,EPA,FBI,NSA,U.S. Department of the Treasury,USCYBERCOM"
+AA26-113A,2026-04-23,Defending Against China-Nexus Covert Networks of Compromised Devices,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,uk_crown_copyright
+AA26-194A,2026-07-13,Improve Router Hygiene to Protect Against Russian State-Sponsored Targeting,us_gov,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ANSSI,ASD-ACSC,CCCS,DDIS,EFIS,NCSC-NZ,NCSC-UK,NUKIB"
+AA26-204A,2026-07-23,Russian State-Supported Cyber Actors Conduct Phishing Campaign Targeting Users of Zimbra Collaboration Suite,us_gov,joint_review_needed,third_party,third_party,third_party,non_gov_coauthor:contributor
+AA26-222A,2026-08-10,#StopRansomware: Gunra Ransomware,us_gov,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:foreign-partner
+AA26-231A,2026-08-19,Defending Against an Active Threat to Siemens S7 Series PLCs,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,DOE,EPA,FBI,NSA"
+AA26-237A,2026-08-25,A Tale of Two SOCs: Insights From Two Red Team Assessments,us_gov,us_gov,us_gov,us_gov,us_gov,us_gov_only:CISA
+AA26-251A,2026-09-08,China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies,us_gov,us_gov,us_gov,us_gov,us_gov,"us_gov_only:CISA,FBI,NSA"
+AA26-281A,2026-10-08,Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,"non_us_gov_coauthor:ASD-ACSC,CCCS,NCSC-NZ,NCSC-UK"
+AA26-293A,2026-10-20,#StopRansomware: SafePay Ransomware,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,joint_review_needed,non_us_gov_coauthor:UK-NCA

@@ -1,0 +1,36 @@
+# Stage 5 diagnostic: Halo text-mode loss of the untrained model (learning rate ~0) on 64 rows of Stage 4 rewritten mid-training text, one row per step, 8 steps, 1 H200.
+# The data is Stage 4 sample64_r1.jsonl (copied to outputs/stage5/diag/s4_sample64_r1.jsonl). No checkpoint.
+# Gemma 4 26B-A4B (D1), local snapshot of revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52.
+model_name_or_path: $PROJECT_DIR/hf_home/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+moe_balancing: none
+attn_implementation: sdpa
+dataset: $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/diag/baked_s4_unpacked
+train_on_completions_only: false
+max_length: 8192
+packing: false
+pad_token: <pad>
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+expert_parallel_size: 1
+learning_rate: 1.0e-12
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+lr_scheduler_type: cosine
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+eval_strategy: "no"
+seed: 42
+per_device_train_batch_size: 1
+max_steps: 8
+warmup_steps: 0
+save_strategy: "no"
+output_dir: $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/diag/run_s4_unpacked

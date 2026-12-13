@@ -1,0 +1,121 @@
+# Stage 4 SFT v2 (worker V, Dec 6): the v1 rules (configs/stage4_sft.yaml) over several sampling
+# runs, merged per item by scripts/stage4_build_sft.py. The user asked on Dec 6 to scale up "such
+# that all the initial training sets are covered by SFT" and said "Yes update it" for SFT v2 from
+# r2. Caps and per-item limits are the v1 values, approved Dec 5 about 21:00. With --runs r1 and
+# without post_cutoff_exclusions (added Dec 6, below) this config gives the v1 traces byte for byte
+# (sft/v1-frozen; checked at commit b42223d, v2/repro/sha256.txt).
+
+seed: 42
+model: google/gemma-4-26B-A4B-it
+model_revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+
+# Sampling runs (see src/cybercti/data/stage4.py for the keys). Every run needs catalog flags
+# from scripts/stage4_catalog_check.py on its passing replies (dumped with --dump-passing).
+runs:
+  - name: r1          # Dec 5, job 1851789: 18,662 items, 8 replies
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r1
+    n_samples: 8
+    legacy_hash: true
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/hints/catalog_check/flags_allpass.jsonl
+  - name: r2          # Dec 5, job 1853468: 19,137 items of t04, t05, t06, t12, t13, t14, 4 replies
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r2
+    n_samples: 4
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog/flags_r2.jsonl
+  - name: r3          # Dec 6, job 1854253: every remaining non-RL item of t12, t13, t14, 4 replies
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/r3
+    n_samples: 4
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog/flags_r3.jsonl
+  - name: t14cat_pilot  # Dec 6, job 1854252: 300 t14 items with the mitigation block, 4 replies
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/t14cat_pilot
+    n_samples: 4
+    prompt_variant: mitigation_catalog
+    priority: 1
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog/flags_t14cat_pilot.jsonl
+  - name: t14catq_pilot  # Dec 6, job 1854305: the same 300 items, block plus "use it silently" instruction
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/t14catq_pilot
+    n_samples: 4
+    prompt_variant: mitigation_catalog_quiet
+    priority: 1
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog/flags_t14catq_pilot.jsonl
+  - name: t14cat        # Dec 6, job 1854368: the other 8,319 t14 SFT-pool items, plain block, 4 replies
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/t14cat
+    n_samples: 4
+    prompt_variant: mitigation_catalog
+    priority: 1
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog/flags_t14cat.jsonl
+  - name: teacher1      # worker W: DeepSeek-V4.1-Flash-1017 on never-solved SFT-pool items; a copy of
+                        # outputs/stage4/teacher/teacher1 taken by logs/build_v2_all.sh before each build
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/teacher1_snapshot
+    teacher: true
+    priority: 2         # Gemma replies (0), then the catalog run (1), then the teacher
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/teacher1_snapshot/flags_teacher1.jsonl
+
+# The 50/50 SFT/RL split of split_tasks is made on r1's items (they were sampled whole there).
+split_pool_runs: [r1]
+# No item of the Stage 5 RL list gets a row (checked at the pool and again for every written row).
+rl_holdout: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/rl/v1/rl_candidates.jsonl
+
+# Decision 1: pass rules. Set tasks and t18 need precision at or above this and recall >= 0.5.
+set_min_recall: 0.5
+t18_min_precision: 0.9
+
+# Decision 2 (as v1).
+split_tasks: [t01, t02, t03, t07, t08, t09, t15, t16, t17, t18, t19]
+sft_only_tasks: [t04, t05, t06, t12, t13, t14]
+
+# Traces per item: 1 when at least 75% of the item's original-prompt Gemma replies pass and are
+# not excluded (v1: 6 of 8, counted after the catalog filter), else up to 2 distinct replies.
+# Replies of the catalog run and of teacher runs do not count toward that rate.
+traces_many: 1
+traces_few: 2
+many_pass_rate: 0.75
+distinct_text: true
+
+# Caps on kept traces (v1 values, re-applied at the final size of each task).
+answer_share_budgeted: 0.05
+answer_share_whole: 0.25
+t06_assigner_share: 0.25
+task_share: 0.20
+
+# Hint traces: none in v2 (the decoy control failed on Dec 5). Kept because the assembly script
+# reads them; v1 values.
+hint_share: 0.10
+hint_task_share: 0.25
+hint_tasks: [t01, t02, t03, t06, t14, t15, t16, t17, t18]
+
+# Terms of the teacher rows, for the Hub card (coordinator, Dec 6; checked by worker W against the
+# live terms pages that day). Teacher rows carry source_api (mistral or nebius, from the reply's
+# provider field).
+teacher_terms: >-
+  Teacher rows hold replies of DeepSeek-V4.1-Flash-1017 (weights under the MIT licence; no other
+  teacher model is used), generated through two APIs. Mistral API: the Mistral AI Commercial
+  Terms of Service (effective 25 Sep 2026) section 3.1 says the customer owns all Output; the only
+  limit on training with outputs (section 3.3) covers image outputs, and Mistral serves this model
+  without modifications. Nebius Token Factory API: the Token Factory Supplemental Terms (effective
+  30 Nov 2026, part of the Nebius Services Agreement) section 4.1 says the customer retains
+  ownership of its Input and Output; section 3.1 says that where Nebius Marking is not applied the
+  customer uses the Output solely for internal purposes (including testing and evaluation) and
+  does not publish or distribute it in the EU; section 5 bars using Output to develop a service
+  that competes with the Services. Rows from Nebius are not published before the section 3.1 point
+  is cleared; the column source_api says which API produced each row.
+
+# Post-cutoff labels (coordinator decision, Dec 6, after the label-arm finding): drop, never edit,
+# replies of items whose gold names an ATT&CK technique created after the cutoff (rule a, every
+# task; t14 also by the item's technique) and t14 replies naming a mitigation linked to the
+# technique only by a relation created after the cutoff (rule b, in practice M1037 on T1105,
+# T1071.001/.002/.003 and T1190). File from scripts/stage4_postcutoff_labels.py.
+post_cutoff_exclusions: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/postcutoff/exclusions.jsonl
+
+# Replies of the mitigation-catalog run that refer to the added block are never chosen
+# (case-insensitive regexes, matched on reasoning and reply).
+block_reference_patterns:
+  - '\bthe list\b'
+  - '\b(provided|given|supplied|listed|available|reference|above|following)\s+(list|catalog|catalogue|mitigations?|options?|entries|table|block|reference)\b'
+  - '\b(list|catalog|catalogue|table|block)\s+(provided|given|above|supplied|below)\b'
+  - '\b(mitigation|reference)\s+(list|catalog|catalogue|table|block)\b'
+  - '\blist of (mitigations|options|ids|entries)\b'
+  - '\bthe (reference|catalog|catalogue)\b'
+  - '\b(in|from|on|of) the (system )?(prompt|instructions)\b'
+  - '\bsystem (prompt|message|instructions?)\b'
+  - '\bas listed\b'
+  - '\b(is|are) listed\b'

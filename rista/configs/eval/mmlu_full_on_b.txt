@@ -1,0 +1,4 @@
+# Full MMLU-Pro test split (PARTS=mmlu_full), seed 42. Lines: RUN_NAME KIND CKPT PARTS SEEDS THINKING. Report: scripts/mmlu_full_report.py
+# Thinking on, job B (estimated 3.6 h: v5 1.6 h, RISTA 1.8 h, plus loads).
+mmlu_full_v5_on full $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/scaleup_sft_stage2_v5_ep2_full/checkpoint-4060 mmlu_full 42 on
+mmlu_full_rista_on full $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/r9_midsft_v2tok25label_ep2_full/checkpoint-894 mmlu_full 42 on

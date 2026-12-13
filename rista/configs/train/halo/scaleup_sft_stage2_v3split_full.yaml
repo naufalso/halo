@@ -1,0 +1,48 @@
+# Dec 10: data switched to v3c (v3 minus 880 + 3 rows naming a held-out CVE in the prompt or a test/benchmark CVE anywhere; outputs/scaleup/stage2_heldout_check/). DATA_SHA: outputs/scaleup/sft_v3_train/SHA256SUMS_stage2_v3c_bn.
+# Line C: scaleup_sft_stage2_v3_full started from the split Stage 1 run (scaleup_sft_stage1_v3split_full). Same data and settings
+# as Stage 2 v3. DATA_SHA: outputs/scaleup/sft_v3_train/SHA256SUMS_stage2.
+# Scale-up SFT Stage 2 v3 (Dec 10, coordinator-set, reported to the user): the R9 SFT settings with 1 epoch, started
+# from SFT Stage 1 v3, on SFT Stage 2 v3 (69,893 thinking-on rows, 25% general by trained tokens) plus the 1,676
+# CC-BY-SA AnnoCTR traces. The rows carry reasoning and no reasoning_effort column, so this uses Halo's template and
+# no reasoning_effort_field, as the R2 and R5 configs did. DATA_SHA: outputs/scaleup/sft_v3_train/SHA256SUMS_stage2.
+model_name_or_path: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/scaleup_sft_stage1_v3split_full/checkpoint-LAST
+moe_balancing: none
+attn_implementation: sdpa
+dataset:
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/final/cti_traces_v3c-tok25/sft_train.jsonl
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_v3_train/sft_stage2_annoctr_cc_by_sa_v3c.jsonl
+conversation_field: messages
+chat_template: /workspace/jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+assistant_message_template: "<|turn>model\n"
+train_on_completions_only: true
+pad_token: <pad>
+max_length: 16384
+packing: true
+use_peft: false
+expert_parallel_size: 4
+fp32_experts: true
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 0.1
+weight_decay: 0.01
+adam_beta1: 0.9
+adam_beta2: 0.95
+max_grad_norm: 1.0
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+logging_steps: 1
+logging_first_step: true
+report_to: wandb
+project_name: cybercti
+run_name: scaleup_sft_stage2_v3split
+remove_unused_columns: false
+dataloader_num_workers: 2
+eval_strategy: "no"
+seed: 42
+num_train_epochs: 1
+save_strategy: steps
+save_steps: 100000
+save_only_model: true
+output_dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/scaleup_sft_stage2_v3split_full

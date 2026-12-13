@@ -1,0 +1,59 @@
+# Dec 10: same as scaleup_midtrain_v2d_g30_2ep_kanneal.yaml but 2 epochs of the knowledge mix (214 steps), to test whether more K passes help the dev tasks.
+# Dec 10: the knowledge continuation of scaleup_midtrain_v2d_g30_kanneal.yaml started from the 2-epoch mid-training final checkpoint instead of the 1-epoch one; otherwise identical.
+# Scale-up v2 knowledge annealing (Dec 10): a short low-LR continuation of the 1-epoch mid-training
+# run scaleup_midtrain_v2d_g30_full_wb on the knowledge mix outputs/scaleup/knowledge_v1/mix
+# (scripts/scaleup_knowledge_set.py, seed 42: 22,205 deterministic catalog-fact rows from ATT&CK 17.1,
+# CAPEC 3.9 and CWE at the cutoff, two phrasing copies, plus 7,648 replay rows hash-sampled from
+# v2d_g30 at 3 replay reply tokens per knowledge reply token with 30% general replay; about 4.8M
+# reply tokens; report.json and SHA256SUMS next to the shard). SFT Stage 1 then starts from this run.
+# Recipe = scaleup_midtrain_v2d_g30_full.yaml with lr 5e-6, cosine, 5% warmup, 1 epoch, and one
+# save at the end (save_steps above the step count, as R3), so a later config can use checkpoint-LAST.
+# Init: the final checkpoint of the 1-epoch run. That run saves every 1,000 steps and once more at its
+# last step (5,077 steps by its progress bar), so the sbatch's checkpoint-LAST (exactly one
+# checkpoint) does not apply; the final checkpoint is named here, as in stage5_cmp_r13_midtrain_pass2.
+# Check that checkpoint-5077 exists with config.json before submitting.
+# Run: WANDB_MODE=online CONFIG=configs/train/halo/scaleup_midtrain_v2d_g30_kanneal.yaml \
+#      DATA_SHA=$PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/knowledge_v1/mix/SHA256SUMS \
+#      sbatch --job-name=su-midtrain-kann --gres=gpu:4 --cpus-per-task=16 --mem=192G --time=02:00:00 \
+#      scripts/slurm/stage5_compare_train.sbatch
+model_name_or_path: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/scaleup_midtrain_v2d_g30_full_2ep/checkpoint-10154
+moe_balancing: none
+attn_implementation: sdpa
+dataset:
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/knowledge_v1/mix/midtrain-00000.jsonl
+conversation_field: messages
+chat_template: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/templates/gemma4-reasoning-effort-thinkoff.jinja
+reasoning_effort_field: reasoning_effort
+force_chat_template: true
+assistant_message_template: "<|turn>model\n"
+train_on_completions_only: true
+pad_token: <pad>
+max_length: 16384
+packing: true
+use_peft: false
+expert_parallel_size: 4
+fp32_experts: true
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 0.05
+weight_decay: 0.01
+adam_beta1: 0.9
+adam_beta2: 0.95
+max_grad_norm: 1.0
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+logging_steps: 1
+logging_first_step: true
+report_to: wandb
+project_name: cybercti
+run_name: scaleup_midtrain_v2d_g30_2ep_kanneal_k2ep
+remove_unused_columns: false
+dataloader_num_workers: 2
+eval_strategy: "no"
+seed: 42
+num_train_epochs: 2
+save_strategy: steps
+save_steps: 100000
+save_only_model: true
+output_dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/scaleup_midtrain_v2d_g30_2ep_kanneal_k2ep

@@ -1,0 +1,5 @@
+# Ablation B (Gemma base -> SFT Stage 2 v5 2 ep only, no MT-v2, no Stage 1), thinking on. Submit with REF=su_v5_ep2_dev.
+# CKPT is the training output_dir; the eval resolves its single checkpoint at job start. RUN_NAME KIND CKPT PARTS SEEDS THINKING
+su_abl_b_dev full $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/scaleup_abl_base_s2v5_ep2_full dev,general 42,43,44 on
+su_abl_b_final full $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/scaleup_abl_base_s2v5_ep2_full final 42,43,44 on
+su_abl_b_final_thinkoff full $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/scaleup_abl_base_s2v5_ep2_full final 42,43,44 off

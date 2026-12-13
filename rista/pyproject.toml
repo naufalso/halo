@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cybercti"
+version = "0.0.0"
+description = "Training and evaluation code for RISTA, a cyber threat intelligence model."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "datasets>=3.0",
+    "huggingface-hub>=0.28",
+    "langdetect==1.0.9",
+    "regex==2026.12.2",
+    "numpy>=2.0",
+    "openai>=1.60",
+    "pyarrow>=18.0",
+    "pydantic>=2.10",
+    "pyyaml>=6.0",
+    "scipy>=1.14",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,83 @@
+# Stage 5 RL baseline arm rl_r9_minervagrpo60: GRPO on MINERVA's RL data and reward (MINERVA's plain-GRPO baseline,
+# not MinervaRL). Identical to stage5_rl_r9.yaml (rl_r9_dapo60) except two things: the train items (3,021 rows of
+# MINERVA's minerva_base_train.parquet, outside git) and the reward term (`minerva`: MINERVA's reward_minerva imported
+# from the local checkout, src/cybercti/rl_reward_minerva.py). Launch: scripts/slurm/stage5_rl_train_5gpu.sbatch
+# (5 H200s, TP=1 rollout) with OUT_ROOT outside git. Recipe record: outputs/stage5/rl/recipes.md.
+# The launch script sets max_steps, output_dir and the server ports on the command line.
+
+# --- Model (start checkpoint: R9, same as rl_r9_dapo60) ---
+model_name_or_path: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/r9_midsft_v2tok25label_ep2_full/checkpoint-894
+chat_template: /workspace/jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+attn_implementation: sdpa
+moe_balancing: none
+expert_parallel_size: 4
+fsdp_reshard_after_forward: false
+ep_buffer_backend: legacy
+fp32_experts: true
+use_peft: false
+
+# --- Data (MINERVA items, fixed-seed sample of 3,021, no hardness gate; MINERVA's data_source, gold and extra_info ride in the answer column) ---
+dataset: $PROJECT_DIR/workspace/external/minerva_baseline/halo/rl/train_items.jsonl
+prompt_field: prompt
+answer_field: reward_ref
+max_prompt_length: 4096
+remove_unused_columns: false
+
+# --- Reward (MINERVA's reward_minerva on the final answer channel) ---
+rewards:
+  - source: minerva
+    minerva_repo: $PROJECT_DIR/workspace/external/minerva_baseline/repo
+    pydeps: $PROJECT_DIR/workspace/external/minerva_baseline/pydeps
+    tokenizer_path: $PROJECT_DIR/hf_home/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+
+# --- GRPO ---
+beta: 0.0
+num_iterations: 1
+loss_type: dapo
+epsilon: 0.2
+epsilon_high: 0.28
+scale_rewards: group
+num_generations: 8
+temperature: 1.0
+mask_truncated_completions: true
+use_chunked_grpo_logprobs: true
+
+# --- Training (256 completions = 32 prompts x 8 per optimizer step: 1 per GPU x 64 accumulation x 4 data-parallel) ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 64
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 1.0e-06
+lr_scheduler_type: constant_with_warmup
+warmup_steps: 5
+adam_beta1: 0.9
+adam_beta2: 0.95
+max_grad_norm: 1.0
+seed: 42
+
+# --- Lengths ---
+max_completion_length: 8192
+
+# --- vLLM ---
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+vllm_server_timeout: 1800
+
+# --- Output and logging ---
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 20
+save_total_limit: 2
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: wandb
+project_name: cybercti
+run_name: rl_r9_minervagrpo60
+log_completions: false
+save_completions: true
+num_completions_to_print: 16
+log_phase_times: true

@@ -1,0 +1,95 @@
+# Final rerun chain, branch A (Modal: scripts/modal/halo_pipeline.py, logic in cybercti.halo_rerun):
+# mid-training (1 epoch) -> SFT Stage 1 -> SFT Stage 2, then RL (separate rl function), on H200:4.
+# Branch B (knowledge continuation after mid-training) is chain_final_b.yaml. A and B share the mid-training config
+# and output folder, so with the same --tag the second chain skips mid-training by its done marker.
+#
+# Each stage trains a rerun cluster config (configs/train/halo/rerun_v3_*.yaml) that equals the Dec 10 recipe config
+# named in recipe_config outside path keys (checked by cybercti.halo_rerun.check_recipe). Data fixes against the
+# recipe (scripts/scaleup_rerun_data_fixes.py, outputs/scaleup/modal_final_v3/):
+#   a) mid-training without the 5,437 v2d_g30 rows that name an ATT&CK technique or tactic ID created on or after
+#      2025-07-01 (the Dec 10 audit's 39 IDs, T1685 and others);
+#   b) SFT Stage 1 rows over 16,384 tokens split at turn boundaries instead of being dropped by Halo at load
+#      (terminal-agent rows: every chunk; chat rows: only the first chunk, since later chat turns refer to replies
+#      the chunk cannot see);
+#   c) SFT Stage 2 trains v3c (the v3 traces minus 880 main rows and 3 AnnoCTR rows that name a held-out CVE; Dec 10,
+#      decisions.md), as the cluster Stage 2 configs do. TODO: v4 (Baseten traces on v3c) once
+#      cti_traces_v4-tok25 exists with SHA256SUMS; its Hub config sft_stage2_v4 has a push spec already.
+#
+# Datasets with a `pending` block are built on the cluster but NOT on the Hub yet. Planning commands accept them with
+# --allow-pending; `prepare` and `chain` refuse them until the Parquet configs are pushed (user approval) and their
+# manifest entries exist. Until then this chain cannot run on Modal.
+#
+# Estimates (the cost guard stops a stage at 1.2 times its estimated wall time):
+#   sec_per_step: measured on the cluster at EP=4 on 4 H200 with 16,384-token packs. Mid-training: job 1893317
+#     (recipe config, unfiltered data; COMPLETED, 3:48:08 on 4 H200), 5,077 steps in 3:44:41 including 6 saves =
+#     2.66 s per step. SFT: R9 job 1854361, 2.80 s per step. The knowledge continuation (B) gets 15 min startup and
+#     6 min for its save, since its few steps leave little guard margin for a slow checkpoint load.
+#   steps_per_epoch: packed rows / 4 data-parallel ranks, from Halo prepare_dataset.py bakes of the fixed data
+#     (job 1894744, outputs/scaleup/modal_final_v3/bake/*.stats.json): mid-training 20,166 packed rows (5,042
+#     steps; Halo still drops 1,496 rows over 16,384 tokens, as in the recipe run), SFT Stage 1 12,477 (3,120 steps, job 1897790,
+#     0 rows dropped for length), knowledge mix 424 (106 steps, 24 dropped for length). Stage 2 from the v3 bake
+#     check (job 1894294): 7,192 packed rows, 1,798 steps. There is no bake of v3c (883 fewer rows, 1.8% fewer
+#     trained tokens, so about 1,765 steps); 1,798 is kept as a slight over-estimate, which only loosens the guard.
+#   startup_min: model load, tokenize and pack (2.3 min mid-training, 1.4 min SFT in the /dpc rehearsal; 8 min kept
+#     for a cold Modal volume). save_min: per 91 GB checkpoint (34 s on /dpc; 3 min assumed on a Modal volume).
+name: final_a
+datasets:
+  midtrain_v2d_g30_postcut:
+    repo: RISys-Lab/CyberCTI-Midtrain
+    folder: midtrain/v2/g30_postcut
+    pending: {dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/modal_final_v3/midtrain_v2d_g30_postcut}
+  sft_stage1_v3_split:
+    repo: RISys-Lab/CyberCTI-SFT
+    folder: sft_stage1/v3/main_split
+    pending: {dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/modal_final_v3/sft_stage1_split_v2}
+  sft_stage1_v3_annoctr_cc_by_sa_off:
+    # The Hub config sft_stage1/v3/annoctr_cc_by_sa holds the copy without reasoning_effort (ab3876008965); the
+    # configs train the thinking-off copy (be1180a1548e), which is not on the Hub yet.
+    repo: RISys-Lab/CyberCTI-SFT
+    folder: sft_stage1/v3/annoctr_cc_by_sa_off
+    pending: {dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_v3_train, sha256sums: SHA256SUMS_stage1,
+              files: [sft_stage1_annoctr_cc_by_sa_off.jsonl]}
+  sft_stage2_v3c:
+    # v3 minus 880 rows that name a held-out CVE (or a test or benchmark CVE): outputs/scaleup/sft_stage2/final/
+    # cti_traces_v3c-tok25. Its SHA256SUMS also lists dropped.jsonl and report.json, so the files are named.
+    repo: RISys-Lab/CyberCTI-SFT
+    folder: sft_stage2/v3c/data
+    pending: {dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/final/cti_traces_v3c-tok25,
+              files: [sft_train.jsonl]}
+  sft_stage2_v3c_annoctr_cc_by_sa:
+    # v3 AnnoCTR traces minus 3 rows (sft_v3_train/sft_stage2_annoctr_cc_by_sa_v3c.jsonl, 1,673 rows).
+    repo: RISys-Lab/CyberCTI-SFT
+    folder: sft_stage2/v3c/annoctr_cc_by_sa
+    pending: {dir: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_v3_train, sha256sums: SHA256SUMS_stage2_v3c_bn,
+              files: [sft_stage2_annoctr_cc_by_sa_v3c.jsonl]}
+  rlvr_v2: {repo: RISys-Lab/CyberCTI-SFT, folder: rlvr/v2/data}
+prepare_extra: [rlvr_v2]   # downloaded and checked by prepare; read by the rl function, not by a stage
+rl:
+  # Read by people, not by code: the rl function takes --rl-config and starts from the last stage of this chain.
+  config: configs/train/halo/scaleup_rl_v3_grpo.yaml
+  status: "TODO-verify. On scaleup-v2 since f522374 (Dec 10, after this branch forked). Not runnable on Modal as it is: it starts from scaleup_sft_stage2_v3_full, not this chain's rerun Stage 2; its data (rl_v3 train_items.jsonl, selected by a prescreen on the cluster Stage 2 checkpoint) is not on the Hub and the rl function hard-codes rlvr_v2; it is laid out for 5 GPUs. See docs/stages/modal_rerun.md, RL."
+stages:
+- name: midtrain
+  cluster_config: configs/train/halo/rerun_v3_midtrain_v2d_g30_postcut_full.yaml
+  recipe_config: configs/train/halo/scaleup_midtrain_v2d_g30_full.yaml
+  datasets: [midtrain_v2d_g30_postcut]
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 5042, sec_per_step: 2.66, startup_min: 8, save_min: 3}
+- name: sft_stage1
+  cluster_config: configs/train/halo/rerun_v3_sft_stage1_full.yaml
+  recipe_config: configs/train/halo/scaleup_sft_stage1_v3_full.yaml
+  datasets: [sft_stage1_v3_split, sft_stage1_v3_annoctr_cc_by_sa_off]
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 3120, sec_per_step: 2.80, startup_min: 8, save_min: 3}
+- name: sft_stage2
+  cluster_config: configs/train/halo/rerun_v3_sft_stage2_full.yaml
+  recipe_config: configs/train/halo/scaleup_sft_stage2_v3_full.yaml
+  datasets: [sft_stage2_v3c, sft_stage2_v3c_annoctr_cc_by_sa]
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 1798, sec_per_step: 2.80, startup_min: 8, save_min: 3}

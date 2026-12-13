@@ -1,0 +1,87 @@
+# Scale-up RLVR v2 smoke, SDPG arm: the R9 online GRPO settings (configs/train/halo/stage5_rl_r9.yaml) on a stratified
+# 384-row sample of RLVR v2 (outputs/scaleup/rlvr_v2_final/b), 12 steps of 32 prompts x 8 generations, so each row is
+# used once. Paired with stage5_rl_rlvr2_smoke_grpo.yaml; this file adds only the SDPG block and run_name.
+# Changes from R9: dataset, run_name, checkpoint saving off (a full checkpoint is about 91 GB; the smoke keeps none).
+# Launch: RUN=su_rlvr2_smoke_sdpg STEPS=12 CONFIG=<this> OUT_ROOT=<rl_smoke_v2>/runs sbatch scripts/slurm/stage5_rl_train_5gpu.sbatch
+
+# --- Model (start checkpoint: the R9 SFT checkpoint the rl_r9_dapo60 run started from) ---
+model_name_or_path: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/r9_midsft_v2tok25label_ep2_full/checkpoint-894
+chat_template: /workspace/jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+attn_implementation: sdpa
+moe_balancing: none
+expert_parallel_size: 4
+fsdp_reshard_after_forward: false
+ep_buffer_backend: legacy
+fp32_experts: true
+use_peft: false
+
+# --- Data (trainer view: id, task, prompt, reward_ref, base_n_pass, base_n; reward_ref rides in the answer column) ---
+dataset: $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_smoke_v2/smoke_items.jsonl
+prompt_field: prompt
+answer_field: reward_ref
+max_prompt_length: 4096
+remove_unused_columns: false
+
+# --- Reward (cybercti source: CTI items by our eval scorer; general rows by kind: boxed_exact, mcq_letter, ifeval) ---
+rewards:
+  - source: cybercti
+    catalog_dir: $PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs
+    tokenizer_path: $PROJECT_DIR/hf_home/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+    reward_mode: score
+
+# --- GRPO ---
+beta: 0.0
+num_iterations: 1
+loss_type: dapo
+epsilon: 0.2
+epsilon_high: 0.28
+scale_rewards: group
+num_generations: 8
+temperature: 1.0
+mask_truncated_completions: true
+use_chunked_grpo_logprobs: true
+
+# --- SDPG (agent-docs/training-methods/distillation/online-sdpg.md): GRPO loss + beta * reverse-KL OPD toward the same
+# policy shown a gold-answer hint. Halo's defaults for the hint template, loss, temperature and the beta schedule
+# (warmup 0 and decay 0, so beta stays at sdpg_beta_base for the whole run). scripts/stage5_rl_online.py fills
+# {answer} with the plain gold of reward_ref; ifeval rows have no gold and get no hint. ---
+use_sdpg: true
+sdpg_beta_base: 1.0
+opd_positive_advantage_only: true
+
+# --- Training (256 completions = 32 prompts x 8 per optimizer step: 1 per GPU x 64 accumulation x 4 data-parallel) ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 64
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 1.0e-06
+lr_scheduler_type: constant_with_warmup
+warmup_steps: 5
+adam_beta1: 0.9
+adam_beta2: 0.95
+max_grad_norm: 1.0
+seed: 42
+
+# --- Lengths ---
+max_completion_length: 8192
+
+# --- vLLM ---
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+vllm_server_timeout: 1800
+
+# --- Output and logging ---
+eval_strategy: "no"
+save_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+report_to: wandb
+project_name: cybercti
+run_name: su_rlvr2_smoke_sdpg
+log_completions: false
+save_completions: true
+num_completions_to_print: 16
+log_phase_times: true

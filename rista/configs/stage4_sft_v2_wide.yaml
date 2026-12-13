@@ -1,0 +1,10 @@
+# Stage 4 SFT v2-wide (worker V, Dec 6; flagged variant approved by the coordinator on Dec 6):
+# the v2 runs and per-item limits with no task cap and a 25% gold-answer cap on every task
+# (v2 keeps the v1 caps: 20% task cap, 5% answer cap on sft_only tasks). Built and token-capped
+# beside v2 so the evals can decide; label skew per task is reported (top answer share).
+
+extends: configs/stage4_sft_v2.yaml
+
+task_share: 1.0
+answer_share_budgeted: 0.25
+answer_share_whole: 0.25

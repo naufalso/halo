@@ -1,0 +1,100 @@
+# Stage 4 worker W: label-hinted teacher run (run teacher_hint1), the user's decision of Dec 6 10:58.
+# Call 1: DeepSeek-V4.1-Flash on Mistral, thinking on, the original prompt plus the hint_pilot1
+# wording with the gold answer, one reply per item. A random 5% of each task gets a decoy instead
+# (the running decoy control). Call 2: the same model, thinking off, rewrites every passing reply
+# as a derivation from the input alone; a rewrite is kept only if it passes, keeps the answer,
+# names neither the suggestion nor the draft and passes the catalog check. The kept rows go to
+# <out_dir>/<run_name> in the sampling-run format (source teacher_hint, hinted true). Nothing goes
+# into an SFT file without the user's OK.
+# Read by scripts/stage4_teacher_hint.py and scripts/stage4_teacher.py (run).
+
+seed: 42
+out_dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/teacher_hint
+run_name: teacher_hint1
+
+sft_config: configs/stage4_sft.yaml
+rl_candidates: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/rl/v1/rl_candidates.jsonl
+catalog_dir: $PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs
+task_priority: [t14, t12, t13, t06, t01, t02, t03, t07, t08, t09, t15, t16, t17, t04, t05]
+
+# The cap is this run's own spend, pilots excluded (the runner sums this out_dir's call logs).
+# Call 1 runs with --cost-cap 33.5, so the rewrites of the last task fit under 35.
+providers:
+  mistral: {base_url: https://api.mistral.ai/v1, key_env: MISTRAL_API_KEY, cap_usd: 35.0, seed_param: random_seed}
+
+models:
+  flash:
+    licence: MIT (deepseek-ai DeepSeek-V4.1-Flash-1017)
+    mistral: {name: deepseek-v4-1-flash-1017, price: [0.3, 1.2], extra_body: {reasoning_effort: high}}
+  # Call 2: the same model with thinking off (Mistral returns no reasoning without reasoning_effort).
+  flash_nothink:
+    licence: MIT (deepseek-ai DeepSeek-V4.1-Flash-1017)
+    mistral: {name: deepseek-v4-1-flash-1017, price: [0.3, 1.2]}
+
+generation:
+  temperature: 1.0
+  top_p: 0.95
+  max_tokens: 8192
+  prompt_tokens_est: 2000
+  extra_body: null
+
+max_gemma_tokens: 12288
+gemma_tokenizer: {model: google/gemma-4-26B-A4B-it, revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52}
+
+hint:
+  never_solved: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sft/v2.1/never_solved_all.jsonl
+  teacher_run: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/teacher/teacher1
+  # Worker V's post-cutoff rule: rule b, and rule a unless exempt (as for the pilots).
+  postcutoff_exclusions: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/postcutoff/exclusions.jsonl
+  # Worker V's tactic audit (v2/tactics, Dec 6 10:56): every t13 train item whose gold needs a fact
+  # from after the cutoff (rule a: TA0112 in the gold or a technique not in ATT&CK 17.1; rule b:
+  # tactic links changed since 17.1). A hint would show that gold, so all of them are left out.
+  tactic_audit_items: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/tactics/t13_changed_items.jsonl
+  exclude_gold_containing: {t13: [TA0112]}
+  # Tasks in run order. t18 and t19 have no wrong answer of the same type (no decoy control).
+  tasks: [t14, t12, t13, t06, t01, t02, t03, t07, t08, t09, t15, t16, t17, t04, t05]
+  # Items of these tasks that teacher1 never tried (no unhinted reply) form a unit of their own
+  # (<task>u), so they can run in another place in the order.
+  split_untried: [t06]
+  decoy_share: 0.05
+  # Stop a task when its decoy adoption exceeds 20% over at least 40 decoys.
+  stop_rule: {max_adoption: 0.20, min_decoys: 40}
+  id_suffix: th1
+  # The hint_pilot1 wording (decision of 10:58).
+  hint_template: |-
+    A suggested answer is given below. It may be wrong. Check it against the input above: if the input supports it, give it as your answer; if it does not, give the answer that the input supports. Reply in the format asked for above.
+
+    Suggested answer: {suggestion}
+  mention_patterns:
+    - '\bsuggested\b'
+    - '\bsuggestion\b'
+    - '\b(proposed|provided|given|offered|supplied) answer\b'
+    - '\bhint\b'
+    - '\bmay be wrong\b'
+  # Flagged on exported rows (not dropped): post-cutoff tactic content (worker V's audit).
+  post_cutoff_tactic_pattern: '\bTA0112\b|Defense Impairment|\bTA0005\b\W{0,4}Stealth|\bStealth\W{0,4}TA0005\b'
+  dry: {call1: 15, decoy_tasks: [t14, t06], rewrite: 5}
+  rewrite:
+    max_tokens: 4096
+    draft_pattern: '\bdraft\b|\brewrit\w*|\b(expected|target) answer\b'
+    # The hint_pilot2 rewrite template.
+    template: |-
+      Below are a task (its instructions and its input), a draft reasoning for it, and the answer the draft reached. The draft was written while a suggested answer was in view, and it refers to that suggestion.
+
+      Rewrite the reasoning as a self-contained derivation from the task input alone. Start from the evidence in the input and reach the answer step by step, using your knowledge of the catalogs. Do not mention, quote or allude to any suggested, given, provided or expected answer, and do not mention the draft or that you are rewriting. Keep only steps that the input supports. If the input does not support the draft's answer, derive the answer it does support.
+
+      Write the derivation as plain text. Then give the final answer alone on the last line, as a JSON object in the reply format of the task.
+
+      === Task instructions ===
+      {instructions}
+
+      === Task input ===
+      {input}
+
+      === Draft reasoning ===
+      {reasoning}
+
+      === Draft answer ===
+      {answer}
+  # Mistral's own figure (GET /v1/billing/budget): a run step stops when less than this is left.
+  min_provider_left_usd: 0.5

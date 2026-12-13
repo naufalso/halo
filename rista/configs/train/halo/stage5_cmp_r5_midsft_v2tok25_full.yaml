@@ -1,0 +1,41 @@
+# Stage 5 comparison, recipe R5: R2 SFT on v2-tok25 starting from the R3 mid-training checkpoint (checkpoint-LAST resolves to
+# r3_midtrain_full/checkpoint-881). Otherwise byte for byte stage5_cmp_r2_full_v2tok25.yaml. Comparators r2_v2tok25_full and
+# r3_sft_v1tok25_full. Coordinator decision Dec 6 about 09:47. Record: outputs/stage5/compare/recipes.md.
+model_name_or_path: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/r3_midtrain_full/checkpoint-LAST
+moe_balancing: none
+attn_implementation: sdpa
+dataset:
+- $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sft_final/v2-tok25/sft_train.jsonl
+conversation_field: messages
+chat_template: /workspace/jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+assistant_message_template: "<|turn>model\n"
+train_on_completions_only: true
+pad_token: <pad>
+max_length: 16384
+packing: true
+use_peft: false
+expert_parallel_size: 4
+fp32_experts: true
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 0.1
+weight_decay: 0.01
+adam_beta1: 0.9
+adam_beta2: 0.95
+max_grad_norm: 1.0
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+eval_strategy: "no"
+seed: 42
+num_train_epochs: 1
+save_strategy: steps
+save_steps: 100000
+save_only_model: true
+output_dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/r5_midsft_v2tok25_full

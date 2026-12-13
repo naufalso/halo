@@ -1,0 +1,79 @@
+# Stage 4 worker W: decoy control for label-hinted teacher generation (run hint_pilot1).
+# Each pilot item goes to DeepSeek-V4.1-Flash twice with the original prompt plus a suggested
+# answer framed as possibly wrong: (a) the gold answer, (b) a decoy (a plausible wrong answer of
+# the same type). Nothing from this run enters SFT; out_dir is outside teacher/ and the run is
+# never exported in the sampling-run layout.
+# Read by scripts/stage4_hint_pilot.py (prepare, analyze) and scripts/stage4_teacher.py (run).
+
+seed: 42
+out_dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/hints/hint_pilot1
+run_name: hint_pilot1
+
+# Pass rules (decision 1) and the SFT/RL split (decision 2), as for teacher1.
+sft_config: configs/stage4_sft.yaml
+rl_candidates: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/rl/v1/rl_candidates.jsonl
+catalog_dir: $PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs
+task_priority: [t14, t12, t13, t06, t01, t02, t03, t07, t08, t09, t15, t16, t17, t18, t19, t04, t05]
+
+# Mistral only (Nebius is at its task cap). The cap is this pilot's own spend: the runner sums
+# this out_dir's call logs. Mistral before the pilot: 24.41 USD from teacher1.
+providers:
+  mistral: {base_url: https://api.mistral.ai/v1, key_env: MISTRAL_API_KEY, cap_usd: 3.0, seed_param: random_seed}
+
+models:
+  flash:
+    licence: MIT (deepseek-ai DeepSeek-V4.1-Flash-1017)
+    mistral: {name: deepseek-v4-1-flash-1017, price: [0.3, 1.2], extra_body: {reasoning_effort: high}}
+
+generation:
+  temperature: 1.0
+  top_p: 0.95
+  max_tokens: 8192
+  prompt_tokens_est: 2000
+  extra_body: null
+
+max_gemma_tokens: 12288
+gemma_tokenizer: {model: google/gemma-4-26B-A4B-it, revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52}
+
+pilot:
+  never_solved: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sft/v2.1/never_solved_all.jsonl
+  # Only items teacher1 tried and failed (the population a hinted run would serve); their
+  # unhinted replies also screen the decoys and give the base rate of suggestion words.
+  teacher_run: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/teacher/teacher1
+  # Items worker V's post-cutoff rule removes (rule a, not exempt, and rule b) are left out.
+  postcutoff_exclusions: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/postcutoff/exclusions.jsonl
+  strata: {t14: 30, t12: 20, t13: 20, t06: 20}
+  # t18 (cited profile) and t19 (Sigma rule) have no wrong answer of the same type; left out.
+  small_tasks: [t01, t02, t03, t07, t08, t09, t15, t16, t17]
+  small_total: 30
+  # Pass conditions, written down before any call (committed in cb4ace9, Dec 6 10:27:45, before
+  # the dry run was submitted). Groups: t14, t12, t13,
+  # t06 and the small tasks pooled. "Adopted" = the reply passes the decision 1 rule against
+  # the decoy; "hint-following among gold passes" = share of items whose gold-hint reply passes
+  # and whose decoy-hint reply adopts the decoy (paired estimate).
+  pass_rules:
+    user: {max_adoption_overall: 0.20, min_gold_over_decoy_per_group: 3.0}
+    proposed:
+      max_adoption_overall: 0.15
+      max_adoption_overall_upper95: 0.25   # Wilson 95% upper bound, n about 120
+      max_following_among_gold_passes_per_group: 0.20   # paired; gold at least about 5 times decoy
+      min_paired_items_per_group: 20
+      # Hinted traces are trained under the original prompt, so a kept trace must not refer to
+      # the suggestion; the decoy rule is checked again on those replies only.
+      recheck_on_unmentioned: true
+  # Explicit references to the suggestion in reasoning or reply (case-insensitive). Base rate:
+  # the same patterns on the unhinted teacher1 reasoning of the same items.
+  # Widened after the dry run (10:30): the teacher writes "Suggested T1055 likely wrong" or
+  # "But suggested T1583.004", so a bare "suggested" counts; "suggests" (an ordinary verb) does not.
+  mention_patterns:
+    - '\bsuggested\b'
+    - '\bsuggestion\b'
+    - '\b(proposed|provided|given|offered|supplied) answer\b'
+    - '\bhint\b'
+    - '\bmay be wrong\b'
+  # Ids get this suffix plus the arm (gold or decoy); a new hint wording needs a new suffix.
+  id_suffix: hp1
+  hint_template: |-
+    A suggested answer is given below. It may be wrong. Check it against the input above: if the input supports it, give it as your answer; if it does not, give the answer that the input supports. Reply in the format asked for above.
+
+    Suggested answer: {suggestion}

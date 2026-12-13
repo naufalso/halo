@@ -1,0 +1,4 @@
+# TF-SFT1 dev evals of the Modal-trained checkpoint (downloaded). Selection: dev general slice thinking off (seed 42; the harness runs the general part with seed 42 only).
+# Guards: thinking-on dev CTI (seeds 42,43,44) and general (seed 42) against su_v5_rl_ck200 (RISTA). RUN_NAME KIND CKPT PARTS SEEDS THINKING
+tf1_tfsft1_gen_off full $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/modal_tf_sft1/tf_sft1_full general 42 off
+tf1_tfsft1_dev_on full $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/modal_tf_sft1/tf_sft1_full dev,general 42,43,44 on

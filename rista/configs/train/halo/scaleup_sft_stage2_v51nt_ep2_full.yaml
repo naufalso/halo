@@ -1,0 +1,44 @@
+# Dec 11: Stage 2 v51nt, 2 epochs from SFT Stage 1 v3 (checkpoint-2644), same settings as scaleup_sft_stage2_v5_ep2_full.yaml.
+# Data: v5.1 (byte-identical prefix) plus 864 NER rows with teacher-hinted reasoning (DeepSeek-V4.1-Flash on Mistral): 559 CyNER and AZERG native in the main file, 305 AZERG AnnoCTRPlus in the CC-BY-SA file. Replaces the template-reasoning v51n arm.
+# Assembly: scripts/v51nt_assemble.py. DATA_SHA: outputs/scaleup/sft_stage2/final/cti_traces_v51nt/SHA256SUMS.
+model_name_or_path: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/scaleup_sft_stage1_v3_full/checkpoint-LAST
+moe_balancing: none
+attn_implementation: sdpa
+dataset:
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/final/cti_traces_v51nt/sft_train.jsonl
+- $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/sft_stage2/final/cti_traces_v51nt/sft_stage2_cc_by_sa_v5.jsonl
+conversation_field: messages
+chat_template: /workspace/jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+assistant_message_template: "<|turn>model\n"
+train_on_completions_only: true
+pad_token: <pad>
+max_length: 16384
+packing: true
+use_peft: false
+expert_parallel_size: 4
+fp32_experts: true
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 0.1
+weight_decay: 0.01
+adam_beta1: 0.9
+adam_beta2: 0.95
+max_grad_norm: 1.0
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+logging_steps: 1
+logging_first_step: true
+report_to: wandb
+project_name: cybercti
+run_name: scaleup_sft_stage2_v51nt_ep2
+remove_unused_columns: false
+dataloader_num_workers: 2
+eval_strategy: "no"
+seed: 42
+num_train_epochs: 2
+save_strategy: steps
+save_steps: 100000
+save_only_model: true
+output_dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/scaleup_sft_stage2_v51nt_ep2_full

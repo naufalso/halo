@@ -1,0 +1,7 @@
+# MATH-500 in the standard 0-shot boxed prompt (scripts/build_math500_std.py), PARTS=mmlu_full with MMLU_FULL_MANIFEST=configs/eval/math500_std.manifest.json, seed 42. Lines: RUN_NAME KIND CKPT PARTS SEEDS THINKING.
+math500_std_base_off base - mmlu_full 42 off
+math500_std_mt_v2_off full $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/scaleup_midtrain_v2d_g30_full_wb/checkpoint-5077 mmlu_full 42 off
+math500_std_s1_off full $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/scaleup_sft_stage1_v3_full/checkpoint-2644 mmlu_full 42 off
+math500_std_v5_off full $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/scaleup_sft_stage2_v5_ep2_full/checkpoint-4060 mmlu_full 42 off
+math500_std_poc_off full $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/r9_midsft_v2tok25label_ep2_full/checkpoint-894 mmlu_full 42 off
+math500_std_rista_off full $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v5/runs/scaleup_rl_v5_grpo/checkpoint-200 mmlu_full 42 off

@@ -1,0 +1,27 @@
+{
+  "original": {
+    "us_gov": 114,
+    "joint_review_needed": 39,
+    "third_party": 25
+  },
+  "review_r1": {
+    "joint_review_needed": 41,
+    "us_gov": 95,
+    "third_party": 42
+  },
+  "review_r2": {
+    "joint_review_needed": 37,
+    "us_gov": 84,
+    "third_party": 57
+  },
+  "review_r3": {
+    "joint_review_needed": 37,
+    "us_gov": 81,
+    "third_party": 60
+  },
+  "final": {
+    "joint_review_needed": 35,
+    "us_gov": 73,
+    "third_party": 70
+  }
+}

@@ -1,0 +1,55 @@
+# Stage 4 SFT v2.2hC (worker V, Dec 6): option C of v2.2h for t14, t12 and t13, from worker W's
+# frozen part1 snapshot of teacher_hint1 (the three task shards; the 3 dry-run rows left out).
+# Same rules as configs/stage4_sft_v2.2hC_t14.yaml: every unhinted trace exactly as in v2.2
+# (hold_unhinted_from), hinted traces added after them under the gold-answer cap at the new size,
+# one limit for the tasks with hinted rows (20% of the final total), every hinted reply through
+# the v2.2 filters (catalog check against 20.1 and 17.1 with post-cutoff content, flags in
+# v2/catalog_v2.2hC; the v2.2 post-cutoff list; the RL holdout) and the assembly's 13-gram and
+# test-CVE checks. The tok25 file is v2.2-tok25 plus the hinted rows that survive.
+extends: configs/stage4_sft_v2.yaml
+
+runs:
+  - name: r1
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r1
+    n_samples: 8
+    legacy_hash: true
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2/flags_r1.jsonl
+  - name: r2
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r2
+    n_samples: 4
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2/flags_r2.jsonl
+  - name: r3
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/r3
+    n_samples: 4
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2/flags_r3.jsonl
+  - name: t14cat_pilot
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/t14cat_pilot
+    n_samples: 4
+    prompt_variant: mitigation_catalog
+    priority: 1
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2/flags_t14cat_pilot.jsonl
+  - name: t14catq_pilot
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/t14catq_pilot
+    n_samples: 4
+    prompt_variant: mitigation_catalog_quiet
+    priority: 1
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2/flags_t14catq_pilot.jsonl
+  - name: t14cat
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/t14cat
+    n_samples: 4
+    prompt_variant: mitigation_catalog
+    priority: 1
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2/flags_t14cat.jsonl
+  - name: teacher1
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/teacher1_snapshot_v2.1
+    teacher: true
+    priority: 2
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2/flags_teacher1.jsonl
+  - name: teacher_hint1
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/teacher_hint1_snapshot_t14_t12_t13
+    teacher: true
+    hinted: true
+    priority: 3
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog_v2.2hC/flags_teacher_hint1.jsonl
+post_cutoff_exclusions: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/postcutoff_v2.2/exclusions.jsonl
+hold_unhinted_from: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sft/v2.2/cti_traces.jsonl

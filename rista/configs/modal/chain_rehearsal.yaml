@@ -1,0 +1,33 @@
+# Rehearsal chain (cluster, Apptainer, Modal layout; scripts/slurm/modal_rehearsal_*.sbatch): the real mid-training
+# config, then the REHEARSAL-ONLY SFT stand-ins on the v3a Parquet configs (v3 had no manifest entry when the
+# rehearsal ran). Run with --max-steps 10 --stages midtrain,sft_stage1. Same estimates as chain_final.yaml.
+name: rehearsal
+datasets:
+  midtrain_v2_g30: {repo: RISys-Lab/CyberCTI-Midtrain, folder: midtrain/v2/g30}
+  sft_stage1_v3a: {repo: RISys-Lab/CyberCTI-SFT, folder: sft_stage1/v3a/main}
+  sft_stage1_v3a_annoctr_cc_by_sa: {repo: RISys-Lab/CyberCTI-SFT, folder: sft_stage1/v3a/annoctr_cc_by_sa}
+  sft_stage2_v3a: {repo: RISys-Lab/CyberCTI-SFT, folder: sft_stage2/v3a/data}
+  rlvr_v2: {repo: RISys-Lab/CyberCTI-SFT, folder: rlvr/v2/data}
+prepare_extra: [rlvr_v2]   # downloaded and checked by prepare; read by the rl function, not by a stage
+stages:
+- name: midtrain
+  cluster_config: configs/train/halo/scaleup_midtrain_v2d_g30_full.yaml
+  datasets: [midtrain_v2_g30]
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 5077, sec_per_step: 2.69, startup_min: 8, save_min: 3}
+- name: sft_stage1
+  cluster_config: configs/train/halo/rehearsal_sft_stage1_v3a_full.yaml
+  datasets: [sft_stage1_v3a, sft_stage1_v3a_annoctr_cc_by_sa]
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 2647, sec_per_step: 2.80, startup_min: 8, save_min: 3}
+- name: sft_stage2
+  cluster_config: configs/train/halo/rehearsal_sft_stage2_v3a_full.yaml
+  datasets: [sft_stage2_v3a]
+  gpus: 4
+  cpu: 16
+  memory_gib: 192
+  estimate: {steps_per_epoch: 1800, sec_per_step: 2.80, startup_min: 8, save_min: 3}

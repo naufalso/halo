@@ -1,0 +1,3 @@
+# TF-SFT1 baselines: dev general slice (100 items per benchmark, seed 42; the harness runs the general part with seed 42 only), thinking off. RUN_NAME KIND CKPT PARTS SEEDS THINKING
+tf1_rista_gen_off full $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v5/runs/scaleup_rl_v5_grpo/checkpoint-200 general 42 off
+tf1_base_gen_off base - general 42 off

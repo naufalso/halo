@@ -1,0 +1,4 @@
+# Thinking-off public full sets, 3 seeds: training stages (decisions Dec 12). RUN_NAME KIND CKPT PARTS SEEDS THINKING
+final_base_thinkoff base - final 42,43,44 off
+final_su_midtrain_1ep_thinkoff full $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/scaleup_midtrain_v2d_g30_full_wb/checkpoint-5077 final 42,43,44 off
+su_s1v3_final_thinkoff full $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/scaleup_sft_stage1_v3_full/checkpoint-2644 final 42,43,44 off

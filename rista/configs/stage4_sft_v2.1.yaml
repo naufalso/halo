@@ -1,0 +1,45 @@
+# Stage 4 SFT v2.1 (worker V, Dec 6; coordinator decision msg_419676f135e2): v2 rebuilt with the
+# final teacher1 run, written to new folders.
+# `extends` resolves one level, so every v2.1 config extends configs/stage4_sft_v2.yaml and lists
+# the runs in full. The only change from v2: teacher1 is read from teacher1_snapshot_v2.1, a copy
+# of worker W's final run (logs/build_v21.sh). The v2 files stay as built (Worker T trains them).
+
+extends: configs/stage4_sft_v2.yaml
+
+runs:
+  - name: r1
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r1
+    n_samples: 8
+    legacy_hash: true
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/hints/catalog_check/flags_allpass.jsonl
+  - name: r2
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r2
+    n_samples: 4
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog/flags_r2.jsonl
+  - name: r3
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/r3
+    n_samples: 4
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog/flags_r3.jsonl
+  - name: t14cat_pilot
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/t14cat_pilot
+    n_samples: 4
+    prompt_variant: mitigation_catalog
+    priority: 1
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog/flags_t14cat_pilot.jsonl
+  - name: t14catq_pilot
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/t14catq_pilot
+    n_samples: 4
+    prompt_variant: mitigation_catalog_quiet
+    priority: 1
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog/flags_t14catq_pilot.jsonl
+  - name: t14cat
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/sampling/t14cat
+    n_samples: 4
+    prompt_variant: mitigation_catalog
+    priority: 1
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/catalog/flags_t14cat.jsonl
+  - name: teacher1
+    dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/teacher1_snapshot_v2.1
+    teacher: true
+    priority: 2
+    catalog_flags: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/v2/teacher1_snapshot_v2.1/flags_teacher1.jsonl

@@ -1,0 +1,42 @@
+{
+  "attack": "$PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs/attack/enterprise-attack-17.1.json",
+  "attack_sha256": "0d1c347a4d584cf7e11ef46556c33b7689341443bf86299188d46c307274323b",
+  "seed": 42,
+  "requested": {
+    "t2m": 300,
+    "m2t": 150,
+    "name2id": 150,
+    "t2tac": 150
+  },
+  "m2t_max_gold": 20,
+  "rows": 750,
+  "per_kind": {
+    "recall_m2t": {
+      "items": 150,
+      "gold_mean": 4.58,
+      "gold_max": 20
+    },
+    "recall_name2id": {
+      "items": 150,
+      "gold_mean": 1.0,
+      "gold_max": 1
+    },
+    "recall_t2m": {
+      "items": 300,
+      "gold_mean": 2.41,
+      "gold_max": 11
+    },
+    "recall_t2tac": {
+      "items": 150,
+      "gold_mean": 1.34,
+      "gold_max": 4
+    }
+  },
+  "catalog": {
+    "techniques": 679,
+    "mitigations": 44,
+    "tactics": 14
+  },
+  "items_sha256": "94c1f08ccf5fb83f286ee515d6bcd217917634080468423201e66be8330eaee8",
+  "git_commit": "738c9836e9f041300863b54c27c36ea300499155"
+}

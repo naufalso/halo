@@ -1,0 +1,82 @@
+# Stage 5 RL R9 (online GRPO): Halo online GRPO (RLVR, scripts/training/grpo/online.py through
+# scripts/stage5_rl_online.py), Gemma 4 26B-A4B full fine-tune at EP=4 on 4 H200s, with a TP=4 Halo vLLM
+# rollout server on the other 4 H200s. Reward: our eval scorer (`cybercti` term, src/cybercti/rl_reward.py).
+# Recipe record: outputs/stage5/rl/recipes.md.
+# The launch script sets max_steps, output_dir and the server ports on the command line.
+
+# --- Model (start checkpoint: R9, mid-training R3 + SFT on v2-tok25+R4-ep2 label rows; 0 RL overlap) ---
+model_name_or_path: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/compare/r9_midsft_v2tok25label_ep2_full/checkpoint-894
+chat_template: /workspace/jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+attn_implementation: sdpa
+moe_balancing: none
+expert_parallel_size: 4
+fsdp_reshard_after_forward: false
+ep_buffer_backend: legacy
+fp32_experts: true
+use_peft: false
+
+# --- Data (trainer view of the gated RL item list; the item rides in the answer column for the reward) ---
+dataset: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/rl/train_data/r9_dapo60/train_items.jsonl
+prompt_field: prompt
+answer_field: reward_ref
+max_prompt_length: 4096
+remove_unused_columns: false
+
+# --- Reward ---
+rewards:
+  - source: cybercti
+    catalog_dir: $PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs
+    tokenizer_path: $PROJECT_DIR/hf_home/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+    reward_mode: score
+
+# --- GRPO ---
+beta: 0.0
+num_iterations: 1
+loss_type: dapo
+epsilon: 0.2
+epsilon_high: 0.28
+scale_rewards: group
+num_generations: 8
+temperature: 1.0
+mask_truncated_completions: true
+use_chunked_grpo_logprobs: true
+
+# --- Training (256 completions = 32 prompts x 8 per optimizer step: 1 per GPU x 64 accumulation x 4 data-parallel) ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 64
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 1.0e-06
+lr_scheduler_type: constant_with_warmup
+warmup_steps: 5
+adam_beta1: 0.9
+adam_beta2: 0.95
+max_grad_norm: 1.0
+seed: 42
+
+# --- Lengths ---
+max_completion_length: 8192
+
+# --- vLLM ---
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+vllm_server_timeout: 1800
+
+# --- Output and logging ---
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 20
+save_total_limit: 2
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: wandb
+project_name: cybercti
+run_name: rl_r9_dapo60
+log_completions: false
+save_completions: true
+num_completions_to_print: 16
+log_phase_times: true

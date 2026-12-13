@@ -1,0 +1,8 @@
+# Retry of the thinking-on items that hit the 600 s client timeout (base 119, v5 56, RISTA 81) or that RISTA did
+# not reach before its time limit (348): 487 items in all, every model runs all of them. Submit with
+#   MMLU_FULL_MANIFEST=$PROJECT_DIR/workspace/CyberCTI/outputs/coordinator/mmlu_full/retry/manifest.json CYBERCTI_API_TIMEOUT=7200 \
+#   LIST=configs/eval/mmlu_full_retry.txt sbatch -J su-eval-mmlufull --time=02:30:00 scripts/slurm/stage5_eval_multi.sbatch
+# scripts/mmlu_full_report.py replaces a main-run row by the retry row only where the main row is missing or an API error.
+mmlu_full_rista_on_retry full $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/r9_midsft_v2tok25label_ep2_full/checkpoint-894 mmlu_full 42 on
+mmlu_full_base_on_retry base - mmlu_full 42 on
+mmlu_full_v5_on_retry full $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/compare/scaleup_sft_stage2_v5_ep2_full/checkpoint-4060 mmlu_full 42 on

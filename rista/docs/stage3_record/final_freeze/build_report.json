@@ -1,0 +1,979 @@
+{
+  "tasks": {
+    "t01": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t01_dev.jsonl",
+          "rows": 22,
+          "sha256": "f165ce70a200c961e561bff7ef4cb0aef12c9d1e980a6f35851b2dc1884c5baf"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t01_test.jsonl",
+          "rows": 118,
+          "sha256": "2cad85ab75274a2a2dfe06a58c8b3608c1b4c4a521c7bb578ab62f32bcc080d0"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t01_train.jsonl",
+          "rows": 427,
+          "sha256": "b3f14f0c634bc9577b714f0c250e640ca48f617d0c78edf9b940e5b3d6a82c8d"
+        }
+      },
+      "generator_version": "0.4.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2024-09-10",
+          "date_min": "2018-05-09",
+          "rows": 22,
+          "sources": {
+            "ctid_attack_to_cve": 6,
+            "ctid_mappings_explorer": 16
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2025-07-28",
+          "date_min": "2025-07-28",
+          "rows": 118,
+          "sources": {
+            "ctid_mappings_explorer": 118
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2024-09-10",
+          "date_min": "2018-04-25",
+          "rows": 427,
+          "sources": {
+            "ctid_attack_to_cve": 194,
+            "ctid_mappings_explorer": 233
+          },
+          "undated": 0
+        }
+      }
+    },
+    "t02": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t02_dev.jsonl",
+          "rows": 25,
+          "sha256": "80bf79ed0f5af8f6f3faab8b8fda980a2284dcff23c20d82b1afa397ce5c4118"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t02_test.jsonl",
+          "rows": 117,
+          "sha256": "35a4209caa93e6c9eaa7ab8daf1b7d61f09bf9f8c7a237f3321c51f31c5cb003"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t02_train.jsonl",
+          "rows": 539,
+          "sha256": "6307d2c18fcb5d3aee074c6eebae8f6ce5b9abb9b4b040d847b75f63bf77e15e"
+        }
+      },
+      "generator_version": "0.4.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2024-09-10",
+          "date_min": "2018-05-04",
+          "rows": 25,
+          "sources": {
+            "ctid_attack_to_cve": 11,
+            "ctid_mappings_explorer": 14
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2025-07-28",
+          "date_min": "2025-07-28",
+          "rows": 117,
+          "sources": {
+            "ctid_mappings_explorer": 117
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2024-09-10",
+          "date_min": "2018-01-25",
+          "rows": 539,
+          "sources": {
+            "ctid_attack_to_cve": 345,
+            "ctid_mappings_explorer": 194
+          },
+          "undated": 0
+        }
+      }
+    },
+    "t03": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t03_dev.jsonl",
+          "rows": 15,
+          "sha256": "41b3d6c659aa2852c6ceeaf67c4b3d4d997b29927b50ca66757b98a6fa434302"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t03_test.jsonl",
+          "rows": 44,
+          "sha256": "9c884af19389e490a6cba0ad916312755c36243f2e590cbb4166c954ba6d04f1"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t03_train.jsonl",
+          "rows": 216,
+          "sha256": "2f0caeb6d978b95827909f57cb86b304b557e5500c034a89acf60721a77a4d5a"
+        }
+      },
+      "generator_version": "0.4.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2024-09-10",
+          "date_min": "2018-05-09",
+          "rows": 15,
+          "sources": {
+            "ctid_attack_to_cve": 5,
+            "ctid_mappings_explorer": 10
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2025-07-28",
+          "date_min": "2025-07-28",
+          "rows": 44,
+          "sources": {
+            "ctid_mappings_explorer": 44
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2024-09-10",
+          "date_min": "2018-06-14",
+          "rows": 216,
+          "sources": {
+            "ctid_attack_to_cve": 124,
+            "ctid_mappings_explorer": 92
+          },
+          "undated": 0
+        }
+      }
+    },
+    "t04": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t04_dev.jsonl",
+          "rows": 10807,
+          "sha256": "55e1992c0f9da2b5b0768d90f94390bd3d3bbaf5974952aca6ffad2ca30bf5fd"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t04_test.jsonl",
+          "rows": 122254,
+          "sha256": "b3e2f97fbeb730a673d76d05127922ae5c2d3f02f81c592a069c6f1ff00a6836"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t04_train.jsonl",
+          "rows": 208240,
+          "sha256": "493908d150083543f1e2de225c7fe7a20bc6863cf5c4f5bd10bdfb1fcfed81db"
+        }
+      },
+      "generator_version": "0.4.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2025-06-30",
+          "date_min": "1996-07-03",
+          "rows": 10807,
+          "sources": {
+            "nvd": 10807
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2026-12-04",
+          "date_min": "2025-07-01",
+          "rows": 122254,
+          "sources": {
+            "nvd": 122254
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2025-06-30",
+          "date_min": "1990-05-01",
+          "rows": 208240,
+          "sources": {
+            "nvd": 208240
+          },
+          "undated": 0
+        }
+      }
+    },
+    "t05": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t05_dev.jsonl",
+          "rows": 8032,
+          "sha256": "76897ecc08252466581cc9969644df2aeaa8a7ab619ddbca127ecc5a3c01e43d"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t05_test.jsonl",
+          "rows": 117406,
+          "sha256": "5d3336682f7980a9281b836ec1b2c8501e437adf481873776b78f55db6a005ab"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t05_train.jsonl",
+          "rows": 154395,
+          "sha256": "33455cd39e31274d2e529c35c4594461d6a08fabcc02c697250ff4381a5c0ede"
+        }
+      },
+      "generator_version": "0.4.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2025-06-30",
+          "date_min": "1996-07-03",
+          "rows": 8032,
+          "sources": {
+            "nvd": 8032
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2026-12-04",
+          "date_min": "2025-07-01",
+          "rows": 117406,
+          "sources": {
+            "nvd": 117406
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2025-06-30",
+          "date_min": "1990-05-01",
+          "rows": 154395,
+          "sources": {
+            "nvd": 154395
+          },
+          "undated": 0
+        }
+      }
+    },
+    "t06": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t06_dev.jsonl",
+          "rows": 418,
+          "sha256": "a148cdb094056228d989c2fe4adfdb6c10236e1cb32a3d5e9139371777f1ad89"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t06_test.jsonl",
+          "rows": 42609,
+          "sha256": "9c1ce8090be1a61c3e69855e2e8703af54ead1126907c7b2cc4a168f4b754ee9"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t06_train.jsonl",
+          "rows": 8255,
+          "sha256": "907f44fd9237134fc52c7c1bf9160bd0167b7b6076b3a669497a507e5b085610"
+        }
+      },
+      "generator_version": "0.4.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2025-06-30",
+          "date_min": "2020-06-22",
+          "rows": 418,
+          "sources": {
+            "nvd": 418
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2026-12-04",
+          "date_min": "2025-07-01",
+          "rows": 42609,
+          "sources": {
+            "nvd": 42609
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2025-06-30",
+          "date_min": "2017-05-11",
+          "rows": 8255,
+          "sources": {
+            "nvd": 8255
+          },
+          "undated": 0
+        }
+      }
+    },
+    "t07": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t07_dev.jsonl",
+          "rows": 80,
+          "sha256": "9289125d772771932ce2b9e2286bb0e6f86c7d5a0981a5995e7ac21d5143bfb7"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t07_test.jsonl",
+          "rows": 576,
+          "sha256": "7e5605e60a08dcf1432cfe7591be3bf9f001c0210db9d8a4f4a98ca7acbc7c2a"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t07_train.jsonl",
+          "rows": 1344,
+          "sha256": "4df1301880ccc8f600a9eed2b3af169ad940880114360d91b615dde4cd4cf83b"
+        }
+      },
+      "generator_version": "0.4.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2025-03-07",
+          "date_min": "2019-02-07",
+          "rows": 80,
+          "sources": {
+            "azure_sentinel": 80
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2026-11-30",
+          "date_min": "2025-07-19",
+          "rows": 576,
+          "sources": {
+            "azure_sentinel": 576
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2025-06-30",
+          "date_min": "2019-01-24",
+          "rows": 1344,
+          "sources": {
+            "azure_sentinel": 1344
+          },
+          "undated": 0
+        }
+      }
+    },
+    "t08": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t08_dev.jsonl",
+          "rows": 80,
+          "sha256": "2a2ab5b42f9a5e90cd684fb10ab4ff1554ebf45d6dd598dd4c0ead9102dce977"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t08_test.jsonl",
+          "rows": 443,
+          "sha256": "c51eb9b3b2a65b6857a04f40d984df09830fcf9af76146bcd49e5aa5f9555ea2"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t08_train.jsonl",
+          "rows": 1642,
+          "sha256": "9ab17a5bc5dc2da84af7b9e10ea7e6d62ddedbccac7e70029df923ca142c30d5"
+        }
+      },
+      "generator_version": "0.4.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2025-06-12",
+          "date_min": "2019-10-16",
+          "rows": 80,
+          "sources": {
+            "splunk_security_content": 80
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2026-12-01",
+          "date_min": "2025-07-01",
+          "rows": 443,
+          "sources": {
+            "splunk_security_content": 443
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2025-06-12",
+          "date_min": "2019-10-16",
+          "rows": 1642,
+          "sources": {
+            "splunk_security_content": 1642
+          },
+          "undated": 0
+        }
+      }
+    },
+    "t09": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t09_dev.jsonl",
+          "rows": 80,
+          "sha256": "bd2751dc8a7e86aec6ea9c94b90e70384b236dae670517d5d9cd9c42c2c6746c"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t09_test.jsonl",
+          "rows": 384,
+          "sha256": "f74f2b94e75e9761f72e267024a3b68cb8d0c025574c79aa98190ce60c4cbb0f"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t09_train.jsonl",
+          "rows": 1486,
+          "sha256": "437a31ba0bd4ccd69588374bcc2b1234435dc4c2edb071ee0a70336441a2db13"
+        }
+      },
+      "generator_version": "0.4.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2025-04-29",
+          "date_min": "2020-05-15",
+          "rows": 80,
+          "sources": {
+            "atomic_red_team": 80
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2026-11-06",
+          "date_min": "2025-07-10",
+          "rows": 384,
+          "sources": {
+            "atomic_red_team": 384
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2025-06-26",
+          "date_min": "2020-05-15",
+          "rows": 1486,
+          "sources": {
+            "atomic_red_team": 1486
+          },
+          "undated": 0
+        }
+      }
+    },
+    "t12": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t12_dev.jsonl",
+          "rows": 744,
+          "sha256": "c49263f51fc095ca2929fa04c048bb239598df3e7ef3083f48a1f16e631df429"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t12_test.jsonl",
+          "rows": 2439,
+          "sha256": "d25f2a3b4c401745d5dab2f83ac96bf1dba03af54a63173290b2f470ace15d35"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t12_train.jsonl",
+          "rows": 14349,
+          "sha256": "f23c112e447bb81d1a90968b22f385d0434133e3b134988049e7eaa1b3e6ac0c"
+        }
+      },
+      "generator_version": "0.5.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2025-06-30",
+          "date_min": "2017-05-31",
+          "rows": 744,
+          "sources": {
+            "mitre_attack_enterprise_stix": 744
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2026-10-07",
+          "date_min": "2025-07-11",
+          "rows": 2439,
+          "sources": {
+            "mitre_attack_enterprise_stix": 2439
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2025-06-30",
+          "date_min": "2017-05-31",
+          "rows": 14349,
+          "sources": {
+            "mitre_attack_enterprise_stix": 14349
+          },
+          "undated": 0
+        }
+      }
+    },
+    "t13": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t13_dev.jsonl",
+          "rows": 743,
+          "sha256": "3c5c8fc2fd7c6af0c229e4abd076d9addedb97ecdb5e0520c8f155fdd4ffa8f3"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t13_test.jsonl",
+          "rows": 2438,
+          "sha256": "32adf7f3e37003d53cf53d0595d00a36d0bec23642f0cf77053363fa107504ea"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t13_train.jsonl",
+          "rows": 14318,
+          "sha256": "908d4b73ba5d72ccc0e19030ba86374ae9de8230d981899d90471446454f3dbb"
+        }
+      },
+      "generator_version": "0.4.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2025-06-30",
+          "date_min": "2017-05-31",
+          "rows": 743,
+          "sources": {
+            "mitre_attack_enterprise_stix": 743
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2026-10-07",
+          "date_min": "2025-07-11",
+          "rows": 2438,
+          "sources": {
+            "mitre_attack_enterprise_stix": 2438
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2025-06-30",
+          "date_min": "2017-05-31",
+          "rows": 14318,
+          "sources": {
+            "mitre_attack_enterprise_stix": 14318
+          },
+          "undated": 0
+        }
+      }
+    },
+    "t14": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t14_dev.jsonl",
+          "rows": 520,
+          "sha256": "165ac1a0c21a9eba6c62773d5e9a40a495a31a84cb8e52c51d173d9adc3ac938"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t14_test.jsonl",
+          "rows": 1745,
+          "sha256": "d088a6d898a7e6536a34544c4a689f16042e60a515ff0a5cdbbff9f3c24df8cb"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t14_train.jsonl",
+          "rows": 9831,
+          "sha256": "938d01052e4617797b1c21a2d74951b1afd38b67555eacd0c2e4058cac0f3e5a"
+        }
+      },
+      "generator_version": "0.4.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2025-06-30",
+          "date_min": "2017-05-31",
+          "rows": 520,
+          "sources": {
+            "mitre_attack_enterprise_stix": 520
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2026-10-07",
+          "date_min": "2025-07-11",
+          "rows": 1745,
+          "sources": {
+            "mitre_attack_enterprise_stix": 1745
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2025-06-30",
+          "date_min": "2017-05-31",
+          "rows": 9831,
+          "sources": {
+            "mitre_attack_enterprise_stix": 9831
+          },
+          "undated": 0
+        }
+      }
+    },
+    "t15": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t15_dev.jsonl",
+          "rows": 5,
+          "sha256": "11544ce8590912f0526be7418a371a640a1da0816786f6e099789fb8c07eb1e8"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t15_test.jsonl",
+          "rows": 258,
+          "sha256": "9ab324184bc178d812888c52d1e948b25d54b11582181704b9554b8c9cde8a18"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t15_train.jsonl",
+          "rows": 425,
+          "sha256": "1b8931114226bc42f305467ae6c683cb13e599c39619d0acb760cb785f3d1246"
+        }
+      },
+      "generator_version": "0.5.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2024-08-20",
+          "date_min": "2020-03-16",
+          "rows": 5,
+          "sources": {
+            "mitre_attack_enterprise_stix": 5
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2026-11-02",
+          "date_min": "2025-07-11",
+          "rows": 258,
+          "sources": {
+            "mitre_attack_enterprise_stix": 258
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2025-06-16",
+          "date_min": "2017-05-31",
+          "rows": 425,
+          "sources": {
+            "mitre_attack_enterprise_stix": 425
+          },
+          "undated": 0
+        }
+      }
+    },
+    "t16": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t16_dev.jsonl",
+          "rows": 32,
+          "sha256": "c5b22d21744a4b5428705319fd2965b9ab6d10ce821842698ad29437942f6796"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t16_test.jsonl",
+          "rows": 39,
+          "sha256": "c15e5dcd291d501282c31ed612425278edbdd7c1f8c7f89e5f3b58eb4a98ca9a"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t16_train.jsonl",
+          "rows": 308,
+          "sha256": "12b8afe6ab5a6c4d7dfa5fb6033e8a509b37867cb4a962708099fe7e30d2d37d"
+        }
+      },
+      "generator_version": "0.2.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": null,
+          "date_min": null,
+          "rows": 32,
+          "sources": {
+            "mitre_capec": 32
+          },
+          "undated": 32
+        },
+        "test": {
+          "date_max": null,
+          "date_min": null,
+          "rows": 39,
+          "sources": {
+            "mitre_capec": 39
+          },
+          "undated": 39
+        },
+        "train": {
+          "date_max": null,
+          "date_min": null,
+          "rows": 308,
+          "sources": {
+            "mitre_capec": 308
+          },
+          "undated": 308
+        }
+      }
+    },
+    "t17": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t17_dev.jsonl",
+          "rows": 26,
+          "sha256": "b3dd1ef2b0998690c7840a5316cf1ae7076c4d47c1b48c2a1336e70ba5efd6a0"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t17_test.jsonl",
+          "rows": 31,
+          "sha256": "3388ad5f41f25bfc749bce69965b1702f91358ee27dde48e15183752c7fed068"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t17_train.jsonl",
+          "rows": 267,
+          "sha256": "e4a304f1c21e28575b33da2b7957c2756670906d1c5d7aa388f35bc3d38136c6"
+        }
+      },
+      "generator_version": "0.1.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": null,
+          "date_min": null,
+          "rows": 26,
+          "sources": {
+            "mitre_capec": 26
+          },
+          "undated": 26
+        },
+        "test": {
+          "date_max": null,
+          "date_min": null,
+          "rows": 31,
+          "sources": {
+            "mitre_capec": 31
+          },
+          "undated": 31
+        },
+        "train": {
+          "date_max": null,
+          "date_min": null,
+          "rows": 267,
+          "sources": {
+            "mitre_capec": 267
+          },
+          "undated": 267
+        }
+      }
+    },
+    "t18": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t18_dev.jsonl",
+          "rows": 26,
+          "sha256": "126870233a89ce6d5904ea2a757117f69f8522e097f3b3f60550fda4ec7ea573"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t18_test.jsonl",
+          "rows": 20,
+          "sha256": "183b698a2155bba5186795339270e74672e62606db1c1b5942587b8cfb09c9a5"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t18_train.jsonl",
+          "rows": 152,
+          "sha256": "3158815f4d47c9a3a432ff1ca62c1b8d3acbec5a0e31464976e30133b30d52c5"
+        }
+      },
+      "generator_version": "0.4.0",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2025-06-05",
+          "date_min": "2018-10-17",
+          "rows": 26,
+          "sources": {
+            "mitre_attack_enterprise_stix": 26
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2026-10-01",
+          "date_min": "2025-08-25",
+          "rows": 20,
+          "sources": {
+            "mitre_attack_enterprise_stix": 20
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2025-06-16",
+          "date_min": "2017-05-31",
+          "rows": 152,
+          "sources": {
+            "mitre_attack_enterprise_stix": 152
+          },
+          "undated": 0
+        }
+      }
+    },
+    "t19": {
+      "created_utc": "2026-12-05T13:58:17+00:00",
+      "cutoff_date": "2025-07-01",
+      "files": {
+        "dev": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t19_dev.jsonl",
+          "rows": 15,
+          "sha256": "dd4531f53003736098701a0ac4be10fabb80e536f62da35ba0bf817a57fd34c0"
+        },
+        "test": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t19_test.jsonl",
+          "rows": 53,
+          "sha256": "39ff207566f39621ce642b2e15920c24ceb76d474a4de75216f1cede8327110f"
+        },
+        "train": {
+          "path": "data/processed/stage3/2025-07-01/tasks/t19_train.jsonl",
+          "rows": 366,
+          "sha256": "4ae21199d866e4f3543f3f587e39dd973465ff5b64c18eb1f2cd59dc078d62be"
+        }
+      },
+      "generator_version": "0.1.1",
+      "git_commit": "d36a268cf71aaf484f1e8a4dd9796d2b76db9818",
+      "git_dirty": false,
+      "max_per_split": null,
+      "raw_dir": "$PROJECT_DIR/workspace/CyberCTI-stage3/data/raw",
+      "seed": 42,
+      "split_seed": 42,
+      "summary": {
+        "dev": {
+          "date_max": "2023-10-10",
+          "date_min": "2020-04-29",
+          "rows": 15,
+          "sources": {
+            "splunk_security_content": 15
+          },
+          "undated": 0
+        },
+        "test": {
+          "date_max": "2026-11-16",
+          "date_min": "2025-07-21",
+          "rows": 53,
+          "sources": {
+            "splunk_security_content": 53
+          },
+          "undated": 0
+        },
+        "train": {
+          "date_max": "2025-05-19",
+          "date_min": "2019-10-16",
+          "rows": 366,
+          "sources": {
+            "splunk_security_content": 366
+          },
+          "undated": 0
+        }
+      }
+    }
+  }
+}

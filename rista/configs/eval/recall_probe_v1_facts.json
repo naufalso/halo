@@ -1,0 +1,4549 @@
+{
+  "items": {
+    "recall_t2m_0000": {
+      "fact": "technique_mitigations:T1001.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0001": {
+      "fact": "technique_mitigations:T1001.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0002": {
+      "fact": "technique_mitigations:T1003.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0003": {
+      "fact": "technique_mitigations:T1003.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0004": {
+      "fact": "technique_mitigations:T1003.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0005": {
+      "fact": "technique_mitigations:T1003.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0006": {
+      "fact": "technique_mitigations:T1003.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0007": {
+      "fact": "technique_mitigations:T1003.007",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0008": {
+      "fact": "technique_mitigations:T1011",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0009": {
+      "fact": "technique_mitigations:T1011.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0010": {
+      "fact": "technique_mitigations:T1021.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0011": {
+      "fact": "technique_mitigations:T1021.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0012": {
+      "fact": "technique_mitigations:T1021.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0013": {
+      "fact": "technique_mitigations:T1021.007",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0014": {
+      "fact": "technique_mitigations:T1025",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0015": {
+      "fact": "technique_mitigations:T1027.009",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0016": {
+      "fact": "technique_mitigations:T1027.014",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0017": {
+      "fact": "technique_mitigations:T1027.015",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0018": {
+      "fact": "technique_mitigations:T1027.017",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0019": {
+      "fact": "technique_mitigations:T1036.007",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0020": {
+      "fact": "technique_mitigations:T1036.008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0021": {
+      "fact": "technique_mitigations:T1037",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0022": {
+      "fact": "technique_mitigations:T1037.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0023": {
+      "fact": "technique_mitigations:T1037.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0024": {
+      "fact": "technique_mitigations:T1041",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0025": {
+      "fact": "technique_mitigations:T1046",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0026": {
+      "fact": "technique_mitigations:T1047",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0027": {
+      "fact": "technique_mitigations:T1048",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0028": {
+      "fact": "technique_mitigations:T1048.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0029": {
+      "fact": "technique_mitigations:T1048.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0030": {
+      "fact": "technique_mitigations:T1052",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0031": {
+      "fact": "technique_mitigations:T1052.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0032": {
+      "fact": "technique_mitigations:T1053",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0033": {
+      "fact": "technique_mitigations:T1053.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0034": {
+      "fact": "technique_mitigations:T1053.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0035": {
+      "fact": "technique_mitigations:T1053.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0036": {
+      "fact": "technique_mitigations:T1055",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0037": {
+      "fact": "technique_mitigations:T1055.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0038": {
+      "fact": "technique_mitigations:T1055.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0039": {
+      "fact": "technique_mitigations:T1055.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0040": {
+      "fact": "technique_mitigations:T1055.011",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0041": {
+      "fact": "technique_mitigations:T1055.012",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0042": {
+      "fact": "technique_mitigations:T1055.013",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0043": {
+      "fact": "technique_mitigations:T1059",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0044": {
+      "fact": "technique_mitigations:T1059.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0045": {
+      "fact": "technique_mitigations:T1059.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0046": {
+      "fact": "technique_mitigations:T1059.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0047": {
+      "fact": "technique_mitigations:T1059.007",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0048": {
+      "fact": "technique_mitigations:T1059.008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0049": {
+      "fact": "technique_mitigations:T1059.009",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0050": {
+      "fact": "technique_mitigations:T1059.010",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0051": {
+      "fact": "technique_mitigations:T1070.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0052": {
+      "fact": "technique_mitigations:T1070.008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0053": {
+      "fact": "technique_mitigations:T1071.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0054": {
+      "fact": "technique_mitigations:T1071.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0055": {
+      "fact": "technique_mitigations:T1071.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0056": {
+      "fact": "technique_mitigations:T1071.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0057": {
+      "fact": "technique_mitigations:T1078.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0058": {
+      "fact": "technique_mitigations:T1078.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0059": {
+      "fact": "technique_mitigations:T1087.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0060": {
+      "fact": "technique_mitigations:T1087.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0061": {
+      "fact": "technique_mitigations:T1087.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0062": {
+      "fact": "technique_mitigations:T1090.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0063": {
+      "fact": "technique_mitigations:T1090.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0064": {
+      "fact": "technique_mitigations:T1091",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0065": {
+      "fact": "technique_mitigations:T1095",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0066": {
+      "fact": "technique_mitigations:T1098",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0067": {
+      "fact": "technique_mitigations:T1098.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0068": {
+      "fact": "technique_mitigations:T1102",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0069": {
+      "fact": "technique_mitigations:T1102.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0070": {
+      "fact": "technique_mitigations:T1102.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0071": {
+      "fact": "technique_mitigations:T1104",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0072": {
+      "fact": "technique_mitigations:T1105",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0073": {
+      "fact": "technique_mitigations:T1106",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0074": {
+      "fact": "technique_mitigations:T1110",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0075": {
+      "fact": "technique_mitigations:T1110.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0076": {
+      "fact": "technique_mitigations:T1110.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0077": {
+      "fact": "technique_mitigations:T1110.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0078": {
+      "fact": "technique_mitigations:T1111",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0079": {
+      "fact": "technique_mitigations:T1112",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0080": {
+      "fact": "technique_mitigations:T1114",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0081": {
+      "fact": "technique_mitigations:T1114.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0082": {
+      "fact": "technique_mitigations:T1114.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0083": {
+      "fact": "technique_mitigations:T1114.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0084": {
+      "fact": "technique_mitigations:T1127.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0085": {
+      "fact": "technique_mitigations:T1127.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0086": {
+      "fact": "technique_mitigations:T1129",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0087": {
+      "fact": "technique_mitigations:T1132.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0088": {
+      "fact": "technique_mitigations:T1133",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0089": {
+      "fact": "technique_mitigations:T1134",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0090": {
+      "fact": "technique_mitigations:T1134.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0091": {
+      "fact": "technique_mitigations:T1134.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0092": {
+      "fact": "technique_mitigations:T1134.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0093": {
+      "fact": "technique_mitigations:T1136",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0094": {
+      "fact": "technique_mitigations:T1136.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0095": {
+      "fact": "technique_mitigations:T1137",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0096": {
+      "fact": "technique_mitigations:T1137.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0097": {
+      "fact": "technique_mitigations:T1137.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0098": {
+      "fact": "technique_mitigations:T1176.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0099": {
+      "fact": "technique_mitigations:T1195",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0100": {
+      "fact": "technique_mitigations:T1195.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0101": {
+      "fact": "technique_mitigations:T1195.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0102": {
+      "fact": "technique_mitigations:T1195.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0103": {
+      "fact": "technique_mitigations:T1200",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0104": {
+      "fact": "technique_mitigations:T1201",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0105": {
+      "fact": "technique_mitigations:T1203",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0106": {
+      "fact": "technique_mitigations:T1204",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0107": {
+      "fact": "technique_mitigations:T1204.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0108": {
+      "fact": "technique_mitigations:T1204.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0109": {
+      "fact": "technique_mitigations:T1204.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0110": {
+      "fact": "technique_mitigations:T1205.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0111": {
+      "fact": "technique_mitigations:T1205.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0112": {
+      "fact": "technique_mitigations:T1211",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0113": {
+      "fact": "technique_mitigations:T1212",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0114": {
+      "fact": "technique_mitigations:T1213.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0115": {
+      "fact": "technique_mitigations:T1213.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0116": {
+      "fact": "technique_mitigations:T1213.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0117": {
+      "fact": "technique_mitigations:T1216",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0118": {
+      "fact": "technique_mitigations:T1218",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0119": {
+      "fact": "technique_mitigations:T1218.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0120": {
+      "fact": "technique_mitigations:T1218.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0121": {
+      "fact": "technique_mitigations:T1218.009",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0122": {
+      "fact": "technique_mitigations:T1218.011",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0123": {
+      "fact": "technique_mitigations:T1218.013",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0124": {
+      "fact": "technique_mitigations:T1218.015",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0125": {
+      "fact": "technique_mitigations:T1219",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0126": {
+      "fact": "technique_mitigations:T1222.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0127": {
+      "fact": "technique_mitigations:T1480",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0128": {
+      "fact": "technique_mitigations:T1480.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0129": {
+      "fact": "technique_mitigations:T1482",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0130": {
+      "fact": "technique_mitigations:T1484.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0131": {
+      "fact": "technique_mitigations:T1484.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0132": {
+      "fact": "technique_mitigations:T1485.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0133": {
+      "fact": "technique_mitigations:T1486",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0134": {
+      "fact": "technique_mitigations:T1491.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0135": {
+      "fact": "technique_mitigations:T1491.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0136": {
+      "fact": "technique_mitigations:T1499",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0137": {
+      "fact": "technique_mitigations:T1499.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0138": {
+      "fact": "technique_mitigations:T1499.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0139": {
+      "fact": "technique_mitigations:T1505.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0140": {
+      "fact": "technique_mitigations:T1505.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0141": {
+      "fact": "technique_mitigations:T1505.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0142": {
+      "fact": "technique_mitigations:T1505.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0143": {
+      "fact": "technique_mitigations:T1525",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0144": {
+      "fact": "technique_mitigations:T1537",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0145": {
+      "fact": "technique_mitigations:T1542.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0146": {
+      "fact": "technique_mitigations:T1542.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0147": {
+      "fact": "technique_mitigations:T1542.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0148": {
+      "fact": "technique_mitigations:T1543",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0149": {
+      "fact": "technique_mitigations:T1543.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0150": {
+      "fact": "technique_mitigations:T1543.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0151": {
+      "fact": "technique_mitigations:T1543.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0152": {
+      "fact": "technique_mitigations:T1546",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0153": {
+      "fact": "technique_mitigations:T1546.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0154": {
+      "fact": "technique_mitigations:T1546.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0155": {
+      "fact": "technique_mitigations:T1546.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0156": {
+      "fact": "technique_mitigations:T1546.008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0157": {
+      "fact": "technique_mitigations:T1547.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0158": {
+      "fact": "technique_mitigations:T1547.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0159": {
+      "fact": "technique_mitigations:T1547.008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0160": {
+      "fact": "technique_mitigations:T1547.013",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0161": {
+      "fact": "technique_mitigations:T1548.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0162": {
+      "fact": "technique_mitigations:T1548.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0163": {
+      "fact": "technique_mitigations:T1548.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0164": {
+      "fact": "technique_mitigations:T1550.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0165": {
+      "fact": "technique_mitigations:T1550.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0166": {
+      "fact": "technique_mitigations:T1552",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0167": {
+      "fact": "technique_mitigations:T1552.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0168": {
+      "fact": "technique_mitigations:T1552.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0169": {
+      "fact": "technique_mitigations:T1552.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0170": {
+      "fact": "technique_mitigations:T1552.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0171": {
+      "fact": "technique_mitigations:T1552.008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0172": {
+      "fact": "technique_mitigations:T1553",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0173": {
+      "fact": "technique_mitigations:T1553.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0174": {
+      "fact": "technique_mitigations:T1553.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0175": {
+      "fact": "technique_mitigations:T1554",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0176": {
+      "fact": "technique_mitigations:T1555",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0177": {
+      "fact": "technique_mitigations:T1555.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0178": {
+      "fact": "technique_mitigations:T1555.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0179": {
+      "fact": "technique_mitigations:T1555.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0180": {
+      "fact": "technique_mitigations:T1555.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0181": {
+      "fact": "technique_mitigations:T1556.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0182": {
+      "fact": "technique_mitigations:T1556.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0183": {
+      "fact": "technique_mitigations:T1556.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0184": {
+      "fact": "technique_mitigations:T1556.007",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0185": {
+      "fact": "technique_mitigations:T1557",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0186": {
+      "fact": "technique_mitigations:T1557.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0187": {
+      "fact": "technique_mitigations:T1558.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0188": {
+      "fact": "technique_mitigations:T1558.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0189": {
+      "fact": "technique_mitigations:T1558.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0190": {
+      "fact": "technique_mitigations:T1559",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0191": {
+      "fact": "technique_mitigations:T1559.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0192": {
+      "fact": "technique_mitigations:T1559.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0193": {
+      "fact": "technique_mitigations:T1559.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0194": {
+      "fact": "technique_mitigations:T1560",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0195": {
+      "fact": "technique_mitigations:T1560.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0196": {
+      "fact": "technique_mitigations:T1561",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0197": {
+      "fact": "technique_mitigations:T1561.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0198": {
+      "fact": "technique_mitigations:T1561.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0199": {
+      "fact": "technique_mitigations:T1562",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0200": {
+      "fact": "technique_mitigations:T1562.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0201": {
+      "fact": "technique_mitigations:T1562.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0202": {
+      "fact": "technique_mitigations:T1562.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0203": {
+      "fact": "technique_mitigations:T1562.007",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0204": {
+      "fact": "technique_mitigations:T1562.008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0205": {
+      "fact": "technique_mitigations:T1562.009",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0206": {
+      "fact": "technique_mitigations:T1562.010",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0207": {
+      "fact": "technique_mitigations:T1562.011",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0208": {
+      "fact": "technique_mitigations:T1563.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0209": {
+      "fact": "technique_mitigations:T1563.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0210": {
+      "fact": "technique_mitigations:T1564",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0211": {
+      "fact": "technique_mitigations:T1564.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0212": {
+      "fact": "technique_mitigations:T1564.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0213": {
+      "fact": "technique_mitigations:T1564.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0214": {
+      "fact": "technique_mitigations:T1564.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0215": {
+      "fact": "technique_mitigations:T1564.014",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0216": {
+      "fact": "technique_mitigations:T1566",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0217": {
+      "fact": "technique_mitigations:T1566.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0218": {
+      "fact": "technique_mitigations:T1566.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0219": {
+      "fact": "technique_mitigations:T1566.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0220": {
+      "fact": "technique_mitigations:T1567.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0221": {
+      "fact": "technique_mitigations:T1567.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0222": {
+      "fact": "technique_mitigations:T1569",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0223": {
+      "fact": "technique_mitigations:T1569.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0224": {
+      "fact": "technique_mitigations:T1569.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0225": {
+      "fact": "technique_mitigations:T1570",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0226": {
+      "fact": "technique_mitigations:T1572",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0227": {
+      "fact": "technique_mitigations:T1573",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0228": {
+      "fact": "technique_mitigations:T1574",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0229": {
+      "fact": "technique_mitigations:T1574.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0230": {
+      "fact": "technique_mitigations:T1574.007",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0231": {
+      "fact": "technique_mitigations:T1574.008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0232": {
+      "fact": "technique_mitigations:T1574.009",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0233": {
+      "fact": "technique_mitigations:T1574.013",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0234": {
+      "fact": "technique_mitigations:T1578.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0235": {
+      "fact": "technique_mitigations:T1580",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0236": {
+      "fact": "technique_mitigations:T1583.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0237": {
+      "fact": "technique_mitigations:T1583.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0238": {
+      "fact": "technique_mitigations:T1583.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0239": {
+      "fact": "technique_mitigations:T1583.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0240": {
+      "fact": "technique_mitigations:T1583.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0241": {
+      "fact": "technique_mitigations:T1583.008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0242": {
+      "fact": "technique_mitigations:T1584",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0243": {
+      "fact": "technique_mitigations:T1584.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0244": {
+      "fact": "technique_mitigations:T1584.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0245": {
+      "fact": "technique_mitigations:T1584.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0246": {
+      "fact": "technique_mitigations:T1584.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0247": {
+      "fact": "technique_mitigations:T1585.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0248": {
+      "fact": "technique_mitigations:T1585.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0249": {
+      "fact": "technique_mitigations:T1586.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0250": {
+      "fact": "technique_mitigations:T1587.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0251": {
+      "fact": "technique_mitigations:T1587.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0252": {
+      "fact": "technique_mitigations:T1587.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0253": {
+      "fact": "technique_mitigations:T1587.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0254": {
+      "fact": "technique_mitigations:T1588",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0255": {
+      "fact": "technique_mitigations:T1588.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0256": {
+      "fact": "technique_mitigations:T1588.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0257": {
+      "fact": "technique_mitigations:T1589",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0258": {
+      "fact": "technique_mitigations:T1589.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0259": {
+      "fact": "technique_mitigations:T1589.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0260": {
+      "fact": "technique_mitigations:T1590.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0261": {
+      "fact": "technique_mitigations:T1590.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0262": {
+      "fact": "technique_mitigations:T1590.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0263": {
+      "fact": "technique_mitigations:T1590.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0264": {
+      "fact": "technique_mitigations:T1590.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0265": {
+      "fact": "technique_mitigations:T1591.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0266": {
+      "fact": "technique_mitigations:T1591.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0267": {
+      "fact": "technique_mitigations:T1591.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0268": {
+      "fact": "technique_mitigations:T1592",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0269": {
+      "fact": "technique_mitigations:T1592.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0270": {
+      "fact": "technique_mitigations:T1593.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0271": {
+      "fact": "technique_mitigations:T1593.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0272": {
+      "fact": "technique_mitigations:T1594",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0273": {
+      "fact": "technique_mitigations:T1595",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0274": {
+      "fact": "technique_mitigations:T1596",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0275": {
+      "fact": "technique_mitigations:T1596.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0276": {
+      "fact": "technique_mitigations:T1596.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0277": {
+      "fact": "technique_mitigations:T1596.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0278": {
+      "fact": "technique_mitigations:T1597",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0279": {
+      "fact": "technique_mitigations:T1597.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0280": {
+      "fact": "technique_mitigations:T1597.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0281": {
+      "fact": "technique_mitigations:T1598.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0282": {
+      "fact": "technique_mitigations:T1598.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0283": {
+      "fact": "technique_mitigations:T1601",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0284": {
+      "fact": "technique_mitigations:T1606.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0285": {
+      "fact": "technique_mitigations:T1606.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0286": {
+      "fact": "technique_mitigations:T1608",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0287": {
+      "fact": "technique_mitigations:T1608.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0288": {
+      "fact": "technique_mitigations:T1608.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0289": {
+      "fact": "technique_mitigations:T1609",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0290": {
+      "fact": "technique_mitigations:T1619",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0291": {
+      "fact": "technique_mitigations:T1621",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0292": {
+      "fact": "technique_mitigations:T1647",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0293": {
+      "fact": "technique_mitigations:T1650",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0294": {
+      "fact": "technique_mitigations:T1653",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0295": {
+      "fact": "technique_mitigations:T1657",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0296": {
+      "fact": "technique_mitigations:T1659",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0297": {
+      "fact": "technique_mitigations:T1666",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0298": {
+      "fact": "technique_mitigations:T1672",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2m_0299": {
+      "fact": "technique_mitigations:T1674",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0000": {
+      "fact": "mitigation_techniques:M1013",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0001": {
+      "fact": "mitigation_techniques:M1013",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0002": {
+      "fact": "mitigation_techniques:M1013",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0003": {
+      "fact": "mitigation_techniques:M1013",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0004": {
+      "fact": "mitigation_techniques:M1013",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0005": {
+      "fact": "mitigation_techniques:M1013",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0006": {
+      "fact": "mitigation_techniques:M1015",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0007": {
+      "fact": "mitigation_techniques:M1015",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0008": {
+      "fact": "mitigation_techniques:M1015",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0009": {
+      "fact": "mitigation_techniques:M1015",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0010": {
+      "fact": "mitigation_techniques:M1015",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0011": {
+      "fact": "mitigation_techniques:M1015",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0012": {
+      "fact": "mitigation_techniques:M1017",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0013": {
+      "fact": "mitigation_techniques:M1017",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0014": {
+      "fact": "mitigation_techniques:M1017",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0015": {
+      "fact": "mitigation_techniques:M1017",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0016": {
+      "fact": "mitigation_techniques:M1017",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0017": {
+      "fact": "mitigation_techniques:M1017",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0018": {
+      "fact": "mitigation_techniques:M1017",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0019": {
+      "fact": "mitigation_techniques:M1018",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0020": {
+      "fact": "mitigation_techniques:M1018",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0021": {
+      "fact": "mitigation_techniques:M1018",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0022": {
+      "fact": "mitigation_techniques:M1018",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0023": {
+      "fact": "mitigation_techniques:M1018",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0024": {
+      "fact": "mitigation_techniques:M1019",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0025": {
+      "fact": "mitigation_techniques:M1019",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0026": {
+      "fact": "mitigation_techniques:M1019",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0027": {
+      "fact": "mitigation_techniques:M1019",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0028": {
+      "fact": "mitigation_techniques:M1021",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0029": {
+      "fact": "mitigation_techniques:M1021",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0030": {
+      "fact": "mitigation_techniques:M1021",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0031": {
+      "fact": "mitigation_techniques:M1022",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0032": {
+      "fact": "mitigation_techniques:M1024",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0033": {
+      "fact": "mitigation_techniques:M1024",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0034": {
+      "fact": "mitigation_techniques:M1024",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0035": {
+      "fact": "mitigation_techniques:M1025",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0036": {
+      "fact": "mitigation_techniques:M1025",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0037": {
+      "fact": "mitigation_techniques:M1025",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0038": {
+      "fact": "mitigation_techniques:M1026",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0039": {
+      "fact": "mitigation_techniques:M1027",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0040": {
+      "fact": "mitigation_techniques:M1027",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0041": {
+      "fact": "mitigation_techniques:M1027",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0042": {
+      "fact": "mitigation_techniques:M1027",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0043": {
+      "fact": "mitigation_techniques:M1027",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0044": {
+      "fact": "mitigation_techniques:M1027",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0045": {
+      "fact": "mitigation_techniques:M1028",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0046": {
+      "fact": "mitigation_techniques:M1028",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0047": {
+      "fact": "mitigation_techniques:M1028",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0048": {
+      "fact": "mitigation_techniques:M1028",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0049": {
+      "fact": "mitigation_techniques:M1028",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0050": {
+      "fact": "mitigation_techniques:M1029",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0051": {
+      "fact": "mitigation_techniques:M1029",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0052": {
+      "fact": "mitigation_techniques:M1029",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0053": {
+      "fact": "mitigation_techniques:M1030",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0054": {
+      "fact": "mitigation_techniques:M1030",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0055": {
+      "fact": "mitigation_techniques:M1030",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0056": {
+      "fact": "mitigation_techniques:M1030",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0057": {
+      "fact": "mitigation_techniques:M1030",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0058": {
+      "fact": "mitigation_techniques:M1030",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0059": {
+      "fact": "mitigation_techniques:M1030",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0060": {
+      "fact": "mitigation_techniques:M1031",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0061": {
+      "fact": "mitigation_techniques:M1031",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0062": {
+      "fact": "mitigation_techniques:M1031",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0063": {
+      "fact": "mitigation_techniques:M1031",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0064": {
+      "fact": "mitigation_techniques:M1031",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0065": {
+      "fact": "mitigation_techniques:M1031",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0066": {
+      "fact": "mitigation_techniques:M1032",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0067": {
+      "fact": "mitigation_techniques:M1032",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0068": {
+      "fact": "mitigation_techniques:M1032",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0069": {
+      "fact": "mitigation_techniques:M1032",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0070": {
+      "fact": "mitigation_techniques:M1032",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0071": {
+      "fact": "mitigation_techniques:M1032",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0072": {
+      "fact": "mitigation_techniques:M1032",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0073": {
+      "fact": "mitigation_techniques:M1033",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0074": {
+      "fact": "mitigation_techniques:M1033",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0075": {
+      "fact": "mitigation_techniques:M1033",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0076": {
+      "fact": "mitigation_techniques:M1033",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0077": {
+      "fact": "mitigation_techniques:M1033",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0078": {
+      "fact": "mitigation_techniques:M1033",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0079": {
+      "fact": "mitigation_techniques:M1034",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0080": {
+      "fact": "mitigation_techniques:M1034",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0081": {
+      "fact": "mitigation_techniques:M1034",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0082": {
+      "fact": "mitigation_techniques:M1034",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0083": {
+      "fact": "mitigation_techniques:M1035",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0084": {
+      "fact": "mitigation_techniques:M1035",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0085": {
+      "fact": "mitigation_techniques:M1035",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0086": {
+      "fact": "mitigation_techniques:M1035",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0087": {
+      "fact": "mitigation_techniques:M1036",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0088": {
+      "fact": "mitigation_techniques:M1036",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0089": {
+      "fact": "mitigation_techniques:M1037",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0090": {
+      "fact": "mitigation_techniques:M1037",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0091": {
+      "fact": "mitigation_techniques:M1037",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0092": {
+      "fact": "mitigation_techniques:M1037",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0093": {
+      "fact": "mitigation_techniques:M1037",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0094": {
+      "fact": "mitigation_techniques:M1037",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0095": {
+      "fact": "mitigation_techniques:M1037",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0096": {
+      "fact": "mitigation_techniques:M1038",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0097": {
+      "fact": "mitigation_techniques:M1039",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0098": {
+      "fact": "mitigation_techniques:M1040",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0099": {
+      "fact": "mitigation_techniques:M1040",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0100": {
+      "fact": "mitigation_techniques:M1040",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0101": {
+      "fact": "mitigation_techniques:M1040",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0102": {
+      "fact": "mitigation_techniques:M1040",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0103": {
+      "fact": "mitigation_techniques:M1041",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0104": {
+      "fact": "mitigation_techniques:M1041",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0105": {
+      "fact": "mitigation_techniques:M1041",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0106": {
+      "fact": "mitigation_techniques:M1041",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0107": {
+      "fact": "mitigation_techniques:M1041",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0108": {
+      "fact": "mitigation_techniques:M1042",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0109": {
+      "fact": "mitigation_techniques:M1042",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0110": {
+      "fact": "mitigation_techniques:M1042",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0111": {
+      "fact": "mitigation_techniques:M1042",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_m2t_0112": {
+      "fact": "mitigation_techniques:M1044",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0113": {
+      "fact": "mitigation_techniques:M1044",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0114": {
+      "fact": "mitigation_techniques:M1045",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0115": {
+      "fact": "mitigation_techniques:M1045",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0116": {
+      "fact": "mitigation_techniques:M1046",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0117": {
+      "fact": "mitigation_techniques:M1047",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0118": {
+      "fact": "mitigation_techniques:M1047",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0119": {
+      "fact": "mitigation_techniques:M1047",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0120": {
+      "fact": "mitigation_techniques:M1047",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0121": {
+      "fact": "mitigation_techniques:M1048",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0122": {
+      "fact": "mitigation_techniques:M1048",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0123": {
+      "fact": "mitigation_techniques:M1048",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0124": {
+      "fact": "mitigation_techniques:M1048",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0125": {
+      "fact": "mitigation_techniques:M1049",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0126": {
+      "fact": "mitigation_techniques:M1049",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0127": {
+      "fact": "mitigation_techniques:M1049",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0128": {
+      "fact": "mitigation_techniques:M1050",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0129": {
+      "fact": "mitigation_techniques:M1050",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0130": {
+      "fact": "mitigation_techniques:M1050",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0131": {
+      "fact": "mitigation_techniques:M1051",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0132": {
+      "fact": "mitigation_techniques:M1051",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0133": {
+      "fact": "mitigation_techniques:M1051",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0134": {
+      "fact": "mitigation_techniques:M1051",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0135": {
+      "fact": "mitigation_techniques:M1051",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0136": {
+      "fact": "mitigation_techniques:M1052",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0137": {
+      "fact": "mitigation_techniques:M1052",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0138": {
+      "fact": "mitigation_techniques:M1052",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0139": {
+      "fact": "mitigation_techniques:M1052",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0140": {
+      "fact": "mitigation_techniques:M1053",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0141": {
+      "fact": "mitigation_techniques:M1054",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0142": {
+      "fact": "mitigation_techniques:M1054",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0143": {
+      "fact": "mitigation_techniques:M1054",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0144": {
+      "fact": "mitigation_techniques:M1054",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0145": {
+      "fact": "mitigation_techniques:M1054",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0146": {
+      "fact": "mitigation_techniques:M1055",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0147": {
+      "fact": "mitigation_techniques:M1057",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0148": {
+      "fact": "mitigation_techniques:M1057",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_m2t_0149": {
+      "fact": "mitigation_techniques:M1060",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0000": {
+      "fact": "technique_tactics:T1003.001",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0001": {
+      "fact": "technique_tactics:T1003.002",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0002": {
+      "fact": "technique_tactics:T1008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0003": {
+      "fact": "technique_tactics:T1011.001",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0004": {
+      "fact": "technique_tactics:T1016.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0005": {
+      "fact": "technique_tactics:T1021.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0006": {
+      "fact": "technique_tactics:T1027.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0007": {
+      "fact": "technique_tactics:T1027.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0008": {
+      "fact": "technique_tactics:T1027.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0009": {
+      "fact": "technique_tactics:T1027.007",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0010": {
+      "fact": "technique_tactics:T1027.009",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0011": {
+      "fact": "technique_tactics:T1027.013",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0012": {
+      "fact": "technique_tactics:T1027.015",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0013": {
+      "fact": "technique_tactics:T1027.016",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0014": {
+      "fact": "technique_tactics:T1030",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0015": {
+      "fact": "technique_tactics:T1036",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0016": {
+      "fact": "technique_tactics:T1036.006",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0017": {
+      "fact": "technique_tactics:T1036.007",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0018": {
+      "fact": "technique_tactics:T1036.009",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0019": {
+      "fact": "technique_tactics:T1040",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0020": {
+      "fact": "technique_tactics:T1048.001",
+      "kept": false,
+      "mix_rows": 0,
+      "decontam_dropped_rows": 8
+    },
+    "recall_name2id_0021": {
+      "fact": "technique_tactics:T1052.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0022": {
+      "fact": "technique_tactics:T1055.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0023": {
+      "fact": "technique_tactics:T1055.009",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0024": {
+      "fact": "technique_tactics:T1055.014",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0025": {
+      "fact": "technique_tactics:T1056.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0026": {
+      "fact": "technique_tactics:T1056.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0027": {
+      "fact": "technique_tactics:T1059.001",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0028": {
+      "fact": "technique_tactics:T1059.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0029": {
+      "fact": "technique_tactics:T1059.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0030": {
+      "fact": "technique_tactics:T1070.002",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0031": {
+      "fact": "technique_tactics:T1070.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0032": {
+      "fact": "technique_tactics:T1070.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0033": {
+      "fact": "technique_tactics:T1070.008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0034": {
+      "fact": "technique_tactics:T1070.009",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0035": {
+      "fact": "technique_tactics:T1070.010",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0036": {
+      "fact": "technique_tactics:T1071",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0037": {
+      "fact": "technique_tactics:T1071.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0038": {
+      "fact": "technique_tactics:T1074",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0039": {
+      "fact": "technique_tactics:T1078.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0040": {
+      "fact": "technique_tactics:T1087.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0041": {
+      "fact": "technique_tactics:T1098.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0042": {
+      "fact": "technique_tactics:T1102.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0043": {
+      "fact": "technique_tactics:T1104",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0044": {
+      "fact": "technique_tactics:T1110.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0045": {
+      "fact": "technique_tactics:T1112",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0046": {
+      "fact": "technique_tactics:T1123",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0047": {
+      "fact": "technique_tactics:T1127.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0048": {
+      "fact": "technique_tactics:T1134.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0049": {
+      "fact": "technique_tactics:T1137.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0050": {
+      "fact": "technique_tactics:T1137.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0051": {
+      "fact": "technique_tactics:T1140",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0052": {
+      "fact": "technique_tactics:T1176",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0053": {
+      "fact": "technique_tactics:T1176.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0054": {
+      "fact": "technique_tactics:T1187",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0055": {
+      "fact": "technique_tactics:T1195.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0056": {
+      "fact": "technique_tactics:T1200",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0057": {
+      "fact": "technique_tactics:T1203",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0058": {
+      "fact": "technique_tactics:T1204.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0059": {
+      "fact": "technique_tactics:T1205.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0060": {
+      "fact": "technique_tactics:T1205.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0061": {
+      "fact": "technique_tactics:T1213.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0062": {
+      "fact": "technique_tactics:T1218.003",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0063": {
+      "fact": "technique_tactics:T1218.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0064": {
+      "fact": "technique_tactics:T1219",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0065": {
+      "fact": "technique_tactics:T1219.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0066": {
+      "fact": "technique_tactics:T1222.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0067": {
+      "fact": "technique_tactics:T1480.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0068": {
+      "fact": "technique_tactics:T1485.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0069": {
+      "fact": "technique_tactics:T1490",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0070": {
+      "fact": "technique_tactics:T1497.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0071": {
+      "fact": "technique_tactics:T1497.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0072": {
+      "fact": "technique_tactics:T1505.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0073": {
+      "fact": "technique_tactics:T1505.006",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0074": {
+      "fact": "technique_tactics:T1518",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0075": {
+      "fact": "technique_tactics:T1529",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0076": {
+      "fact": "technique_tactics:T1542.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0077": {
+      "fact": "technique_tactics:T1542.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0078": {
+      "fact": "technique_tactics:T1543.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0079": {
+      "fact": "technique_tactics:T1546.007",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0080": {
+      "fact": "technique_tactics:T1546.010",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0081": {
+      "fact": "technique_tactics:T1546.012",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0082": {
+      "fact": "technique_tactics:T1546.013",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0083": {
+      "fact": "technique_tactics:T1546.014",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0084": {
+      "fact": "technique_tactics:T1547",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0085": {
+      "fact": "technique_tactics:T1547.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0086": {
+      "fact": "technique_tactics:T1547.010",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0087": {
+      "fact": "technique_tactics:T1547.012",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0088": {
+      "fact": "technique_tactics:T1548.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0089": {
+      "fact": "technique_tactics:T1550",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0090": {
+      "fact": "technique_tactics:T1550.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0091": {
+      "fact": "technique_tactics:T1552.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0092": {
+      "fact": "technique_tactics:T1552.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0093": {
+      "fact": "technique_tactics:T1553",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0094": {
+      "fact": "technique_tactics:T1553.003",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0095": {
+      "fact": "technique_tactics:T1555.002",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0096": {
+      "fact": "technique_tactics:T1555.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0097": {
+      "fact": "technique_tactics:T1556.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0098": {
+      "fact": "technique_tactics:T1556.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0099": {
+      "fact": "technique_tactics:T1558.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0100": {
+      "fact": "technique_tactics:T1558.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0101": {
+      "fact": "technique_tactics:T1559.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0102": {
+      "fact": "technique_tactics:T1560",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0103": {
+      "fact": "technique_tactics:T1564.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0104": {
+      "fact": "technique_tactics:T1564.014",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0105": {
+      "fact": "technique_tactics:T1565.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0106": {
+      "fact": "technique_tactics:T1566.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0107": {
+      "fact": "technique_tactics:T1566.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0108": {
+      "fact": "technique_tactics:T1567.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0109": {
+      "fact": "technique_tactics:T1567.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0110": {
+      "fact": "technique_tactics:T1569.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0111": {
+      "fact": "technique_tactics:T1573",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0112": {
+      "fact": "technique_tactics:T1573.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0113": {
+      "fact": "technique_tactics:T1574.007",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0114": {
+      "fact": "technique_tactics:T1574.010",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0115": {
+      "fact": "technique_tactics:T1578",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0116": {
+      "fact": "technique_tactics:T1578.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0117": {
+      "fact": "technique_tactics:T1578.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0118": {
+      "fact": "technique_tactics:T1580",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0119": {
+      "fact": "technique_tactics:T1583",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0120": {
+      "fact": "technique_tactics:T1583.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0121": {
+      "fact": "technique_tactics:T1583.007",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0122": {
+      "fact": "technique_tactics:T1584.004",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0123": {
+      "fact": "technique_tactics:T1584.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0124": {
+      "fact": "technique_tactics:T1586",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0125": {
+      "fact": "technique_tactics:T1588",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0126": {
+      "fact": "technique_tactics:T1588.001",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0127": {
+      "fact": "technique_tactics:T1588.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0128": {
+      "fact": "technique_tactics:T1589.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0129": {
+      "fact": "technique_tactics:T1590.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0130": {
+      "fact": "technique_tactics:T1590.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0131": {
+      "fact": "technique_tactics:T1591.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0132": {
+      "fact": "technique_tactics:T1592.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0133": {
+      "fact": "technique_tactics:T1593.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0134": {
+      "fact": "technique_tactics:T1596.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0135": {
+      "fact": "technique_tactics:T1597",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0136": {
+      "fact": "technique_tactics:T1599",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0137": {
+      "fact": "technique_tactics:T1600.002",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0138": {
+      "fact": "technique_tactics:T1606",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0139": {
+      "fact": "technique_tactics:T1608.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0140": {
+      "fact": "technique_tactics:T1608.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0141": {
+      "fact": "technique_tactics:T1608.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0142": {
+      "fact": "technique_tactics:T1610",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0143": {
+      "fact": "technique_tactics:T1611",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0144": {
+      "fact": "technique_tactics:T1614",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0145": {
+      "fact": "technique_tactics:T1649",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0146": {
+      "fact": "technique_tactics:T1651",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0147": {
+      "fact": "technique_tactics:T1652",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0148": {
+      "fact": "technique_tactics:T1654",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_name2id_0149": {
+      "fact": "technique_tactics:T1672",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0000": {
+      "fact": "technique_tactics:T1001.003",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0001": {
+      "fact": "technique_tactics:T1003.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0002": {
+      "fact": "technique_tactics:T1003.007",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0003": {
+      "fact": "technique_tactics:T1006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0004": {
+      "fact": "technique_tactics:T1007",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0005": {
+      "fact": "technique_tactics:T1010",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0006": {
+      "fact": "technique_tactics:T1014",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0007": {
+      "fact": "technique_tactics:T1018",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0008": {
+      "fact": "technique_tactics:T1021.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0009": {
+      "fact": "technique_tactics:T1027.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0010": {
+      "fact": "technique_tactics:T1027.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0011": {
+      "fact": "technique_tactics:T1027.015",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0012": {
+      "fact": "technique_tactics:T1036.007",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0013": {
+      "fact": "technique_tactics:T1046",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0014": {
+      "fact": "technique_tactics:T1053.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0015": {
+      "fact": "technique_tactics:T1055.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0016": {
+      "fact": "technique_tactics:T1055.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0017": {
+      "fact": "technique_tactics:T1055.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0018": {
+      "fact": "technique_tactics:T1059.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0019": {
+      "fact": "technique_tactics:T1059.009",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0020": {
+      "fact": "technique_tactics:T1069",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0021": {
+      "fact": "technique_tactics:T1069.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0022": {
+      "fact": "technique_tactics:T1070.009",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0023": {
+      "fact": "technique_tactics:T1071.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0024": {
+      "fact": "technique_tactics:T1072",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0025": {
+      "fact": "technique_tactics:T1078.004",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0026": {
+      "fact": "technique_tactics:T1082",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0027": {
+      "fact": "technique_tactics:T1087.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0028": {
+      "fact": "technique_tactics:T1087.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0029": {
+      "fact": "technique_tactics:T1095",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0030": {
+      "fact": "technique_tactics:T1098.002",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0031": {
+      "fact": "technique_tactics:T1098.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0032": {
+      "fact": "technique_tactics:T1105",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0033": {
+      "fact": "technique_tactics:T1110.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0034": {
+      "fact": "technique_tactics:T1114.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0035": {
+      "fact": "technique_tactics:T1115",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0036": {
+      "fact": "technique_tactics:T1120",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0037": {
+      "fact": "technique_tactics:T1127",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0038": {
+      "fact": "technique_tactics:T1133",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0039": {
+      "fact": "technique_tactics:T1134",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0040": {
+      "fact": "technique_tactics:T1134.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0041": {
+      "fact": "technique_tactics:T1136",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0042": {
+      "fact": "technique_tactics:T1136.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0043": {
+      "fact": "technique_tactics:T1136.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0044": {
+      "fact": "technique_tactics:T1137.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0045": {
+      "fact": "technique_tactics:T1137.004",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0046": {
+      "fact": "technique_tactics:T1195.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0047": {
+      "fact": "technique_tactics:T1197",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0048": {
+      "fact": "technique_tactics:T1202",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0049": {
+      "fact": "technique_tactics:T1205",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0050": {
+      "fact": "technique_tactics:T1205.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0051": {
+      "fact": "technique_tactics:T1210",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0052": {
+      "fact": "technique_tactics:T1211",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0053": {
+      "fact": "technique_tactics:T1213.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0054": {
+      "fact": "technique_tactics:T1216",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0055": {
+      "fact": "technique_tactics:T1216.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0056": {
+      "fact": "technique_tactics:T1218.009",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0057": {
+      "fact": "technique_tactics:T1218.014",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0058": {
+      "fact": "technique_tactics:T1221",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0059": {
+      "fact": "technique_tactics:T1222",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0060": {
+      "fact": "technique_tactics:T1222.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0061": {
+      "fact": "technique_tactics:T1496.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0062": {
+      "fact": "technique_tactics:T1496.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0063": {
+      "fact": "technique_tactics:T1497.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0064": {
+      "fact": "technique_tactics:T1498.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0065": {
+      "fact": "technique_tactics:T1499.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0066": {
+      "fact": "technique_tactics:T1499.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0067": {
+      "fact": "technique_tactics:T1528",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0068": {
+      "fact": "technique_tactics:T1531",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0069": {
+      "fact": "technique_tactics:T1537",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0070": {
+      "fact": "technique_tactics:T1542",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0071": {
+      "fact": "technique_tactics:T1543.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0072": {
+      "fact": "technique_tactics:T1543.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0073": {
+      "fact": "technique_tactics:T1546.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0074": {
+      "fact": "technique_tactics:T1546.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0075": {
+      "fact": "technique_tactics:T1546.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0076": {
+      "fact": "technique_tactics:T1546.011",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0077": {
+      "fact": "technique_tactics:T1546.015",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0078": {
+      "fact": "technique_tactics:T1546.017",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0079": {
+      "fact": "technique_tactics:T1547.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0080": {
+      "fact": "technique_tactics:T1547.012",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0081": {
+      "fact": "technique_tactics:T1547.015",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0082": {
+      "fact": "technique_tactics:T1548",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0083": {
+      "fact": "technique_tactics:T1548.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0084": {
+      "fact": "technique_tactics:T1550.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0085": {
+      "fact": "technique_tactics:T1550.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0086": {
+      "fact": "technique_tactics:T1550.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0087": {
+      "fact": "technique_tactics:T1552.008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0088": {
+      "fact": "technique_tactics:T1555",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0089": {
+      "fact": "technique_tactics:T1555.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0090": {
+      "fact": "technique_tactics:T1556.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0091": {
+      "fact": "technique_tactics:T1556.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0092": {
+      "fact": "technique_tactics:T1557.002",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0093": {
+      "fact": "technique_tactics:T1558.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0094": {
+      "fact": "technique_tactics:T1558.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0095": {
+      "fact": "technique_tactics:T1558.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0096": {
+      "fact": "technique_tactics:T1558.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0097": {
+      "fact": "technique_tactics:T1559",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0098": {
+      "fact": "technique_tactics:T1560.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0099": {
+      "fact": "technique_tactics:T1562.008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0100": {
+      "fact": "technique_tactics:T1562.012",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0101": {
+      "fact": "technique_tactics:T1564.008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0102": {
+      "fact": "technique_tactics:T1564.014",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0103": {
+      "fact": "technique_tactics:T1566",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0104": {
+      "fact": "technique_tactics:T1566.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0105": {
+      "fact": "technique_tactics:T1567.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0106": {
+      "fact": "technique_tactics:T1567.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0107": {
+      "fact": "technique_tactics:T1569",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0108": {
+      "fact": "technique_tactics:T1569.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0109": {
+      "fact": "technique_tactics:T1573.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0110": {
+      "fact": "technique_tactics:T1574.005",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0111": {
+      "fact": "technique_tactics:T1574.011",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0112": {
+      "fact": "technique_tactics:T1574.012",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0113": {
+      "fact": "technique_tactics:T1574.013",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0114": {
+      "fact": "technique_tactics:T1578",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0115": {
+      "fact": "technique_tactics:T1578.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0116": {
+      "fact": "technique_tactics:T1580",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0117": {
+      "fact": "technique_tactics:T1583",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0118": {
+      "fact": "technique_tactics:T1583.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0119": {
+      "fact": "technique_tactics:T1583.008",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0120": {
+      "fact": "technique_tactics:T1584.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0121": {
+      "fact": "technique_tactics:T1584.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0122": {
+      "fact": "technique_tactics:T1586.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0123": {
+      "fact": "technique_tactics:T1587",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0124": {
+      "fact": "technique_tactics:T1587.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0125": {
+      "fact": "technique_tactics:T1588.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0126": {
+      "fact": "technique_tactics:T1588.007",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0127": {
+      "fact": "technique_tactics:T1590.006",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0128": {
+      "fact": "technique_tactics:T1591",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0129": {
+      "fact": "technique_tactics:T1594",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0130": {
+      "fact": "technique_tactics:T1596.004",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0131": {
+      "fact": "technique_tactics:T1596.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0132": {
+      "fact": "technique_tactics:T1597",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0133": {
+      "fact": "technique_tactics:T1598",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0134": {
+      "fact": "technique_tactics:T1598.003",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0135": {
+      "fact": "technique_tactics:T1599.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0136": {
+      "fact": "technique_tactics:T1600.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0137": {
+      "fact": "technique_tactics:T1600.002",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0138": {
+      "fact": "technique_tactics:T1601.002",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0139": {
+      "fact": "technique_tactics:T1602.001",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0140": {
+      "fact": "technique_tactics:T1608",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0141": {
+      "fact": "technique_tactics:T1608.005",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0142": {
+      "fact": "technique_tactics:T1613",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0143": {
+      "fact": "technique_tactics:T1615",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0144": {
+      "fact": "technique_tactics:T1622",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0145": {
+      "fact": "technique_tactics:T1647",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0146": {
+      "fact": "technique_tactics:T1653",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0147": {
+      "fact": "technique_tactics:T1665",
+      "kept": true,
+      "mix_rows": 7,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0148": {
+      "fact": "technique_tactics:T1668",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    },
+    "recall_t2tac_0149": {
+      "fact": "technique_tactics:T1675",
+      "kept": true,
+      "mix_rows": 8,
+      "decontam_dropped_rows": 0
+    }
+  },
+  "by_kind": {
+    "recall_t2m": {
+      "kept": 300,
+      "dropped": 0
+    },
+    "recall_m2t": {
+      "kept": 126,
+      "dropped": 24
+    },
+    "recall_name2id": {
+      "kept": 149,
+      "dropped": 1
+    },
+    "recall_t2tac": {
+      "kept": 150,
+      "dropped": 0
+    }
+  },
+  "dropped_facts": [
+    "mitigation_techniques:M1030",
+    "mitigation_techniques:M1031",
+    "mitigation_techniques:M1037",
+    "mitigation_techniques:M1042",
+    "technique_tactics:T1048.001"
+  ],
+  "checks": {
+    "knowledge_user_messages": 22205,
+    "probe_prompts_equal_to_a_knowledge_request": 0,
+    "knowledge_requests_containing_probe_lead": {
+      "Technique:": 0,
+      "Mitigation:": 0,
+      "Tactic:": 0,
+      "Technique name:": 0,
+      "Reply format:": 0
+    },
+    "gold_mismatches": [],
+    "items_with_fact_rows_to_check": 725
+  },
+  "sources": {
+    "items_sha256": "94c1f08ccf5fb83f286ee515d6bcd217917634080468423201e66be8330eaee8",
+    "mix": "$PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/knowledge_v1/mix/midtrain-00000.jsonl",
+    "mix_sha256": "623db04f246e186a4997e51f05127954709a36b14c8aed924ea2d7c7bf106636",
+    "knowledge_dir": "$PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/knowledge_v1/knowledge",
+    "git_commit": "1c2a7386437ff1029630c4d174560e62506f31fb"
+  }
+}

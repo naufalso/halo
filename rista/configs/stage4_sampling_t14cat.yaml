@@ -1,0 +1,21 @@
+# Stage 4 t14 mitigation-catalog sampling run (SFT v2, worker V, Dec 6). The user approved
+# "resampling with mitigation list" on Dec 6. Read by scripts/stage4_select_catalog_run.py;
+# sampled with scripts/slurm/stage4_sample_gemma.sbatch at the r2 settings (4 replies).
+# The block lists every active ATT&CK Enterprise mitigation created before the cutoff, the same
+# for every item; SFT rows keep the original prompt (configs/stage4_sft_v2.yaml).
+
+cutoff: "2025-07-01"
+seed: 45
+task: t14
+data_dir: $PROJECT_DIR/workspace/CyberCTI/data/processed/stage3/2025-07-01
+manifest: data/manifests/datasets.yaml
+attack_stix: $PROJECT_DIR/workspace/CyberCTI/data/raw/catalogs/attack/enterprise-attack.json
+rl_candidates: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/rl/v1/rl_candidates.jsonl
+# Prior runs on the original prompt, used only to put never-solved items first.
+prior_runs:
+  - $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r1
+  - $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sampling/r2
+set_min_recall: 0.5
+t18_min_precision: 0.9
+shards: 4
+block_header: "Reference: MITRE ATT&CK Enterprise mitigations (ID: name)."

@@ -1,0 +1,35 @@
+# Stage 5 throughput: full SFT at EP=4 on 4 H200s, 1,000 Stage 4 r1 traces packed at 16,384 tokens. No checkpoint.
+# Precision follows examples/sft/gemma4/gemma4-26b-a4b-ultrachat-ep.yaml (fp32_experts).
+# Gemma 4 26B-A4B (D1), local snapshot of revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52.
+model_name_or_path: $PROJECT_DIR/hf_home/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+moe_balancing: none
+attn_implementation: sdpa
+dataset:
+- $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/smoke/sft_1k.jsonl
+conversation_field: messages
+chat_template: /workspace/jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+assistant_message_template: "<|turn>model\n"
+train_on_completions_only: true
+pad_token: <pad>
+max_length: 16384
+packing: true
+use_peft: false
+expert_parallel_size: 4
+fp32_experts: true
+learning_rate: 5.0e-06
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+lr_scheduler_type: cosine
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+eval_strategy: "no"
+seed: 42
+max_steps: 20
+warmup_steps: 2
+save_strategy: "no"
+output_dir: $PROJECT_DIR/workspace/CyberCTI/outputs/stage5/smoke/tput_sft_full_ep4

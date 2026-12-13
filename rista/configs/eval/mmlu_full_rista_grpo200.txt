@@ -1,0 +1,3 @@
+# Full MMLU-Pro test split (PARTS=mmlu_full), seed 42, rista_grpo200. Lines: RUN_NAME KIND CKPT PARTS SEEDS THINKING.
+mmlu_full_rista_grpo200_off full $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v5/runs/scaleup_rl_v5_grpo/checkpoint-200 mmlu_full 42 off
+mmlu_full_rista_grpo200_on full $PROJECT_DIR/workspace/CyberCTI/outputs/scaleup/rl_v5/runs/scaleup_rl_v5_grpo/checkpoint-200 mmlu_full 42 on

@@ -1,0 +1,47 @@
+# Stage 5 PREVIEW: LoRA SFT on Stage 4 SFT v1-tok25 (6,923 rows, 12.75M tokens, 11.19M trained),
+# 1 epoch on 1 H200, to give a first dev-set signal of whether the SFT data helps. Not the
+# Sunday SFT. Copied from the Stage 5 session's configs/train/halo/stage5_smoke_sft_lora.yaml
+# (read only) with: dataset and output_dir on the preview paths, num_train_epochs 1 instead of
+# max_steps 12, gradient_accumulation_steps 8 (about 131k tokens per step, about 97 steps),
+# warmup_steps 5, one save at the end of the epoch.
+# Halo's original template is fine here: every v1-tok25 row renders byte-identically under it
+# and under Stage 5's thinking-off copy (Stage 5 job 1853778).
+model_name_or_path: $PROJECT_DIR/hf_home/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+moe_balancing: none
+attn_implementation: sdpa
+dataset:
+- $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage4/sft_final/v1-tok25/sft_train.jsonl
+conversation_field: messages
+chat_template: /workspace/jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+assistant_message_template: "<|turn>model\n"
+train_on_completions_only: true
+pad_token: <pad>
+max_length: 16384
+packing: true
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+expert_parallel_size: 1
+learning_rate: 1.0e-04
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+lr_scheduler_type: cosine
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+eval_strategy: "no"
+seed: 42
+num_train_epochs: 1
+warmup_steps: 5
+save_strategy: epoch
+save_only_model: true
+output_dir: $PROJECT_DIR/workspace/CyberCTI-stage4/outputs/stage5/preview/sft_v1tok25_lora_r2

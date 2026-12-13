@@ -1,0 +1,9 @@
+# Open models, full sets (SET=full: every item of the 20 external benchmarks, seed 42), the five
+# short 8B runs in one 1-GPU job. Serving and sampling: the registry in
+# scripts/slurm/stage5_eval_open_model.sbatch, the same as their selection-sample runs (pairs_*).
+# RUN_NAME MODEL [KEY=VALUE ...]
+full_foundationsec11 foundationsec11
+full_qwen3_8b_nothink qwen3_8b_nothink
+full_llama31_8b llama31_8b
+full_qwen3_8b_think qwen3_8b_think
+full_foundationsec8b_reasoning foundationsec8b_reasoning
