@@ -1,8 +1,7 @@
 # RISTA: Post-Training a Reasoning Model into a Cyber Threat Intelligence Generalist
 
-Naufal Suryanto, Pengfei Li, Sicheng Zhang, Muzammal Naseer  
+Naufal Suryanto, Muzammal Naseer  
 RISys-Lab, Khalifa University, UAE  
-Team lead: [@naufalso](https://github.com/naufalso)  
 [White Circle Halo Competition](https://whitecircle.com/halo/competition), track ft-gemma. Trained with Halo 1.3.0.
 
 **RISTA** (Robust Intelligence Security Threat Analysis; repository `CyberCTI`, Python package `cybercti`) post-trains `google/gemma-4-26B-A4B-it` (revision `4d7ae4984b7db7de8f8457170b3f1a419ee76d52`) across four full fine-tuning stages into a cyber threat intelligence (CTI) generalist. It maps vulnerabilities, detections, and attack descriptions to MITRE ATT&CK, CWE, CAPEC, and CVSS, attributes activity to publicly named threat groups, writes cited actor profiles, and generates executable Sigma detection rules.
@@ -333,9 +332,9 @@ Our code, training configs, data pipelines, and evaluation harness (separate fro
 ```bibtex
 @misc{suryanto2026rista,
   title={RISTA: Post-Training a Reasoning Model into a Cyber Threat Intelligence Generalist},
-  author={Suryanto, Naufal and Li, Pengfei and Zhang, Sicheng and Naseer, Muzammal},
+  author={Suryanto, Naufal and Naseer, Muzammal},
   year={2026},
   institution={RISys-Lab, Khalifa University},
-  url={https://huggingface.co/RISys-Lab/RISTA-Gemma-4-26B-A4B}
+  url={https://github.com/RISys-Lab/RISTA}
 }
 ```
